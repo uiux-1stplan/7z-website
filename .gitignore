@@ -12,6 +12,9 @@ dist/
 !marketplace/assets/*.pdf
 !assets/downloads/*.pdf
 !assets/downloads/*.md
+!public/assets/downloads/*.pdf
+!public/assets/downloads/*.md
+!public/assets/downloads/**
 !assets/docs/*.pdf
 !assets/docs/*.md
 !assets/*.pdf

@@ -456,10 +456,10 @@ export async function handleLeadMagnet(body) {
     : (isCompanyProfile ? `7Z-PROFILE-${Math.floor(100000 + Math.random() * 900000)}` : `7Z-VAULT-${Math.floor(100000 + Math.random() * 900000)}`);
 
   const downloadUrl = isVideoGuide
-    ? "https://7z-magic.com/assets/downloads/7Z-AI-Video-Creation-Handbook.pdf"
+    ? "https://7z-magic.com/assets/downloads/7Z-AI-Video-Creation-Handbook.pdf?v=2026"
     : (isCompanyProfile
-        ? "https://7z-magic.com/assets/downloads/7Z_Company_Profile_2026_Landscape_Edition.pdf"
-        : "https://7z-magic.com/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.pdf");
+        ? "https://7z-magic.com/assets/downloads/7Z_Company_Profile_2026_Landscape_Edition.pdf?v=2026"
+        : "https://7z-magic.com/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.pdf?v=2026");
 
   const campaign = isVideoGuide ? "video_guide_pdf" : (isCompanyProfile ? "company_profile_pdf" : "prompt_vault_5000");
 

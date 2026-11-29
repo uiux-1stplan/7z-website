@@ -1189,7 +1189,7 @@
       titleAr: "دليل صناعة الفيديو بالذكاء الاصطناعي (PDF)",
       subEn: "Enter your details to receive the direct PDF download link directly via email.",
       subAr: "أدخل بياناتك لإرسال رابط التحميل المباشر للدليل فوراً إلى بريدك الإلكتروني.",
-      downloadUrl: "/assets/downloads/7Z-AI-Video-Creation-Handbook.pdf",
+      downloadUrl: "/assets/downloads/7Z-AI-Video-Creation-Handbook.pdf?v=2026",
       fileName: "7Z-AI-Video-Creation-Handbook.pdf",
       btnTextAr: "تحميل الدليل المجاني فوراً (4.73 MB)",
       btnTextEn: "Download Free Handbook (4.73 MB)"
@@ -1201,7 +1201,7 @@
       titleAr: "دليل صناعة الفيديو بالذكاء الاصطناعي (PDF)",
       subEn: "Enter your details to receive the direct PDF download link directly via email.",
       subAr: "أدخل بياناتك لإرسال رابط التحميل المباشر للدليل فوراً إلى بريدك الإلكتروني.",
-      downloadUrl: "/assets/downloads/7Z-AI-Video-Creation-Handbook.pdf",
+      downloadUrl: "/assets/downloads/7Z-AI-Video-Creation-Handbook.pdf?v=2026",
       fileName: "7Z-AI-Video-Creation-Handbook.pdf",
       btnTextAr: "تحميل الدليل المجاني فوراً (4.73 MB)",
       btnTextEn: "Download Free Handbook (4.73 MB)"
@@ -1213,7 +1213,7 @@
       titleAr: "البروفايل التعريفي لشركة 7Z Magic 2026 (PDF)",
       subEn: "Enter your details to receive the direct download link for our 2026 Landscape Company Profile via email.",
       subAr: "أدخل بياناتك لإرسال رابط التحميل المباشر للبروفايل التعريفي الرسمي عبر البريد الإلكتروني.",
-      downloadUrl: "/assets/downloads/7Z_Company_Profile_2026_Landscape_Edition.pdf",
+      downloadUrl: "/assets/downloads/7Z_Company_Profile_2026_Landscape_Edition.pdf?v=2026",
       fileName: "7Z_Company_Profile_2026_Landscape_Edition.pdf",
       btnTextAr: "تحميل البروفايل التعريفي فوراً (12.33 MB)",
       btnTextEn: "Download Company Profile (12.33 MB)"
@@ -1225,7 +1225,7 @@
       titleAr: "بنك البرومبتات الشامل (المكتبة الذهبية PDF)",
       subEn: "Enter your details to receive the direct PDF download link for the 5000+ AI Prompts Master Vault via email.",
       subAr: "أدخل بياناتك لإرسال رابط التحميل المباشر لبنك البرومبتات الشامل (PDF) إلى بريدك الإلكتروني.",
-      downloadUrl: "/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.pdf",
+      downloadUrl: "/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.pdf?v=2026",
       fileName: "7Z-Magic-5000-AI-Prompts-Vault.pdf",
       btnTextAr: "تحميل بنك البرومبتات فوراً (24.29 MB)",
       btnTextEn: "Download Master Vault PDF (24.29 MB)"

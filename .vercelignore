@@ -52,6 +52,8 @@ node_modules/
 *.pdf
 !assets/downloads/*.pdf
 !assets/downloads/**
+!public/assets/downloads/*.pdf
+!public/assets/downloads/**
 !marketplace/assets/*.pdf
 !marketplace/assets/**
 !assets/*.pdf

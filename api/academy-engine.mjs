@@ -106,7 +106,7 @@ export function defaultLessons() {
       source_id: "dQw4w9WgXcQ",
       duration_label: "14:20",
       resources_json: [
-        { name: "7Z AI Video Creation Handbook (PDF)", url: "/assets/downloads/7ZOS_AI_Video_Guide.pdf", fileType: "pdf" },
+        { name: "7Z AI Video Creation Handbook (PDF)", url: "/assets/downloads/7Z-AI-Video-Creation-Handbook.pdf?v=2026", fileType: "pdf" },
         { name: "7Z Cinematic Masterclass Roadmap (PDF)", url: "https://7z-magic.com/assets/docs/roadmap.pdf", fileType: "pdf" }
       ],
       is_free_preview: true,
@@ -125,8 +125,8 @@ export function defaultLessons() {
       source_id: "kJQP7kiw5Fk",
       duration_label: "22:45",
       resources_json: [
-        { name: "5000+ AI Prompts Master Vault (PDF)", url: "/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.pdf", fileType: "pdf" },
-        { name: "Motion Prompting Cheat Sheet (Markdown)", url: "/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.md", fileType: "md" }
+        { name: "5000+ AI Prompts Master Vault (PDF)", url: "/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.pdf?v=2026", fileType: "pdf" },
+        { name: "Motion Prompting Cheat Sheet (Markdown)", url: "/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.md?v=2026", fileType: "md" }
       ],
       is_free_preview: false,
       created_at: new Date().toISOString()
@@ -144,7 +144,7 @@ export function defaultLessons() {
       source_id: "L_LUpnjgPso",
       duration_label: "31:10",
       resources_json: [
-        { name: "7Z Company Profile 2026 (PDF)", url: "/assets/downloads/7Z_Company_Profile_2026_Landscape_Edition.pdf", fileType: "pdf" }
+        { name: "7Z Company Profile 2026 (PDF)", url: "/assets/downloads/7Z_Company_Profile_2026_Landscape_Edition.pdf?v=2026", fileType: "pdf" }
       ],
       is_free_preview: false,
       created_at: new Date().toISOString()
@@ -1053,10 +1053,10 @@ export async function sendLeadMagnetEmail(lead) {
   const isCompanyProfile = lead.campaign === "company_profile_pdf" || lead.assetId === "company-profile";
 
   const downloadUrl = isVideoGuide
-    ? "https://7z-magic.com/assets/downloads/7Z-AI-Video-Creation-Handbook.pdf"
+    ? "https://7z-magic.com/assets/downloads/7Z-AI-Video-Creation-Handbook.pdf?v=2026"
     : (isCompanyProfile
-        ? "https://7z-magic.com/assets/downloads/7Z_Company_Profile_2026_Landscape_Edition.pdf"
-        : "https://7z-magic.com/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.pdf");
+        ? "https://7z-magic.com/assets/downloads/7Z_Company_Profile_2026_Landscape_Edition.pdf?v=2026"
+        : "https://7z-magic.com/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.pdf?v=2026");
 
   const assetNameEn = isVideoGuide
     ? "7Z AI Video Creation Handbook (PDF)"
