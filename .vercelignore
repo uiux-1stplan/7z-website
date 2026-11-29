@@ -50,10 +50,12 @@ scratch/
 node_modules/
 .lighthouseci/
 *.pdf
-!marketplace/assets/7ZOS_AI_Video_Guide.pdf
-!marketplace/assets/7Z_Company_Profile_2026_Landscape_Edition.pdf
-!marketplace/assets/7Z-Magic-5000-Prompt-Vault.pdf
-!assets/7Z-Magic-5000-Prompt-Vault.pdf
+!assets/downloads/*.pdf
+!assets/downloads/**
+!marketplace/assets/*.pdf
+!marketplace/assets/**
+!assets/*.pdf
+!assets/docs/*.pdf
 audit-evidence-*
 *.xlsx
 7Z_MAGIC_LEGACY_URL_MAPPING_AND_CPANEL_GUIDE.xlsx

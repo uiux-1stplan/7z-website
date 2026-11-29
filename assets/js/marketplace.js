@@ -1189,7 +1189,7 @@
       titleAr: "دليل صناعة الفيديو بالذكاء الاصطناعي (PDF)",
       subEn: "Enter your details to receive the direct PDF download link directly via email.",
       subAr: "أدخل بياناتك لإرسال رابط التحميل المباشر للدليل فوراً إلى بريدك الإلكتروني.",
-      downloadUrl: "/assets/downloads/7ZOS_AI_Video_Guide.pdf",
+      downloadUrl: "/assets/downloads/7Z-AI-Video-Creation-Handbook.pdf",
       fileName: "7Z-AI-Video-Creation-Handbook.pdf",
       btnTextAr: "تحميل الدليل المجاني فوراً (4.73 MB)",
       btnTextEn: "Download Free Handbook (4.73 MB)"
@@ -1201,7 +1201,7 @@
       titleAr: "دليل صناعة الفيديو بالذكاء الاصطناعي (PDF)",
       subEn: "Enter your details to receive the direct PDF download link directly via email.",
       subAr: "أدخل بياناتك لإرسال رابط التحميل المباشر للدليل فوراً إلى بريدك الإلكتروني.",
-      downloadUrl: "/assets/downloads/7ZOS_AI_Video_Guide.pdf",
+      downloadUrl: "/assets/downloads/7Z-AI-Video-Creation-Handbook.pdf",
       fileName: "7Z-AI-Video-Creation-Handbook.pdf",
       btnTextAr: "تحميل الدليل المجاني فوراً (4.73 MB)",
       btnTextEn: "Download Free Handbook (4.73 MB)"

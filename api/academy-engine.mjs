@@ -1053,7 +1053,7 @@ export async function sendLeadMagnetEmail(lead) {
   const isCompanyProfile = lead.campaign === "company_profile_pdf" || lead.assetId === "company-profile";
 
   const downloadUrl = isVideoGuide
-    ? "https://7z-magic.com/assets/downloads/7ZOS_AI_Video_Guide.pdf"
+    ? "https://7z-magic.com/assets/downloads/7Z-AI-Video-Creation-Handbook.pdf"
     : (isCompanyProfile
         ? "https://7z-magic.com/assets/downloads/7Z_Company_Profile_2026_Landscape_Edition.pdf"
         : "https://7z-magic.com/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.pdf");
