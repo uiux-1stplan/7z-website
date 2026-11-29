@@ -106,7 +106,8 @@ export function defaultLessons() {
       source_id: "dQw4w9WgXcQ",
       duration_label: "14:20",
       resources_json: [
-        { name: "7Z Cinematic Masterclass Roadmap (PDF)", url: "https://7z-magic.com/assets/docs/roadmap.pdf" }
+        { name: "7Z AI Video Creation Handbook (PDF)", url: "/assets/downloads/7ZOS_AI_Video_Guide.pdf", fileType: "pdf" },
+        { name: "7Z Cinematic Masterclass Roadmap (PDF)", url: "https://7z-magic.com/assets/docs/roadmap.pdf", fileType: "pdf" }
       ],
       is_free_preview: true,
       created_at: new Date().toISOString()
@@ -124,7 +125,8 @@ export function defaultLessons() {
       source_id: "kJQP7kiw5Fk",
       duration_label: "22:45",
       resources_json: [
-        { name: "Motion Prompting Cheat Sheet (Markdown)", url: "https://7z-magic.com/assets/docs/motion-prompts.md" }
+        { name: "5000+ AI Prompts Master Vault (PDF)", url: "/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.pdf", fileType: "pdf" },
+        { name: "Motion Prompting Cheat Sheet (Markdown)", url: "/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.md", fileType: "md" }
       ],
       is_free_preview: false,
       created_at: new Date().toISOString()
@@ -141,7 +143,9 @@ export function defaultLessons() {
       source_type: "youtube",
       source_id: "L_LUpnjgPso",
       duration_label: "31:10",
-      resources_json: [],
+      resources_json: [
+        { name: "7Z Company Profile 2026 (PDF)", url: "/assets/downloads/7Z_Company_Profile_2026_Landscape_Edition.pdf", fileType: "pdf" }
+      ],
       is_free_preview: false,
       created_at: new Date().toISOString()
     },
@@ -158,7 +162,7 @@ export function defaultLessons() {
       source_id: "fJ9rUzIMcZQ",
       duration_label: "18:50",
       resources_json: [
-        { name: "MCP Architecture Blueprint", url: "https://7z-magic.com/assets/docs/mcp-spec.pdf" }
+        { name: "MCP Architecture Blueprint (PDF)", url: "https://7z-magic.com/assets/docs/mcp-spec.pdf", fileType: "pdf" }
       ],
       is_free_preview: true,
       created_at: new Date().toISOString()
@@ -1043,20 +1047,36 @@ export async function sendPaymentRejectedEmail(reg, reason = "") {
   });
 }
 
-// 5. Send 5000+ Prompt Vault Lead Magnet Access Email
+// 5. Send Lead Magnet Access Email (5000+ Prompt Vault, Video Guide, Company Profile)
 export async function sendLeadMagnetEmail(lead) {
-  const vaultUrl = "https://7z-magic.com/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.pdf";
-  const html = buildLeadMagnetEmailHtml(lead, vaultUrl);
-  const adminHtml = `<div style="font-family:Arial,sans-serif;padding:16px;"><h3>New Lead Magnet Unlock (5000+ Vault)</h3><p><b>Name:</b> ${lead.fullName}</p><p><b>Email:</b> ${lead.email}</p><p><b>Ref:</b> ${lead.reference}</p></div>`;
+  const isVideoGuide = lead.campaign === "video_guide_pdf" || lead.assetId === "video-guide" || lead.assetId === "pdf-video-guide";
+  const isCompanyProfile = lead.campaign === "company_profile_pdf" || lead.assetId === "company-profile";
+
+  const downloadUrl = isVideoGuide
+    ? "https://7z-magic.com/assets/downloads/7ZOS_AI_Video_Guide.pdf"
+    : (isCompanyProfile
+        ? "https://7z-magic.com/assets/downloads/7Z_Company_Profile_2026_Landscape_Edition.pdf"
+        : "https://7z-magic.com/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.pdf");
+
+  const assetNameEn = isVideoGuide
+    ? "7Z AI Video Creation Handbook (PDF)"
+    : (isCompanyProfile ? "7Z Company Profile 2026 (PDF)" : "5000+ AI Prompts Master Vault (PDF)");
+
+  const assetNameAr = isVideoGuide
+    ? "دليل صناعة الفيديو والمحتوى بالذكاء الاصطناعي (PDF)"
+    : (isCompanyProfile ? "البروفايل التعريفي لشركة 7Z Magic" : "بنك البرومبتات الذهبي 5000+ (PDF)");
+
+  const html = buildLeadMagnetEmailHtml(lead, downloadUrl);
+  const adminHtml = `<div style="font-family:Arial,sans-serif;padding:16px;"><h3>New Lead Magnet Unlock (${assetNameEn})</h3><p><b>Name:</b> ${lead.fullName}</p><p><b>Email:</b> ${lead.email}</p><p><b>Ref:</b> ${lead.reference}</p></div>`;
   const [userRes, adminRes] = await Promise.allSettled([
     sendEmail({
       to: lead.email,
-      subject: lead.language === "en" ? "Your 5000+ AI Prompts Vault Access | 7Z Magic" : "رابط وصولك إلى بنك البرومبتات الذهبي | 7Z Magic",
+      subject: lead.language === "en" ? `Your ${assetNameEn} Access | 7Z Magic` : `رابط وصولك إلى ${assetNameAr} | 7Z Magic`,
       html
     }),
     sendEmail({
       to: ADMIN_EMAIL,
-      subject: `[7Z LEAD] تحميل بنك البرومبتات: ${lead.fullName} (${lead.reference})`,
+      subject: `[7Z LEAD] ${assetNameEn}: ${lead.fullName} (${lead.reference})`,
       html: adminHtml
     })
   ]);

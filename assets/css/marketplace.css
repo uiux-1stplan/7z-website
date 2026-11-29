@@ -742,3 +742,169 @@ html, body {
     font-size: 16px !important;
   }
 }
+
+
+/* ========================================================
+   7Z GLASSMORPHIC SHIMMER TOAST (Zero-CSP / Strict Compliance)
+   ======================================================== */
+.shimmer-gift-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 460px;
+  padding: 12px 18px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.15);
+  cursor: pointer;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) scale(0.96);
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.4s;
+  pointer-events: none;
+}
+
+/* Light Mode */
+html:not(.dark) .shimmer-gift-toast {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.12), 0 0 20px rgba(212, 175, 55, 0.15);
+}
+
+/* RTL Support */
+[dir="rtl"] .shimmer-gift-toast {
+  right: auto;
+  left: 24px;
+}
+
+@media (max-width: 640px) {
+  .shimmer-gift-toast {
+    bottom: 80px;
+    right: 14px;
+    left: 14px;
+    max-width: calc(100% - 28px);
+    border-radius: 16px;
+    padding: 11px 14px;
+  }
+  [dir="rtl"] .shimmer-gift-toast {
+    right: 14px;
+    left: 14px;
+  }
+}
+
+.shimmer-gift-toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Shimmer Sweep Animation */
+.shimmer-toast-glow {
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.3) 50%,
+    transparent 100%
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+  animation: shimmerSweep 3.2s infinite ease-in-out;
+}
+
+@keyframes shimmerSweep {
+  0% {
+    left: -150%;
+  }
+  45%, 100% {
+    left: 150%;
+  }
+}
+
+.shimmer-toast-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  z-index: 1;
+  user-select: none;
+}
+
+.shimmer-toast-icon {
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: bounceToastGift 2s infinite ease-in-out;
+}
+
+@keyframes bounceToastGift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.shimmer-toast-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #F8FAFC;
+  line-height: 1.4;
+  letter-spacing: -0.2px;
+  transition: color 0.2s ease;
+}
+
+html:not(.dark) .shimmer-toast-text {
+  color: #0F172A;
+}
+
+.shimmer-gift-toast:hover .shimmer-toast-text {
+  color: #D4AF37;
+}
+
+.shimmer-toast-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  color: #94A3B8;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+  transition: all 0.2s ease;
+}
+
+html:not(.dark) .shimmer-toast-close {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #64748B;
+}
+
+.shimmer-toast-close:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #EF4444;
+  transform: rotate(90deg);
+}

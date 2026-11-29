@@ -661,7 +661,8 @@
         </div>
 
         <!-- CARD 4: بنك البرومبتات المجاني (GOLDEN VAULT) -->
-        <div class="product-item bento-card rounded-3xl bg-gradient-to-b from-emerald-500/10 via-white to-white dark:from-emerald-500/15 dark:via-surface-dark dark:to-surface-dark border-2 border-emerald-500/40 p-5 sm:p-6 flex flex-col justify-between shadow-apple-light dark:shadow-apple-dark" data-category="free" data-tags="prompts chatgpt midjourney claude برومبت مجاني اوامر">
+        <div id="free-resources" class="scroll-mt-32"></div>
+        <div id="prompt-vault" class="product-item bento-card rounded-3xl bg-gradient-to-b from-emerald-500/10 via-white to-white dark:from-emerald-500/15 dark:via-surface-dark dark:to-surface-dark border-2 border-emerald-500/40 p-5 sm:p-6 flex flex-col justify-between shadow-apple-light dark:shadow-apple-dark" data-category="free" data-tags="prompts chatgpt midjourney claude برومبت مجاني اوامر">
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold flex items-center gap-1.5">
@@ -732,15 +733,21 @@
             </p>
           </div>
 
-          <div class="pt-4 border-t border-emerald-500/30 flex items-center justify-between mt-2">
+          <div class="pt-4 border-t border-emerald-500/30 flex items-center justify-between mt-2 gap-2">
             <div>
               <span class="text-[11px] text-slate-500 dark:text-slate-400 block" data-i18n="price_public">Public Price</span>
               <span class="text-base font-black text-emerald-600 dark:text-emerald-400">$0.00 (Free Download)</span>
             </div>
-            <button type="button" data-open-lead-magnet="video-guide" data-lead-title="7Z AI Video Creation Handbook (PDF)" class="px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shadow-md flex items-center gap-1.5 active:scale-95">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-              <span data-i18n="btn_download_pdf">Download Free PDF</span>
-            </button>
+            <div class="flex items-center gap-2">
+              <a href="/assets/downloads/7ZOS_AI_Video_Guide.pdf" download="7Z-AI-Video-Creation-Handbook.pdf" class="px-4 py-2.5 rounded-full bg-slate-900 hover:bg-black text-white dark:bg-white/10 dark:hover:bg-white/20 font-bold text-xs transition border border-emerald-500/30 flex items-center gap-1.5" title="Direct PDF Guide">
+                <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>Direct PDF</span>
+              </a>
+              <button type="button" data-open-lead-magnet="video-guide" data-lead-title="7Z AI Video Creation Handbook (PDF)" class="px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shadow-md flex items-center gap-1.5 active:scale-95">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span data-i18n="btn_download_pdf">Download Free PDF</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -1607,9 +1614,9 @@
         <p id="leadModalSuccessMsg" class="text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-300 leading-relaxed"></p>
         <p id="leadModalSuccessRef" class="text-[11px] font-mono text-slate-500 dark:text-slate-400"></p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-2 pt-2">
-          <a href="/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.pdf" download="7Z-Magic-5000-AI-Prompts-Vault.pdf" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shadow-md flex items-center justify-center gap-2">
+          <a id="leadDirectDownloadLink" href="/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.pdf" download="7Z-Magic-5000-AI-Prompts-Vault.pdf" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shadow-md flex items-center justify-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            <span>تحميل ملف PDF الماستر فوراً (24.29 MB)</span>
+            <span id="leadDirectDownloadText">تحميل ملف PDF الماستر فوراً (24.29 MB)</span>
           </a>
           <button type="button" data-close-modal="leadMagnetModal" class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 text-slate-800 dark:text-white font-bold text-xs transition">إغلاق / Close</button>
         </div>
@@ -1828,6 +1835,16 @@
       <div class="text-[11px] text-slate-500 dark:text-slate-300" id="toastDesc">Your request has been registered.</div>
     </div>
   </div>
+
+  <!-- 7Z GLASSMORPHIC SHIMMER TOAST -->
+  <aside id="shimmerGiftToast" class="shimmer-gift-toast" role="status" aria-live="polite">
+    <div class="shimmer-toast-glow"></div>
+    <div id="shimmerToastContent" class="shimmer-toast-content">
+      <span class="shimmer-toast-icon">🎁</span>
+      <span id="shimmerToastText" class="shimmer-toast-text" data-i18n="toast_free_gift">هدية مجانية بانتظارك: حمّل الدليل المجاني الشامل في نهاية الصفحة ↓</span>
+    </div>
+    <button type="button" id="shimmerToastClose" class="shimmer-toast-close" aria-label="Close Toast">&times;</button>
+  </aside>
 
   <script src="/assets/js/marketplace.js?v=20261126-usd" defer></script>
   <script defer src="/assets/js/telemetry.js"></script>

@@ -442,16 +442,31 @@ export async function handleLeadMagnet(body) {
   const fullName = String(body.fullName || "").trim().slice(0, 160);
   const email = String(body.email || "").trim().toLowerCase().slice(0, 180);
   const language = body.language === "en" ? "en" : "ar";
+  const assetId = String(body.assetId || "prompt-vault").trim();
 
   if (fullName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return { ok: false, status: 400, error: "يرجى إدخال الاسم والبريد الإلكتروني الصحيح / Enter valid name and email." };
   }
 
-  const reference = `7Z-VAULT-${Math.floor(100000 + Math.random() * 900000)}`;
-  const downloadUrl = "https://7z-magic.com/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.pdf";
+  const isVideoGuide = assetId === "video-guide" || assetId === "pdf-video-guide";
+  const isCompanyProfile = assetId === "company-profile";
+
+  const reference = isVideoGuide
+    ? `7Z-GUIDE-${Math.floor(100000 + Math.random() * 900000)}`
+    : (isCompanyProfile ? `7Z-PROFILE-${Math.floor(100000 + Math.random() * 900000)}` : `7Z-VAULT-${Math.floor(100000 + Math.random() * 900000)}`);
+
+  const downloadUrl = isVideoGuide
+    ? "https://7z-magic.com/assets/downloads/7ZOS_AI_Video_Guide.pdf"
+    : (isCompanyProfile
+        ? "https://7z-magic.com/assets/downloads/7Z_Company_Profile_2026_Landscape_Edition.pdf"
+        : "https://7z-magic.com/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.pdf");
+
+  const campaign = isVideoGuide ? "video_guide_pdf" : (isCompanyProfile ? "company_profile_pdf" : "prompt_vault_5000");
+
   const lead = {
     reference,
-    campaign: "prompt_vault_5000",
+    campaign,
+    assetId,
     fullName,
     email,
     language,
@@ -464,7 +479,7 @@ export async function handleLeadMagnet(body) {
     try {
       await sql`
         INSERT INTO marketplace_leads (reference, campaign, full_name, email, status)
-        VALUES (${reference}, 'prompt_vault_5000', ${fullName}, ${email}, 'DELIVERED');
+        VALUES (${reference}, ${campaign}, ${fullName}, ${email}, 'DELIVERED');
       `;
     } catch (e) {
       console.warn("[lead-magnet] SQL insert notice:", e.message);

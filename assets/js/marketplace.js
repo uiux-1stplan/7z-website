@@ -137,6 +137,7 @@
 
   const i18nData = {
     en: {
+      toast_free_gift: "Free Gift Inside: Grab your complimentary AI Guide at the bottom of the page ↓",
       ribbon_free_pdf_notice: "Free Video Creation Guide PDF link available at the bottom of the page",
       pdf_instant_note: "Instant email delivery upon quick registration",
       cat_all_mob: "All",
@@ -347,6 +348,7 @@
       pm_open_wa: "Confirm via WhatsApp (+962 79 702 0089)"
     },
     ar: {
+      toast_free_gift: "هدية مجانية بانتظارك: حمّل الدليل المجاني الشامل في نهاية الصفحة ↓",
       ribbon_free_pdf_notice: "رابط تحميل الدليل العملي المجاني متاح في أسفل الصفحة",
       pdf_instant_note: "يُرسل رابط التحميل المباشر إلى بريدك الإلكتروني فوراً بعد التسجيل",
       cat_all_mob: "الكل",
@@ -1174,7 +1176,23 @@
       titleEn: "7Z AI Video Creation Handbook (PDF)",
       titleAr: "دليل صناعة الفيديو بالذكاء الاصطناعي (PDF)",
       subEn: "Enter your details to receive the direct PDF download link directly via email.",
-      subAr: "أدخل بياناتك لإرسال رابط التحميل المباشر للدليل فوراً إلى بريدك الإلكتروني."
+      subAr: "أدخل بياناتك لإرسال رابط التحميل المباشر للدليل فوراً إلى بريدك الإلكتروني.",
+      downloadUrl: "/assets/downloads/7ZOS_AI_Video_Guide.pdf",
+      fileName: "7Z-AI-Video-Creation-Handbook.pdf",
+      btnTextAr: "تحميل الدليل المجاني فوراً (4.73 MB)",
+      btnTextEn: "Download Free Handbook (4.73 MB)"
+    },
+    "pdf-video-guide": {
+      badgeEn: "FREE PDF HANDBOOK · 4.7 MB",
+      badgeAr: "كتيب PDF مجاني · 4.7 ميجابايت",
+      titleEn: "7Z AI Video Creation Handbook (PDF)",
+      titleAr: "دليل صناعة الفيديو بالذكاء الاصطناعي (PDF)",
+      subEn: "Enter your details to receive the direct PDF download link directly via email.",
+      subAr: "أدخل بياناتك لإرسال رابط التحميل المباشر للدليل فوراً إلى بريدك الإلكتروني.",
+      downloadUrl: "/assets/downloads/7ZOS_AI_Video_Guide.pdf",
+      fileName: "7Z-AI-Video-Creation-Handbook.pdf",
+      btnTextAr: "تحميل الدليل المجاني فوراً (4.73 MB)",
+      btnTextEn: "Download Free Handbook (4.73 MB)"
     },
     "company-profile": {
       badgeEn: "SEVEN Z STUDIO · COMPANY PROFILE",
@@ -1182,7 +1200,11 @@
       titleEn: "7Z Company Profile 2026 (PDF)",
       titleAr: "البروفايل التعريفي لشركة 7Z Magic 2026 (PDF)",
       subEn: "Enter your details to receive the direct download link for our 2026 Landscape Company Profile via email.",
-      subAr: "أدخل بياناتك لإرسال رابط التحميل المباشر للبروفايل التعريفي الرسمي عبر البريد الإلكتروني."
+      subAr: "أدخل بياناتك لإرسال رابط التحميل المباشر للبروفايل التعريفي الرسمي عبر البريد الإلكتروني.",
+      downloadUrl: "/assets/downloads/7Z_Company_Profile_2026_Landscape_Edition.pdf",
+      fileName: "7Z_Company_Profile_2026_Landscape_Edition.pdf",
+      btnTextAr: "تحميل البروفايل التعريفي فوراً (12.33 MB)",
+      btnTextEn: "Download Company Profile (12.33 MB)"
     },
     "prompt-vault": {
       badgeEn: "FREE PDF VAULT · 5000+ PROMPTS",
@@ -1190,7 +1212,11 @@
       titleEn: "Free 5000+ AI Prompts Master Vault (PDF)",
       titleAr: "بنك البرومبتات الشامل (المكتبة الذهبية PDF)",
       subEn: "Enter your details to receive the direct PDF download link for the 5000+ AI Prompts Master Vault via email.",
-      subAr: "أدخل بياناتك لإرسال رابط التحميل المباشر لبنك البرومبتات الشامل (PDF) إلى بريدك الإلكتروني."
+      subAr: "أدخل بياناتك لإرسال رابط التحميل المباشر لبنك البرومبتات الشامل (PDF) إلى بريدك الإلكتروني.",
+      downloadUrl: "/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.pdf",
+      fileName: "7Z-Magic-5000-AI-Prompts-Vault.pdf",
+      btnTextAr: "تحميل بنك البرومبتات فوراً (24.29 MB)",
+      btnTextEn: "Download Master Vault PDF (24.29 MB)"
     }
   };
 
@@ -1207,12 +1233,21 @@
     const subEl = document.getElementById("leadModalSub");
     const formEl = document.getElementById("leadMagnetForm");
     const successEl = document.getElementById("leadModalSuccess");
+    const dlLink = document.getElementById("leadDirectDownloadLink");
+    const dlText = document.getElementById("leadDirectDownloadText");
 
     if (idInput) idInput.value = key;
     if (titleInput) titleInput.value = meta.titleEn;
     if (badgeEl) badgeEl.textContent = isAr ? meta.badgeAr : meta.badgeEn;
     if (titleEl) titleEl.textContent = assetTitle;
     if (subEl) subEl.textContent = isAr ? meta.subAr : meta.subEn;
+    if (dlLink && meta.downloadUrl) {
+      dlLink.href = meta.downloadUrl;
+      dlLink.download = meta.fileName || "7Z-Guide.pdf";
+    }
+    if (dlText) {
+      dlText.textContent = isAr ? (meta.btnTextAr || "تحميل الملف فوراً") : (meta.btnTextEn || "Download File Now");
+    }
     if (formEl) formEl.classList.remove("hidden");
     if (successEl) successEl.classList.add("hidden");
 
@@ -1515,6 +1550,10 @@
         form.classList.add("hidden");
         successMsg.textContent = currentLang === "ar" ? confirmTextAr : confirmTextEn;
         if (successRef) successRef.textContent = data.reference ? `REF: ${data.reference}` : "";
+        const dlLink = document.getElementById("leadDirectDownloadLink");
+        if (dlLink && data.downloadUrl) {
+          dlLink.href = data.downloadUrl;
+        }
         successBox.classList.remove("hidden");
       } else {
         closeModal("leadMagnetModal");
@@ -1811,12 +1850,67 @@
     });
   }
 
+  /* ========================================================
+     7Z GLASSMORPHIC SHIMMER TOAST
+     ======================================================== */
+  function initShimmerToast() {
+    const toastEl = document.getElementById("shimmerGiftToast");
+    if (!toastEl) return;
+
+    const closeBtn = document.getElementById("shimmerToastClose");
+    let autoHideTimer = null;
+
+    function hideToast() {
+      toastEl.classList.remove("is-visible");
+      if (autoHideTimer) {
+        clearTimeout(autoHideTimer);
+        autoHideTimer = null;
+      }
+    }
+
+    // Auto-show after 0.8s
+    setTimeout(() => {
+      toastEl.classList.add("is-visible");
+
+      // Auto-hide smoothly after 4.5s
+      autoHideTimer = setTimeout(() => {
+        hideToast();
+      }, 4500);
+    }, 800);
+
+    // Close on '×' button
+    if (closeBtn) {
+      closeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        hideToast();
+      });
+    }
+
+    // Click on toast body -> smooth scroll to free resources, then hide
+    toastEl.addEventListener("click", (e) => {
+      if (e.target.closest("#shimmerToastClose")) return;
+
+      const targetSection =
+        document.getElementById("free-pdf-guide") ||
+        document.getElementById("free-resources") ||
+        document.getElementById("prompt-vault") ||
+        document.querySelector('[data-category="free"]');
+
+      if (targetSection) {
+        targetSection.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      hideToast();
+    });
+  }
+
   function boot() {
     setTheme(currentTheme, false);
     switchLanguage(currentLang, false);
     changeCurrency(currentCurrency);
     setCategory("all");
     bindAllEvents();
+    initShimmerToast();
 
     const vLight = document.getElementById("heroCinemaPlayerLight");
     const vDark = document.getElementById("heroCinemaPlayerDark");

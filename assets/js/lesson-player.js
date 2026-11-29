@@ -633,12 +633,16 @@
           card.href = r.url || "#";
           card.target = "_blank";
           card.rel = "noopener noreferrer";
-          if (r.name) card.setAttribute("download", r.name);
+
+          const fType = r.fileType || detectFileType(r.name || r.url);
+          const rawFileName = r.fileName || r.name || "Resource";
+          const ext = (fType && fType !== "link") ? `.${fType}` : "";
+          const safeDownloadName = ext && !rawFileName.toLowerCase().endsWith(ext) ? `${rawFileName}${ext}` : rawFileName;
+          card.setAttribute("download", safeDownloadName);
 
           const left = document.createElement("div");
           left.className = "majara-resource-card-left";
 
-          const fType = r.fileType || detectFileType(r.name || r.url);
           const typeBadge = document.createElement("span");
           typeBadge.className = `majara-resource-type-badge badge-${fType}`;
           typeBadge.textContent = fType.toUpperCase();
