@@ -138,6 +138,12 @@
   const i18nData = {
     en: {
       toast_free_gift: "Free Gift Inside: Grab your complimentary AI Guide at the bottom of the page ↓",
+      badge_free_resources_sec: "100% FREE STUDIO VAULTS · EXCLUSIVE GUIDES",
+      free_sec_title: "Exclusive Free Guides & Resources",
+      free_sec_subtitle: "Open-source engineering and cinematic handbooks from 7Z Magic Studios, delivered directly to your inbox with a single click.",
+      btn_send_vault_email: "Send Free Copy to My Email →",
+      btn_send_guide_email: "Send Free Copy to My Email →",
+      lead_success_headline: "Your Complimentary Copy Has Been Sent!",
       ribbon_free_pdf_notice: "Free Video Creation Guide PDF link available at the bottom of the page",
       pdf_instant_note: "Instant email delivery upon quick registration",
       cat_all_mob: "All",
@@ -349,6 +355,12 @@
     },
     ar: {
       toast_free_gift: "هدية مجانية بانتظارك: حمّل الدليل المجاني الشامل في نهاية الصفحة ↓",
+      badge_free_resources_sec: "أدلة وموارد مجانية حصرية 100% · SEVEN Z STUDIO",
+      free_sec_title: "الموارد والأدلة المجانية الحصرية",
+      free_sec_subtitle: "أدلة ونماذج هندسية وسينمائية مفتوحة المصدر من استوديو 7Z Magic، احصل على نسختك المصممة فوراً عبر بريدك الإلكتروني بنقرة واحدة.",
+      btn_send_vault_email: "أرسل النسخة إلى بريدي الإلكتروني ←",
+      btn_send_guide_email: "أرسل النسخة إلى بريدي الإلكتروني ←",
+      lead_success_headline: "تم إرسال نسختك الحصرية بنجاح!",
       ribbon_free_pdf_notice: "رابط تحميل الدليل العملي المجاني متاح في أسفل الصفحة",
       pdf_instant_note: "يُرسل رابط التحميل المباشر إلى بريدك الإلكتروني فوراً بعد التسجيل",
       cat_all_mob: "الكل",
@@ -916,7 +928,7 @@
   function applyProductFilters() {
     const searchEl = document.getElementById("searchInput");
     const searchVal = normalizeSearch(searchEl ? searchEl.value : "");
-    const cards = document.querySelectorAll(".product-item");
+    const cards = document.querySelectorAll("#productsGrid .product-item");
     let visible = 0;
 
     cards.forEach((card) => {
@@ -1233,21 +1245,12 @@
     const subEl = document.getElementById("leadModalSub");
     const formEl = document.getElementById("leadMagnetForm");
     const successEl = document.getElementById("leadModalSuccess");
-    const dlLink = document.getElementById("leadDirectDownloadLink");
-    const dlText = document.getElementById("leadDirectDownloadText");
 
     if (idInput) idInput.value = key;
     if (titleInput) titleInput.value = meta.titleEn;
     if (badgeEl) badgeEl.textContent = isAr ? meta.badgeAr : meta.badgeEn;
     if (titleEl) titleEl.textContent = assetTitle;
     if (subEl) subEl.textContent = isAr ? meta.subAr : meta.subEn;
-    if (dlLink && meta.downloadUrl) {
-      dlLink.href = meta.downloadUrl;
-      dlLink.download = meta.fileName || "7Z-Guide.pdf";
-    }
-    if (dlText) {
-      dlText.textContent = isAr ? (meta.btnTextAr || "تحميل الملف فوراً") : (meta.btnTextEn || "Download File Now");
-    }
     if (formEl) formEl.classList.remove("hidden");
     if (successEl) successEl.classList.add("hidden");
 
@@ -1543,17 +1546,13 @@
       const successBox = document.getElementById("leadModalSuccess");
       const successMsg = document.getElementById("leadModalSuccessMsg");
       const successRef = document.getElementById("leadModalSuccessRef");
-      const confirmTextAr = "تم إرسال رابط التحميل المباشر إلى بريدك الإلكتروني بنجاح! يرجى تفقد صندوق الوارد (أو الرسائل غير المرغوب فيها).";
-      const confirmTextEn = "The direct download link has been sent to your email! Please check your inbox (or spam/junk folder).";
+      const confirmTextAr = "تم إرسال نسختك الحصرية ورابط التحميل الآمن مباشرة إلى بريدك الإلكتروني! يرجى مراجعة صندوق الوارد (أو مجلد البريد غير المرغوب / Spam).";
+      const confirmTextEn = "Your exclusive copy and secure download link have been sent directly to your email! Please check your inbox (or spam/junk folder).";
 
       if (successBox && successMsg) {
         form.classList.add("hidden");
         successMsg.textContent = currentLang === "ar" ? confirmTextAr : confirmTextEn;
         if (successRef) successRef.textContent = data.reference ? `REF: ${data.reference}` : "";
-        const dlLink = document.getElementById("leadDirectDownloadLink");
-        if (dlLink && data.downloadUrl) {
-          dlLink.href = data.downloadUrl;
-        }
         successBox.classList.remove("hidden");
       } else {
         closeModal("leadMagnetModal");
@@ -1891,13 +1890,12 @@
       if (e.target.closest("#shimmerToastClose")) return;
 
       const targetSection =
-        document.getElementById("free-pdf-guide") ||
         document.getElementById("free-resources") ||
         document.getElementById("prompt-vault") ||
-        document.querySelector('[data-category="free"]');
+        document.getElementById("free-pdf-guide");
 
       if (targetSection) {
-        targetSection.scrollIntoView({ behavior: "smooth", block: "center" });
+        targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
       hideToast();

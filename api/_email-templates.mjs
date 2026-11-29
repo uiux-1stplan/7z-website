@@ -24,7 +24,8 @@ export function wrapCinematicEmail({
   title,
   preheader = "7Z Magic Studios — The Future of Cinematic & Engineering AI",
   bodyHtml,
-  isRtl = true
+  isRtl = true,
+  headerBadge = "ACADEMY & MASTERCLASSES"
 }) {
   const dir = isRtl ? "rtl" : "ltr";
   const align = isRtl ? "right" : "left";
@@ -84,7 +85,7 @@ export function wrapCinematicEmail({
                 <img src="${BRAND.logoUrl}" alt="${BRAND.name}" width="150" height="44" style="display: block; border: 0; max-width: 150px; height: auto;" />
               </a>
               <div style="margin-top: 10px; font-size: 11px; letter-spacing: 2.5px; color: #38bdf8; text-transform: uppercase; font-weight: 700;">
-                ACADEMY & MASTERCLASSES
+                ${headerBadge}
               </div>
             </td>
           </tr>
@@ -102,11 +103,11 @@ export function wrapCinematicEmail({
               <p style="margin: 0 0 6px; font-weight: 600; color: #94a3b8;">${BRAND.studio} · Amman, Jordan</p>
               <p style="margin: 0 0 10px;">
                 <a href="mailto:${BRAND.adminEmail}" style="color: #38bdf8; text-decoration: none;">${BRAND.adminEmail}</a> · 
-                <a href="${BRAND.whatsappUrl}" target="_blank" style="color: #38bdf8; text-decoration: none;">واتساب: ${BRAND.phone}</a> · 
-                <a href="${BRAND.siteUrl}" target="_blank" style="color: #38bdf8; text-decoration: none;">7z-magic.com/academy</a>
+                <a href="${BRAND.whatsappUrl}" target="_blank" style="color: #38bdf8; text-decoration: none;">${isRtl ? `واتساب: ${BRAND.phone}` : `WhatsApp: ${BRAND.phone}`}</a> · 
+                <a href="${BRAND.siteUrl}" target="_blank" style="color: #38bdf8; text-decoration: none;">${isRtl ? "7z-magic.com/academy" : "7z-magic.com"}</a>
               </p>
               <p style="margin: 0; font-size: 11px; color: #475569;">
-                &copy; 2026 ${BRAND.name}. جميع الحقوق محفوظة.
+                &copy; 2026 ${BRAND.name}. ${isRtl ? "جميع الحقوق محفوظة." : "All rights reserved."}
               </p>
             </td>
           </tr>
@@ -490,46 +491,89 @@ export function buildMilestoneReportHtml(totalCount, latestCount, summary = {}) 
   });
 }
 
-export function buildLeadMagnetEmailHtml(lead, vaultUrl) {
-  const isEn = lead.language === "en";
-  const bodyHtml = isEn
-    ? `
-      <div style="text-align: center; margin-bottom: 24px;">
-        <span class="email-badge badge-green">FREE 5000+ AI PROMPT VAULT</span>
-        <h1 style="color: #ffffff; font-size: 22px; margin: 12px 0 6px; font-weight: 700;">Your Golden Vault Is Ready</h1>
-        <p style="color: #94a3b8; font-size: 14px; margin: 0;">Hello <strong>${lead.fullName}</strong>, thank you for joining 7Z Magic Digital Ecosystem.</p>
-      </div>
-      <div class="email-card">
-        <p style="color: #cbd5e1; font-size: 14px; margin: 0 0 14px; line-height: 1.7;">
-          You now have instant access to the 5000+ AI Prompts Vault & Creative Frameworks Library.
-        </p>
-        <div style="text-align: center; margin: 20px 0 8px;">
-          <a href="${vaultUrl}" class="cta-btn" target="_blank">Open Your Golden Vault Now →</a>
-        </div>
-        <p style="color: #94a3b8; font-size: 12px; margin: 12px 0 0; text-align: center;">Reference ID: <code>${lead.reference}</code></p>
-      </div>
-    `
-    : `
-      <div style="text-align: center; margin-bottom: 24px;">
-        <span class="email-badge badge-green">بنك البرومبتات المجاني 5000+</span>
-        <h1 style="color: #ffffff; font-size: 22px; margin: 12px 0 6px; font-weight: 700;">تم تفعيل وصولك للمكتبة الذهبية ✨</h1>
-        <p style="color: #94a3b8; font-size: 14px; margin: 0;">أهلاً بك <strong>${lead.fullName}</strong> في منظومة 7Z Magic الرقمية.</p>
-      </div>
-      <div class="email-card">
-        <p style="color: #cbd5e1; font-size: 14px; margin: 0 0 14px; line-height: 1.7;">
-          شكراً لتسجيلك! يمكنك الآن فتح وتنزيل بنك الأوامر والمكتبة العملية مباشرة عبر الزر التالي:
-        </p>
-        <div style="text-align: center; margin: 20px 0 8px;">
-          <a href="${vaultUrl}" class="cta-btn" target="_blank">فتح وتنزيل بنك البرومبتات الآن ←</a>
-        </div>
-        <p style="color: #94a3b8; font-size: 12px; margin: 12px 0 0; text-align: center;">رقم المرجع: <code>${lead.reference}</code></p>
-      </div>
+export function buildLeadMagnetEmailHtml(lead, downloadUrl, customAssetTitle) {
+  const isVideoGuide = lead.campaign === "video_guide_pdf" || lead.assetId === "video-guide" || lead.assetId === "pdf-video-guide";
+  const isCompanyProfile = lead.campaign === "company_profile_pdf" || lead.assetId === "company-profile";
+
+  let badge = "7Z-STUDIO-MASTER · 5,000 AI PROMPTS VAULT";
+  let title = "The Master 5,000 AI Prompts Vault Is Ready";
+  let assetTitle = customAssetTitle || "7Z Magic — The Master 5,000 AI Prompts Vault (PDF)";
+  let summary = "This master engineering and visual direction vault compiles 5,000 verified production-grade prompts spanning Midjourney v6.1, Flux.1 Pro, Runway Gen-3, Google Veo, Kling AI, and Seedance 2.5.";
+  let specsHtml = `
+    <div class="info-row"><div class="info-label">Asset:</div><div class="info-val" style="color: #38bdf8;">The Master 5,000 AI Prompts Vault</div></div>
+    <div class="info-row"><div class="info-label">Format:</div><div class="info-val">Production-Grade PDF (750 Pages · 24.29 MB)</div></div>
+    <div class="info-row"><div class="info-label">Color Science:</div><div class="info-val" style="color: #fbbf24;">7Z-STUDIO-MASTER Cinematic Camera Direction</div></div>
+    <div class="info-row" style="border-bottom: none;"><div class="info-label">Reference ID:</div><div class="info-val"><code>${lead.reference}</code></div></div>
+  `;
+  let ctaText = "Download Master 5,000 Prompts Vault (PDF) →";
+
+  if (isVideoGuide) {
+    badge = "PRODUCTION FIELD GUIDE · 4.7 MB PDF";
+    title = "Your AI Video Creation Handbook Is Ready";
+    assetTitle = customAssetTitle || "7Z Magic — AI Video Creation Handbook (PDF)";
+    summary = "A comprehensive field guide covering reference-to-motion prompting, character consistency, multi-track CapCut assembly, and audio sync for modern creators.";
+    specsHtml = `
+      <div class="info-row"><div class="info-label">Asset:</div><div class="info-val" style="color: #10b981;">7Z AI Video Creation Handbook</div></div>
+      <div class="info-row"><div class="info-label">Format:</div><div class="info-val">Production Guide PDF (4.73 MB)</div></div>
+      <div class="info-row"><div class="info-label">Bonus Included:</div><div class="info-val" style="color: #fbbf24;">10% Masterclass Tuition Voucher</div></div>
+      <div class="info-row" style="border-bottom: none;"><div class="info-label">Reference ID:</div><div class="info-val"><code>${lead.reference}</code></div></div>
     `;
+    ctaText = "Download AI Video Creation Handbook (PDF) →";
+  } else if (isCompanyProfile) {
+    badge = "SEVEN Z STUDIO · COMPANY PROFILE 2026";
+    title = "7Z Company Profile 2026 Landscape Edition";
+    assetTitle = customAssetTitle || "7Z Magic — Company Profile 2026 Landscape Edition (PDF)";
+    summary = "Explore 7Z Magic's full ecosystem: autonomous enterprise AI swarms, architectural intelligence pipelines, and commercial production services.";
+    specsHtml = `
+      <div class="info-row"><div class="info-label">Asset:</div><div class="info-val" style="color: #38bdf8;">7Z Company Profile 2026</div></div>
+      <div class="info-row"><div class="info-label">Format:</div><div class="info-val">Landscape Editorial Edition (12.33 MB PDF)</div></div>
+      <div class="info-row" style="border-bottom: none;"><div class="info-label">Reference ID:</div><div class="info-val"><code>${lead.reference}</code></div></div>
+    `;
+    ctaText = "Download Company Profile (PDF) →";
+  }
+
+  const bodyHtml = `
+    <div style="text-align: center; margin-bottom: 24px;">
+      <span class="email-badge badge-green" style="letter-spacing: 1px;">${badge}</span>
+      <h1 style="color: #ffffff; font-size: 22px; margin: 14px 0 6px; font-weight: 800; letter-spacing: -0.3px;">${title}</h1>
+      <p style="color: #94a3b8; font-size: 14px; margin: 0;">Dear <strong>${lead.fullName}</strong>, thank you for joining 7Z Magic Studios.</p>
+    </div>
+
+    <div class="email-card" style="background: #0f131c; border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 14px; padding: 24px;">
+      <p style="color: #cbd5e1; font-size: 14px; margin: 0 0 14px; line-height: 1.7;">
+        Your requested complimentary copy of <strong>${assetTitle}</strong> is ready. You have direct and secure access to download your digital file below:
+      </p>
+
+      <p style="color: #94a3b8; font-size: 13px; margin: 0 0 18px; line-height: 1.6;">
+        ${summary}
+      </p>
+
+      <div style="margin: 16px 0; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
+        ${specsHtml}
+      </div>
+
+      <div style="text-align: center; margin: 26px 0 16px;">
+        <a href="${downloadUrl}" class="cta-btn" target="_blank" style="display: inline-block; padding: 15px 32px; background: linear-gradient(135deg, #059669 0%, #10b981 100%); color: #ffffff !important; border-radius: 999px; text-decoration: none; font-weight: 800; font-size: 13.5px; letter-spacing: 0.3px; border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);">${ctaText}</a>
+      </div>
+
+      <p style="color: #64748b; font-size: 11.5px; margin: 16px 0 0; text-align: center; line-height: 1.6;">
+        Direct download link: <a href="${downloadUrl}" style="color: #38bdf8; text-decoration: underline; word-break: break-all;">${downloadUrl}</a>
+      </p>
+    </div>
+
+    <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 12px; padding: 14px 18px; text-align: center; margin-top: 18px;">
+      <p style="margin: 0; font-size: 12px; color: #94a3b8; line-height: 1.6;">
+        All intellectual property rights and visual engineering direction are exclusively reserved by <strong>7Z Magic Studios</strong> (<a href="https://7z-magic.com" style="color: #38bdf8; text-decoration: none;">7z-magic.com</a>). This file is complimentary for creative, personal, and production usage.
+      </p>
+    </div>
+  `;
+
   return wrapCinematicEmail({
-    title: isEn ? `Your 5000+ AI Prompt Vault Access | 7Z Magic` : `رابط وصولك إلى بنك البرومبتات الذهبي | 7Z Magic`,
-    preheader: `Reference ${lead.reference}`,
+    title: title,
+    preheader: `Your complimentary copy of ${assetTitle} is ready for download.`,
     bodyHtml,
-    isRtl: !isEn
+    isRtl: false,
+    headerBadge: "7Z MAGIC STUDIOS · COMPLIMENTARY VAULT"
   });
 }
 

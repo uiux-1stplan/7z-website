@@ -1060,18 +1060,20 @@ export async function sendLeadMagnetEmail(lead) {
 
   const assetNameEn = isVideoGuide
     ? "7Z AI Video Creation Handbook (PDF)"
-    : (isCompanyProfile ? "7Z Company Profile 2026 (PDF)" : "5000+ AI Prompts Master Vault (PDF)");
+    : (isCompanyProfile ? "7Z Company Profile 2026 Landscape Edition (PDF)" : "7Z Magic — The Master 5,000 AI Prompts Vault (PDF)");
 
-  const assetNameAr = isVideoGuide
-    ? "دليل صناعة الفيديو والمحتوى بالذكاء الاصطناعي (PDF)"
-    : (isCompanyProfile ? "البروفايل التعريفي لشركة 7Z Magic" : "بنك البرومبتات الذهبي 5000+ (PDF)");
+  const subject = isVideoGuide
+    ? "Your Complimentary 7Z Magic Guide: AI Video Creation Handbook"
+    : (isCompanyProfile
+        ? "Your Complimentary 7Z Magic Profile: 2026 Company Landscape Edition"
+        : "Your Complimentary 7Z Magic Vault: 5,000+ AI Prompts Master Edition");
 
-  const html = buildLeadMagnetEmailHtml(lead, downloadUrl);
+  const html = buildLeadMagnetEmailHtml(lead, downloadUrl, assetNameEn);
   const adminHtml = `<div style="font-family:Arial,sans-serif;padding:16px;"><h3>New Lead Magnet Unlock (${assetNameEn})</h3><p><b>Name:</b> ${lead.fullName}</p><p><b>Email:</b> ${lead.email}</p><p><b>Ref:</b> ${lead.reference}</p></div>`;
   const [userRes, adminRes] = await Promise.allSettled([
     sendEmail({
       to: lead.email,
-      subject: lead.language === "en" ? `Your ${assetNameEn} Access | 7Z Magic` : `رابط وصولك إلى ${assetNameAr} | 7Z Magic`,
+      subject,
       html
     }),
     sendEmail({
