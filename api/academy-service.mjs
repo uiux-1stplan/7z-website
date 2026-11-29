@@ -448,7 +448,7 @@ export async function handleLeadMagnet(body) {
   }
 
   const reference = `7Z-VAULT-${Math.floor(100000 + Math.random() * 900000)}`;
-  const downloadUrl = OFFICIAL_WHOP_URLS.visualStorytellingBundle;
+  const downloadUrl = "https://7z-magic.com/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.pdf";
   const lead = {
     reference,
     campaign: "prompt_vault_5000",

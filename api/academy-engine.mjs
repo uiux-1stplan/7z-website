@@ -1045,7 +1045,7 @@ export async function sendPaymentRejectedEmail(reg, reason = "") {
 
 // 5. Send 5000+ Prompt Vault Lead Magnet Access Email
 export async function sendLeadMagnetEmail(lead) {
-  const vaultUrl = OFFICIAL_WHOP_URLS.visualStorytellingBundle;
+  const vaultUrl = "https://7z-magic.com/assets/downloads/7Z-Magic-5000-AI-Prompts-Vault.pdf";
   const html = buildLeadMagnetEmailHtml(lead, vaultUrl);
   const adminHtml = `<div style="font-family:Arial,sans-serif;padding:16px;"><h3>New Lead Magnet Unlock (5000+ Vault)</h3><p><b>Name:</b> ${lead.fullName}</p><p><b>Email:</b> ${lead.email}</p><p><b>Ref:</b> ${lead.reference}</p></div>`;
   const [userRes, adminRes] = await Promise.allSettled([
