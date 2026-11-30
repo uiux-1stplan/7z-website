@@ -48,5 +48,6 @@ _video_work/
 /_SAFE_BACKUPS/
 /scratch/
 *.xlsx
+*.tsbuildinfo
 7Z_MAGIC_LEGACY_URL_MAPPING_AND_CPANEL_GUIDE.xlsx
 

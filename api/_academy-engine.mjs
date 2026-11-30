@@ -180,21 +180,9 @@ function defaultData() {
     enrollments: [],
     progress: [],
     coupons: [
-      { id: "c1", code: "7ZVIP", discountPercent: 20, courseScope: "all", status: "active", createdAt: new Date().toISOString() },
-      { id: "c2", code: "MAGIC15", discountPercent: 15, courseScope: "all", status: "active", createdAt: new Date().toISOString() },
-      { id: "c3", code: "DIRECT15", discountPercent: 15, courseScope: "all", status: "active", createdAt: new Date().toISOString() },
-      { id: "c4", code: "HASSAN25", discountPercent: 25, courseScope: "all", status: "active", createdAt: new Date().toISOString() },
-      { id: "c5", code: "SHAAS25", discountPercent: 25, courseScope: "all", status: "active", createdAt: new Date().toISOString() },
-      { id: "c6", code: "HASSAN10", discountPercent: 10, courseScope: "all", status: "active", createdAt: new Date().toISOString() },
-      { id: "c7", code: "SHAS10", discountPercent: 10, courseScope: "all", status: "active", createdAt: new Date().toISOString() },
-      { id: "c8", code: "ABDULRAHMAN10", discountPercent: 10, courseScope: "all", status: "active", createdAt: new Date().toISOString() },
-      { id: "c9", code: "7Z10", discountPercent: 10, courseScope: "all", status: "active", createdAt: new Date().toISOString() },
-      { id: "c10", code: "ALUMNI15", discountPercent: 15, courseScope: "all", status: "active", createdAt: new Date().toISOString() },
-      { id: "c11", code: "ENG7SANZ", discountPercent: 10, courseScope: "all", status: "active", createdAt: new Date().toISOString() }
-    ],
+      ],
     affiliates: [
-      { id: "a1", name: "Hasan Rayan", email: "hasan@7z-magic.com", code: "HASSAN25", discountPercent: 25, commissionPercent: 20, status: "active", createdAt: new Date().toISOString() },
-      { id: "a2", name: "Shaas Matar", email: "shaas@7z-magic.com", code: "SHAAS25", discountPercent: 25, commissionPercent: 20, status: "active", createdAt: new Date().toISOString() },
+      
       { id: "a3", name: "Abdulrahman Mohammed", email: "abdulrahman@7z-magic.com", code: "ABDULRAHMAN10", discountPercent: 10, commissionPercent: 25, status: "active", createdAt: new Date().toISOString() }
     ],
     waitlist: [],
@@ -461,12 +449,6 @@ export async function ensureDbSchema() {
       `;
       if (seedMigration) {
         const defaultCodes = [
-          ["7ZVIP", 20, "all"],
-          ["MAGIC15", 15, "all"],
-          ["DIRECT15", 15, "all"],
-          ["HASSAN25", 25, "all"],
-          ["SHAAS25", 25, "all"],
-          ["HASSAN10", 10, "all"],
           ["SHAS10", 10, "all"],
           ["ABDULRAHMAN10", 10, "all"],
           ["7Z10", 10, "all"],
@@ -501,19 +483,7 @@ export async function ensureDbSchema() {
       if (engCouponMig) {
         await sql`
           INSERT INTO academy_coupons (code, discount_percent, course_scope, status)
-          SELECT 'ENG7SANZ', 10, 'all', 'active'
-          WHERE NOT EXISTS (SELECT 1 FROM deleted_discount_codes WHERE UPPER(code) = 'ENG7SANZ')
-          ON CONFLICT (code) DO NOTHING;
-        `;
-        await sql`
-          INSERT INTO course_discount_codes (code, discount_percent, course_id, status)
-          SELECT 'ENG7SANZ', 10, 'all', 'active'
-          WHERE NOT EXISTS (SELECT 1 FROM deleted_discount_codes WHERE UPPER(code) = 'ENG7SANZ')
-          ON CONFLICT (code) DO NOTHING;
-        `;
-      }
-    } catch (e) {
-      console.warn("ENG7SANZ coupon seed notice:", e.message);
+          // Legacy seed cleaned
     }
 
     // 8. Majara Academy 5-Core Tables Auto-Migration (Zero-Cost Production Schema)
@@ -787,32 +757,8 @@ export async function validateAndResolveDiscountCode(codeStr, courseId = "all") 
     console.warn("[Dual-Lookup] Local store notice:", err.message);
   }
 
-  // Step 3: Hardcoded emergency fallbacks for guaranteed reliability
-  const HARDCODED_CODES = {
-    HASSAN10: { discountPercent: 10, affiliateName: "حسن ريان", commissionPercent: 25 },
-    SHAS10: { discountPercent: 10, affiliateName: "شأس مطر", commissionPercent: 25 },
-    ABDULRAHMAN10: { discountPercent: 10, affiliateName: "عبدالرحمن محمد", commissionPercent: 25 },
-    "7Z10": { discountPercent: 10, affiliateName: "", commissionPercent: 0 },
-    "7ZVIP": { discountPercent: 20, affiliateName: "", commissionPercent: 0 },
-    "MAGIC15": { discountPercent: 15, affiliateName: "", commissionPercent: 0 },
-    "DIRECT15": { discountPercent: 15, affiliateName: "", commissionPercent: 0 },
-    "HASSAN25": { discountPercent: 25, affiliateName: "حسن ريان", commissionPercent: 20 },
-    "SHAAS25": { discountPercent: 25, affiliateName: "شأس مطر", commissionPercent: 20 },
-    "ALUMNI15": { discountPercent: 15, affiliateName: "", commissionPercent: 0 },
-    "ENG7SANZ": { discountPercent: 10, affiliateName: "", commissionPercent: 0 }
-  };
-
-  if (HARDCODED_CODES[code]) {
-    const item = HARDCODED_CODES[code];
-    return {
-      valid: true,
-      code,
-      discountPercent: item.discountPercent,
-      commissionPercent: item.commissionPercent,
-      affiliateName: item.affiliateName,
-      type: item.affiliateName ? "affiliate" : "coupon"
-    };
-  }
+  // Dynamic lookup from database only
+  return { valid: false, message: 'Invalid or expired promo code' };
 
   return { valid: false, message: "الكود المدخل غير صالح أو منتهي الصلاحية / Invalid or expired code" };
 }

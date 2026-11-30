@@ -647,10 +647,10 @@ export function wrapMajaraCinemaEmail({
             <td class="studio-header" align="center" style="padding: 38px 24px 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background-color: #111722;">
               <div style="margin-bottom: 12px;">
                 <span class="studio-pass-badge" style="display: inline-block; padding: 5px 14px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #38bdf8; text-transform: uppercase;">
-                  ACCESS PASS // MAJARA STUDIO
+                  ACCESS PASS // 7Z NEXUS STUDIO
                 </span>
               </div>
-              <a href="https://majara.7z-magic.com" target="_blank" style="text-decoration: none; display: inline-block;">
+              <a href="https://nexus.7z-magic.com/student-access" target="_blank" style="text-decoration: none; display: inline-block;">
                 <img src="${BRAND.logoUrl}" alt="${BRAND.name}" width="140" height="40" style="display: block; border: 0; max-width: 140px; height: auto;" />
               </a>
               <div style="font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 11px; color: #818cf8; letter-spacing: 1.8px; margin-top: 10px; text-transform: uppercase; font-weight: 600;">
@@ -669,10 +669,10 @@ export function wrapMajaraCinemaEmail({
           <!-- Studio Footer -->
           <tr>
             <td class="studio-footer" align="center" style="padding: 26px 20px; border-top: 1px solid rgba(255, 255, 255, 0.06); background-color: #07090e; color: #64748b; font-size: 12px; line-height: 1.6;">
-              <p style="margin: 0 0 6px; font-weight: 700; color: #94a3b8; letter-spacing: 0.5px;">7Z MAGIC STUDIOS · MAJARA ACADEMY</p>
+              <p style="margin: 0 0 6px; font-weight: 700; color: #94a3b8; letter-spacing: 0.5px;">7Z MAGIC STUDIOS · 7Z NEXUS</p>
               <p style="margin: 0 0 8px;">
                 <a href="mailto:${BRAND.adminEmail}" style="color: #38bdf8; text-decoration: none;">${BRAND.adminEmail}</a> · 
-                <a href="https://majara.7z-magic.com" target="_blank" style="color: #38bdf8; text-decoration: none;">majara.7z-magic.com</a>
+                <a href="https://nexus.7z-magic.com/student-access" target="_blank" style="color: #38bdf8; text-decoration: none;">nexus.7z-magic.com/student-access</a>
               </p>
               <p style="margin: 0; font-size: 11px; color: #475569;">
                 &copy; 2026 7Z Magic Studios. All rights reserved. Single-Session Forensic Lock Active.
@@ -692,7 +692,7 @@ export function buildStudentActivationHtml({ fullName, studentName, email, activ
   const studentEmail = email || "";
   const bodyHtml = `
     <div style="text-align: center; margin-bottom: 26px;">
-      <h1 style="color: #ffffff; font-size: 24px; margin: 0 0 8px; font-weight: 800; letter-spacing: -0.3px;">Welcome to the Studio, ${name}</h1>
+      <h1 style="color: #ffffff; font-size: 24px; margin: 0 0 8px; font-weight: 800; letter-spacing: -0.3px;">Welcome to 7Z Nexus Studio, ${name}</h1>
       <p style="color: #94a3b8; font-size: 14px; margin: 0; line-height: 1.6;">Your VIP student clearance has been provisioned. Activate your security keycard to unlock high-definition masterclasses, forensic study environments, and raw production deliverables.</p>
     </div>
 
@@ -733,8 +733,8 @@ export function buildStudentActivationHtml({ fullName, studentName, email, activ
   `;
 
   return wrapMajaraCinemaEmail({
-    title: "VIP Studio Access Pass // Majara Academy",
-    preheader: `Welcome to Majara Academy, ${name}. Your VIP Studio pass is active.`,
+    title: "VIP Studio Access Pass // 7Z Nexus",
+    preheader: `Welcome to 7Z Nexus, ${name}. Your VIP Studio pass is active.`,
     bodyHtml,
     passCode: "VIP-KEY-ACTIVATION"
   });
@@ -746,27 +746,27 @@ export function buildStudentPasswordResetHtml({ fullName, studentName, email, re
   const bodyHtml = `
     <div style="text-align: center; margin-bottom: 26px;">
       <h1 style="color: #ffffff; font-size: 24px; margin: 0 0 8px; font-weight: 800; letter-spacing: -0.3px;">Security Keycard Reset</h1>
-      <p style="color: #94a3b8; font-size: 14px; margin: 0; line-height: 1.6;">Hello <strong>${name}</strong>, an authorization request was initiated to reset your Majara Studio access keycard.</p>
+      <p style="color: #94a3b8; font-size: 14px; margin: 0; line-height: 1.6;">Hello <strong>${name}</strong>, an authorization request was initiated to reset your 7Z Nexus Studio access keycard.</p>
     </div>
 
     <div class="studio-card">
-      <div style="font-size: 11px; color: #fbbf24; font-weight: 800; text-transform: uppercase; margin-bottom: 14px; letter-spacing: 1.2px;">SECURITY DISPATCH DETAILS</div>
+      <div style="font-size: 11px; color: #38bdf8; font-weight: 800; text-transform: uppercase; margin-bottom: 14px; letter-spacing: 1.2px;">SECURITY DISPATCH DETAILS</div>
       <div class="pass-row">
         <div class="pass-label">Target Account</div>
         <div class="pass-val">${studentEmail}</div>
       </div>
       <div class="pass-row">
         <div class="pass-label">Token Validity</div>
-        <div class="pass-val" style="color: #fbbf24;">Expires in 2 Hours</div>
+        <div class="pass-val" style="color: #38bdf8;">Expires in 2 Hours</div>
       </div>
       <div class="pass-row" style="border-bottom: none;">
         <div class="pass-label">Target Portal</div>
-        <div class="pass-val" style="color: #38bdf8;">majara.7z-magic.com</div>
+        <div class="pass-val" style="color: #38bdf8;">nexus.7z-magic.com/student-access</div>
       </div>
     </div>
 
     <div style="text-align: center; margin: 32px 0 16px;">
-      <a href="${resetLink}" class="cta-cinema-btn" target="_blank" style="background: linear-gradient(135deg, #d97706 0%, #fbbf24 100%); box-shadow: 0 0 24px rgba(251, 191, 36, 0.4);">
+      <a href="${resetLink}" class="cta-cinema-btn" target="_blank" style="background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%); box-shadow: 0 0 24px rgba(56, 189, 248, 0.4);">
         Reset Access Keycard →
       </a>
     </div>
@@ -777,14 +777,14 @@ export function buildStudentPasswordResetHtml({ fullName, studentName, email, re
   `;
 
   return wrapMajaraCinemaEmail({
-    title: "Security Keycard Reset // Majara Studio",
+    title: "Security Keycard Reset // 7Z Nexus Studio",
     preheader: `Security reset authorization for ${studentEmail || name}`,
     bodyHtml,
     passCode: "SEC-RESET-DISPATCH"
   });
 }
 
-export function buildCourseUnlockedHtml({ fullName, studentName, email, courseTitle, portalUrl = "https://majara.7z-magic.com/learn/", classroomLink }) {
+export function buildCourseUnlockedHtml({ fullName, studentName, email, courseTitle, portalUrl = "https://nexus.7z-magic.com/student-access", classroomLink }) {
   const name = fullName || studentName || "Student";
   const studentEmail = email || "";
   const targetLink = classroomLink || portalUrl;

@@ -1,0 +1,29 @@
+/* 7Z Magic & Majara Academy Global Content Shield */
+html:not(.admin-shield-exempt),
+html:not(.admin-shield-exempt) body,
+html:not(.admin-shield-exempt) *:not(input):not(textarea):not(select):not([contenteditable="true"]) {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+
+html:not(.admin-shield-exempt) img,
+html:not(.admin-shield-exempt) video,
+html:not(.admin-shield-exempt) svg,
+html:not(.admin-shield-exempt) canvas {
+  -webkit-user-drag: none !important;
+  user-drag: none !important;
+}
+
+html:not(.admin-shield-exempt) input,
+html:not(.admin-shield-exempt) textarea,
+html:not(.admin-shield-exempt) select,
+html:not(.admin-shield-exempt) [contenteditable="true"] {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+  cursor: text !important;
+}

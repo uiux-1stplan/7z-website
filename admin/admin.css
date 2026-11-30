@@ -4119,7 +4119,7 @@ html, body, html[data-7z-core], body[data-7z-core], html[data-z7-core], body[dat
 
 #clerk-signin .cl-formButtonPrimary:hover,
 #clerk-signin button[type="submit"]:hover {
-  background: linear-gradient(135deg, #f0dcab 0%, #d4af37 50%, #c8a96e 100%) !important;
+  background: linear-gradient(135deg, #f0dcab 0%, #38BDF8 50%, #c8a96e 100%) !important;
   transform: translateY(-1px) !important;
   box-shadow: 0 8px 24px rgba(200, 169, 110, 0.45) !important;
   filter: brightness(1.05) !important;
@@ -4186,9 +4186,9 @@ html, body, html[data-7z-core], body[data-7z-core], html[data-z7-core], body[dat
   gap: 16px !important;
 }
 
-.kpi-val-amber { color: #f59e0b !important; }
+.kpi-val-amber { color: #0284C7 !important; }
 .kpi-val-sky { color: #38bdf8 !important; }
-.kpi-val-gold { color: #d4af37 !important; }
+.kpi-val-gold { color: #38BDF8 !important; }
 .kpi-val-emerald { color: #10b981 !important; }
 
 .mt-16 { margin-top: 16px !important; }
@@ -4219,7 +4219,7 @@ html, body, html[data-7z-core], body[data-7z-core], html[data-z7-core], body[dat
 }
 
 .receipt-eyebrow {
-  color: #d4af37 !important;
+  color: #38BDF8 !important;
 }
 
 .receipt-title {

@@ -19,7 +19,7 @@ import {
   getPublicCatalog,
   getAdminData,
   handleAdminAction
-} from "./api/academy-service.mjs";
+} from "./api/_academy-service.mjs";
 import { resolveProductPriceUsd } from "./lib/marketplace-catalog.mjs";
 
 const root = resolve(fileURLToPath(new URL(".", import.meta.url)));
@@ -1065,13 +1065,13 @@ async function handleApi(req, res, url) {
     if (!requireAdmin(req, res)) return true;
     if (req.method === "GET") {
       if (url.searchParams.get("action") === "majara-data" || url.searchParams.get("view") === "majara-data") {
-        const { getMajaraCourses, getMajaraStudents } = await import("./api/academy-engine.mjs");
+        const { getMajaraCourses, getMajaraStudents } = await import("./api/_academy-engine.mjs");
         const [courses, students] = await Promise.all([getMajaraCourses(), getMajaraStudents()]);
         sendJson(res, 200, { ok: true, courses, students });
         return true;
       }
       if (url.searchParams.get("action") === "majara-lessons" || url.searchParams.get("view") === "majara-lessons") {
-        const { getMajaraLessons } = await import("./api/academy-engine.mjs");
+        const { getMajaraLessons } = await import("./api/_academy-engine.mjs");
         const lessons = await getMajaraLessons(url.searchParams.get("courseId") || url.searchParams.get("id"));
         sendJson(res, 200, { ok: true, lessons });
         return true;

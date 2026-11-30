@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { randomUUID } from "node:crypto";
 import { get, issueSignedToken, presignUrl } from "@vercel/blob";
 import { prepare, sqlClient, sendZohoMail, workbook } from "./course-registration.js";
-import { validateAndResolveDiscountCode } from "./academy-engine.mjs";
+import { validateAndResolveDiscountCode } from "./_academy-engine.mjs";
 
 const COURSES = Object.freeze({ "cinematic-film": { name: "7Z AI Cinematic Filmmaking", capacity: 60 }, "ai-engineering": { name: "دورة الذكاء الاصطناعي للمهندسين", capacity: 40 } });
 const DEFAULT_COURSE = "cinematic-film";
