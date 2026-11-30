@@ -1043,6 +1043,23 @@ async function handleApi(req, res, url) {
     return true;
   }
 
+  // Talent Partnership API Handler for Local Server
+  if (url.pathname === "/api/talent-partnership" || url.pathname.startsWith("/api/talent-partnership")) {
+    const talentHandler = (await import("./api/talent-partnership.js")).default;
+    req.query = Object.fromEntries(url.searchParams.entries());
+    if (req.method === "POST" && !req.body) {
+      req.body = await readJsonBody(req).catch(() => ({}));
+    }
+    if (!res.status) {
+      res.status = (code) => { res.statusCode = code; return res; };
+    }
+    if (!res.json) {
+      res.json = (data) => { sendJson(res, res.statusCode || 200, data); return res; };
+    }
+    await talentHandler(req, res);
+    return true;
+  }
+
   // Course Engine Fallback for Local Server
   if (url.pathname === "/api/admin/course-engine") {
     if (!requireAdmin(req, res)) return true;

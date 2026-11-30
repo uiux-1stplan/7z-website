@@ -108,6 +108,36 @@
       "source": "/marketplace/ai-engineering/(.*)",
       "destination": "/marketplace/ai-for-engineers/$1",
       "statusCode": 301
+    },
+    {
+      "source": "/Talent-Partnership",
+      "destination": "/talent-partnership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Talent-Partnership/",
+      "destination": "/talent-partnership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/talent",
+      "destination": "/talent-partnership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/talent/",
+      "destination": "/talent-partnership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/creator-partnership",
+      "destination": "/talent-partnership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/creator-partnership/",
+      "destination": "/talent-partnership/",
+      "statusCode": 301
     }
   ],
   "headers": [
@@ -382,6 +412,18 @@
         }
       ],
       "destination": "/learn/index.html"
+    },
+    {
+      "source": "/api/talent-partnership",
+      "destination": "/api/talent-partnership"
+    },
+    {
+      "source": "/talent-partnership",
+      "destination": "/talent-partnership/index.html"
+    },
+    {
+      "source": "/talent-partnership/",
+      "destination": "/talent-partnership/index.html"
     },
     {
       "source": "/api/student-portal",
