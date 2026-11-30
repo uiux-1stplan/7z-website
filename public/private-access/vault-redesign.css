@@ -1,0 +1,537 @@
+/* ==========================================================================
+   7Z MAGIC — VIP CLIENT PORTAL & LOGIN CHAMBER
+   Consumes Official 7Z Tokens v3.0.0 (Liquid Glass System)
+   Zero Raw Unscoped Colors · 68° Signature Diagonal Prism Cut
+   ========================================================================== */
+
+:root {
+  --vault-bg: var(--bg-void, var(--7z-void, #020305));
+  --vault-card-bg: var(--surface, #0C1119);
+  --vault-card-border: var(--line, #1F2A38);
+  --vault-card-shadow: 0 32px 84px -24px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  --vault-title: var(--text, #EAF1F8);
+  --vault-text: var(--text, #EAF1F8);
+  --vault-text-muted: var(--text-2, #A7B6C9);
+  --vault-text-subtle: var(--text-muted, #7C8CA1);
+
+  --vault-accent: var(--accent-strong, #2E7FD1);
+  --vault-teal: var(--accent, #6BA8E5);
+  --vault-accent-soft: var(--accent-soft, rgba(107,168,229,.12));
+  --vault-accent-border: var(--accent-line, rgba(107,168,229,.28));
+  --vault-accent-glow: 0 0 24px var(--accent-glow, rgba(46,127,209,.34));
+
+  --vault-input-bg: var(--surface, #0C1119);
+  --vault-input-text: var(--text, #EAF1F8);
+  --vault-input-border: var(--line, #1F2A38);
+  --vault-input-placeholder: var(--text-faint, #5A697D);
+  --vault-input-focus-border: var(--focus-ring, #8FC0F0);
+  --vault-input-focus-ring: var(--accent-glow, rgba(46,127,209,.34));
+  --vault-input-focus-bg: var(--surface-raised, #111823);
+
+  --vault-btn-bg: linear-gradient(135deg, var(--accent-strong, #2E7FD1) 0%, var(--accent-active, #4E93DC) 100%);
+  --vault-btn-hover: linear-gradient(135deg, var(--accent-hover, #8FC0F0) 0%, var(--accent-strong, #2E7FD1) 100%);
+  --vault-btn-border: var(--accent-line, rgba(107,168,229,.28));
+  --vault-btn-text: var(--btn-primary-fg, #05070A);
+  --vault-btn-shadow: 0 8px 24px var(--accent-glow, rgba(46,127,209,.34));
+
+  --vault-emerald: var(--ok, #3FA87E);
+  --vault-emerald-glow: rgba(63, 168, 126, 0.3);
+  --vault-security-border: var(--line-faint, #151D28);
+  --vault-security-text: var(--text-muted, #7C8CA1);
+
+  --z7-mono: var(--font-mono, "JetBrains Mono", monospace);
+}
+
+:root[data-theme="light"] {
+  --vault-bg: var(--bg, #F4F7FA);
+  --vault-card-bg: var(--surface, #FFFFFF);
+  --vault-card-border: var(--line, #D2DCE7);
+  --vault-card-shadow: 0 20px 50px -15px rgba(18, 45, 80, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  --vault-title: var(--text, #0B1017);
+  --vault-text: var(--text, #0B1017);
+  --vault-text-muted: var(--text-2, #3C4959);
+  --vault-text-subtle: var(--text-muted, #5E6C7E);
+
+  --vault-accent: var(--accent-strong, #1F69B0);
+  --vault-teal: var(--accent, #17548F);
+  --vault-accent-soft: var(--accent-soft, rgba(23,84,143,.09));
+  --vault-accent-border: var(--accent-line, rgba(23,84,143,.24));
+  --vault-accent-glow: 0 4px 16px var(--accent-glow, rgba(31,105,176,.22));
+
+  --vault-input-bg: var(--surface-hi, #EEF3F8);
+  --vault-input-text: var(--text, #0B1017);
+  --vault-input-border: var(--line, #D2DCE7);
+  --vault-input-placeholder: var(--text-faint, #7E8C9E);
+  --vault-input-focus-border: var(--focus-ring, #17548F);
+  --vault-input-focus-ring: var(--accent-soft, rgba(23,84,143,.18));
+  --vault-input-focus-bg: var(--surface, #FFFFFF);
+
+  --vault-btn-bg: linear-gradient(135deg, var(--accent-strong, #1F69B0) 0%, var(--accent-hover, #123F6D) 100%);
+  --vault-btn-hover: linear-gradient(135deg, var(--accent-hover, #123F6D) 0%, var(--accent-active, #0A2A4D) 100%);
+  --vault-btn-border: var(--accent-line, rgba(23,84,143,.24));
+  --vault-btn-text: var(--btn-primary-fg, #FFFFFF);
+  --vault-btn-shadow: 0 4px 16px var(--accent-glow, rgba(31,105,176,.22));
+
+  --vault-emerald: var(--ok, #1F6B4C);
+  --vault-emerald-glow: rgba(31, 107, 76, 0.2);
+  --vault-security-border: var(--line-faint, #E2E9F1);
+  --vault-security-text: var(--text-muted, #5E6C7E);
+}
+
+/* Page Base */
+html[data-z7-core] body.z7pa-page {
+  background-color: var(--vault-bg) !important;
+  color: var(--vault-text) !important;
+  min-height: 100vh !important;
+  overflow-x: hidden !important;
+  transition: background-color 0.25s ease, color 0.25s ease !important;
+}
+
+body.z7pa-page #atmosphere {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+body.z7pa-page .grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+}
+
+/* Hide marketing navbar completely on private-access portal */
+.z7-header,
+#site-header-slot {
+  display: none !important;
+}
+
+/* Minimal VIP Utility Top Bar */
+.z7-portal-utility-bar {
+  position: relative;
+  z-index: 50;
+  width: 100%;
+  border-bottom: 1px solid var(--vault-card-border);
+  background: var(--surface, rgba(12, 17, 25, 0.75));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.z7-portal-utility-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 56px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.z7-portal-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--z7-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.z7-portal-brand-kicker {
+  font-weight: 800;
+  color: var(--vault-title);
+}
+
+.z7-portal-brand-sep {
+  color: var(--vault-accent);
+  opacity: 0.6;
+}
+
+.z7-portal-brand-sub {
+  font-weight: 500;
+  color: var(--vault-text-muted);
+  font-size: 11px;
+}
+
+.z7-portal-utility-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.z7-portal-theme-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  background: var(--surface-raised, #111823) !important;
+  border: 1px solid var(--border, #1F2A38) !important;
+  color: var(--text, #EAF1F8) !important;
+  cursor: pointer !important;
+  transition: all 200ms var(--ease-cine, cubic-bezier(.16,1,.3,1)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+.z7-portal-theme-btn:hover {
+  background: var(--surface-hi, #17202D) !important;
+  border-color: var(--7z-blue-500, #2E7FD1) !important;
+  transform: translateY(-1.5px) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+}
+
+.z7-portal-theme-btn:active {
+  transform: scale(0.985) !important;
+}
+
+.z7-portal-theme-btn .theme-svg {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  color: var(--text, #EAF1F8) !important;
+  stroke: currentColor !important;
+  pointer-events: none !important;
+}
+
+/* In dark mode, show moon icon */
+:root[data-theme="dark"] .z7-portal-theme-btn .theme-svg--sun {
+  display: none !important;
+}
+:root[data-theme="dark"] .z7-portal-theme-btn .theme-svg--moon {
+  display: block !important;
+}
+
+/* In light mode, show sun icon */
+:root[data-theme="light"] .z7-portal-theme-btn .theme-svg--moon {
+  display: none !important;
+}
+:root[data-theme="light"] .z7-portal-theme-btn .theme-svg--sun {
+  display: block !important;
+  color: #05070A !important;
+}
+
+.z7-portal-exit-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 38px !important;
+  padding: 0 16px !important;
+  border-radius: 10px !important;
+  background: var(--surface-raised, #111823) !important;
+  border: 1px solid var(--border, #1F2A38) !important;
+  color: var(--text, #EAF1F8) !important;
+  font-family: var(--z7-mono, monospace) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: all 200ms var(--ease-cine, cubic-bezier(.16,1,.3,1)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+.z7-portal-exit-link:hover {
+  background: var(--surface-hi, #17202D) !important;
+  border-color: var(--7z-blue-500, #2E7FD1) !important;
+  color: #fff !important;
+  transform: translateY(-1.5px) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+}
+
+.z7-portal-exit-link:active {
+  transform: scale(0.985) !important;
+}
+
+/* Login Chamber Section — NO ARTIFICIAL OUTER BOX FRAME */
+.z7-login-vault {
+  position: relative !important;
+  z-index: 10 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: calc(100vh - 120px) !important;
+  margin: 0 auto !important;
+  padding: 40px 16px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.z7-login-vault__aura {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(650px, 90vw);
+  height: 480px;
+  background: radial-gradient(circle, var(--accent-soft, rgba(46,127,209,.15)) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(50px);
+}
+
+/* Centered Liquid Glass Authentication Chamber */
+.z7-login-vault__card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 40px);
+  border-radius: var(--r-glass, 22px);
+  background: var(--vault-card-bg);
+  border: 1px solid var(--vault-card-border);
+  box-shadow: var(--vault-card-shadow);
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(var(--glass-sat, 170%));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(var(--glass-sat, 170%));
+  transition: transform var(--d-base, 300ms) var(--ease-out, ease), box-shadow var(--d-base, 300ms) var(--ease-out, ease);
+}
+
+.z7-login-vault__brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.z7-login-vault__mark img {
+  width: 48px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px var(--accent-glow, rgba(46,127,209,.34)));
+}
+
+.z7-login-vault__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: var(--vault-accent-soft);
+  border: 1px solid var(--vault-accent-border);
+  color: var(--vault-accent);
+  font: 700 10px var(--z7-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.z7-login-vault__badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vault-accent);
+  box-shadow: 0 0 8px var(--vault-accent);
+}
+
+/* 68° Signature Diagonal Prism Accent Cut */
+.z7-login-vault__prism-cut {
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(var(--angle, 68deg), var(--accent-strong, #2E7FD1) 0%, var(--7z-glow, #5CC4FF) 50%, var(--7z-ice-hi, #D6EBFF) 100%);
+  box-shadow: 0 0 12px var(--accent-glow, rgba(46,127,209,.34));
+  margin: 14px 0 20px;
+  border-radius: 2px;
+  clip-path: polygon(0 0, 100% calc(3px * 0.404), 100% 100%, 0 calc(100% - 3px * 0.404));
+}
+
+.z7icx__form-kicker {
+  font: 700 10px var(--z7-mono);
+  letter-spacing: 0.18em;
+  color: var(--vault-accent);
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+
+.z7-login-vault__title {
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--vault-title);
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+.z7icx__intro {
+  font-size: 13.5px;
+  color: var(--vault-text-muted);
+  line-height: 1.5;
+  margin: 0 0 24px;
+}
+
+/* Form Fields */
+.z7icx__form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.z7icx__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.z7icx__field span {
+  font: 700 10px var(--z7-mono);
+  letter-spacing: 0.14em;
+  color: var(--vault-text-subtle);
+  text-transform: uppercase;
+}
+
+.z7icx__field input {
+  height: 48px;
+  width: 100%;
+  padding-inline: 16px;
+  border-radius: 12px;
+  background: var(--vault-input-bg);
+  border: 1px solid var(--vault-input-border);
+  color: var(--vault-input-text);
+  font: 500 14px var(--z7-mono);
+  outline: none;
+  transition: all var(--d-fast, 160ms) ease;
+}
+
+.z7icx__field input::placeholder {
+  color: var(--vault-input-placeholder);
+  font-family: inherit;
+}
+
+.z7icx__field input:focus {
+  background: var(--vault-input-focus-bg);
+  border-color: var(--vault-input-focus-border);
+  box-shadow: 0 0 0 3px var(--vault-input-focus-ring);
+}
+
+/* Tier 1 Primary Submit Button */
+.z7-login-vault .z7icx__submit,
+.z7icx__submit {
+  height: 48px !important;
+  min-height: 48px !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #2E7FD1 0%, #1d63b8 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+  font: 700 13px var(--z7-mono) !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 18px rgba(46, 127, 209, 0.42) !important;
+  transition: all 200ms var(--ease-cine) !important;
+  margin-top: 8px !important;
+}
+
+.z7-login-vault .z7icx__submit:hover,
+.z7icx__submit:hover {
+  transform: translateY(-1.5px) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 24px rgba(46, 127, 209, 0.65) !important;
+  background: linear-gradient(135deg, #358be2 0%, #206ec9 100%) !important;
+}
+
+.z7-login-vault .z7icx__submit:active,
+.z7icx__submit:active {
+  transform: scale(0.985) !important;
+}
+
+.z7icx__submit b {
+  font-size: 15px !important;
+  transition: transform 200ms ease !important;
+}
+
+.z7icx__submit:hover b {
+  transform: translate(2px, -2px) !important;
+}
+
+.z7pa-login__message {
+  min-height: 20px;
+  font: 600 12px var(--z7-mono);
+  margin: 4px 0 0;
+  text-align: center;
+}
+
+.z7pa-login__message.is-error {
+  color: var(--danger, #E0655A);
+}
+
+.z7pa-login__message.is-success {
+  color: var(--ok, #3FA87E);
+}
+
+/* Security Note */
+.z7-login-vault__security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--vault-security-border);
+  font: 600 10.5px var(--z7-mono);
+  letter-spacing: 0.08em;
+  color: var(--vault-security-text);
+}
+
+.z7-login-vault__security span {
+  color: var(--vault-emerald);
+  font-size: 8px;
+  animation: pulse-dot 2s infinite ease-in-out;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+@media (max-width: 480px) {
+  .z7-login-vault__card {
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+}
+
+
+/* ==========================================================================
+   7Z CREATIVE STUDIO — SURGICAL SCROLL UNLOCK DIRECTIVE · v6.1
+   ========================================================================== */
+
+html, body, html[data-z7-core], body[data-z7-core], body.z7pa-page {
+  height: auto !important;
+  min-height: 100dvh !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  position: static !important;
+  touch-action: pan-y !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+.subpage-main,
+.z7pa-page,
+.z7-login-vault,
+#z7-client-private-files,
+.z7-client-private-files,
+#portalVaultView,
+.z7-portal-shell,
+.portal-files-grid,
+.z7pa-hero,
+.z7pa-library {
+  min-height: 100dvh !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding-bottom: 64px !important;
+}
