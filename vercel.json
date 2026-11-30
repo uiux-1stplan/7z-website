@@ -4,25 +4,69 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/",
+      "source": "/marketplace",
       "has": [
         {
           "type": "host",
-          "value": "majara.7z-magic.com"
+          "value": "7z-magic.com"
         }
       ],
-      "destination": "/learn/",
-      "permanent": false
+      "destination": "https://nexus.7z-magic.com/",
+      "permanent": true
     },
     {
-      "source": "/marketplace/:path*",
+      "source": "/marketplace/",
       "has": [
         {
           "type": "host",
-          "value": "majara.7z-magic.com"
+          "value": "7z-magic.com"
         }
       ],
-      "destination": "https://7z-magic.com/marketplace/:path*",
+      "destination": "https://nexus.7z-magic.com/",
+      "permanent": true
+    },
+    {
+      "source": "/learn",
+      "has": [
+        {
+          "type": "host",
+          "value": "7z-magic.com"
+        }
+      ],
+      "destination": "https://nexus.7z-magic.com/student-access",
+      "permanent": true
+    },
+    {
+      "source": "/learn/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "7z-magic.com"
+        }
+      ],
+      "destination": "https://nexus.7z-magic.com/student-access",
+      "permanent": true
+    },
+    {
+      "source": "/private-access",
+      "has": [
+        {
+          "type": "host",
+          "value": "7z-magic.com"
+        }
+      ],
+      "destination": "https://nexus.7z-magic.com/private-access/",
+      "permanent": true
+    },
+    {
+      "source": "/private-access/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "7z-magic.com"
+        }
+      ],
+      "destination": "https://nexus.7z-magic.com/private-access/:path*",
       "permanent": true
     },
     {
@@ -30,10 +74,32 @@
       "has": [
         {
           "type": "host",
-          "value": "majara.7z-magic.com"
+          "value": "nexus.7z-magic.com"
         }
       ],
       "destination": "https://7z-magic.com/admin/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/learn",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/student-access",
+      "permanent": true
+    },
+    {
+      "source": "/learn/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/student-access",
       "permanent": true
     },
     {
@@ -420,20 +486,180 @@
       "has": [
         {
           "type": "host",
-          "value": "majara.7z-magic.com"
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/index.html"
+    },
+    {
+      "source": "/marketplace",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/index.html"
+    },
+    {
+      "source": "/marketplace/",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/index.html"
+    },
+    {
+      "source": "/marketplace/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/:path*"
+    },
+    {
+      "source": "/ai-for-engineers",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/ai-for-engineers/index.html"
+    },
+    {
+      "source": "/ai-for-engineers/",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/ai-for-engineers/index.html"
+    },
+    {
+      "source": "/ai-for-engineers/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/ai-for-engineers/:path*"
+    },
+    {
+      "source": "/cinematic-filmmaking-with-ai",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/cinematic-filmmaking-with-ai/index.html"
+    },
+    {
+      "source": "/cinematic-filmmaking-with-ai/",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/cinematic-filmmaking-with-ai/index.html"
+    },
+    {
+      "source": "/cinematic-filmmaking-with-ai/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/cinematic-filmmaking-with-ai/:path*"
+    },
+    {
+      "source": "/student-access",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
         }
       ],
       "destination": "/learn/index.html"
     },
     {
-      "source": "/:path((?!api/|assets/|learn/).*)",
+      "source": "/student-access/",
       "has": [
         {
           "type": "host",
-          "value": "majara.7z-magic.com"
+          "value": "nexus.7z-magic.com"
         }
       ],
       "destination": "/learn/index.html"
+    },
+    {
+      "source": "/student-access/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/learn/index.html"
+    },
+    {
+      "source": "/private-access",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/private-access/index.html"
+    },
+    {
+      "source": "/private-access/",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/private-access/index.html"
+    },
+    {
+      "source": "/private-access/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/private-access/:path*"
+    },
+    {
+      "source": "/student-access",
+      "destination": "/learn/index.html"
+    },
+    {
+      "source": "/student-access/",
+      "destination": "/learn/index.html"
+    },
+    {
+      "source": "/student-access/:path*",
+      "destination": "/learn/index.html"
+    },
+    {
+      "source": "/private-access",
+      "destination": "/private-access/index.html"
+    },
+    {
+      "source": "/private-access/",
+      "destination": "/private-access/index.html"
     },
     {
       "source": "/api/talent-partnership",

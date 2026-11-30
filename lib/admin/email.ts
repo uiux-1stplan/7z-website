@@ -38,8 +38,8 @@ export async function sendAvantGardeCinemaPass(params: {
   const transporter = getTransporter();
   const fromUser = process.env.ZOHO_SMTP_USER || "creative@7z-magic.com";
 
-  const accessUrl = `https://majara.7z-magic.com/`;
-  const subject = `7Z Magic — Your Avant-Garde Cinema Pass has been Approved & Activated`;
+  const accessUrl = `https://nexus.7z-magic.com/student-access`;
+  const subject = `7Z Nexus — Your Avant-Garde Cinema Pass has been Approved & Activated`;
 
   const html = `
 <!DOCTYPE html>
@@ -60,7 +60,7 @@ export async function sendAvantGardeCinemaPass(params: {
                 AVANT-GARDE CINEMA PASS · OFFICIAL CONFIRMATION
               </span>
               <h1 style="margin: 12px 0 0; font-size: 24px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em;">
-                7Z MAGIC ACADEMY
+                7Z NEXUS ACADEMY
               </h1>
             </td>
           </tr>
@@ -78,15 +78,15 @@ export async function sendAvantGardeCinemaPass(params: {
                   Course Studio Access
                 </p>
                 <p style="margin: 0 0 18px; font-size: 14px; color: #FFFFFF;">
-                  Student Portal: <strong style="color: #38BDF8;">majara.7z-magic.com</strong><br>
+                  Student Portal: <strong style="color: #38BDF8;">nexus.7z-magic.com/student-access</strong><br>
                   Registered Email: <strong style="color: #FFFFFF;">${params.toEmail}</strong>
                 </p>
                 <a href="${accessUrl}" style="display: inline-block; background-color: #2563EB; color: #FFFFFF; text-decoration: none; padding: 14px 32px; border-radius: 9999px; font-size: 14px; font-weight: 700; letter-spacing: 0.02em; box-shadow: 0 4px 14px rgba(37,99,235,0.4);">
-                  Enter Majara Academy Studio →
+                  Enter 7Z Nexus Studio →
                 </a>
               </div>
               <p style="margin: 0 0 12px; font-size: 13px; color: #64748B;">
-                Note: 7Z Magic enforces Single-Session Lock protection and Forensic Watermarking for proprietary academic content.
+                Note: 7Z Nexus enforces Single-Session Lock protection and Forensic Watermarking for proprietary academic content.
               </p>
             </td>
           </tr>
@@ -105,7 +105,7 @@ export async function sendAvantGardeCinemaPass(params: {
   `;
 
   await transporter.sendMail({
-    from: `"7Z Magic Academy" <${fromUser}>`,
+    from: `"7Z Nexus" <${fromUser}>`,
     to: params.toEmail,
     subject,
     html
