@@ -28,6 +28,7 @@
         "vercel": "^68.0.0"
     },
     "scripts": {
+        "build": "next build",
         "verify:design": "node scripts/verify-design.mjs"
     }
 }
