@@ -52,7 +52,8 @@ const nextConfig = {
     ];
   },
   async rewrites() {
-    return [
+    return {
+      beforeFiles: [
       // NEXUS HOST ROUTING (has: host nexus.7z-magic.com)
       // a) https://nexus.7z-magic.com/ -> Marketplace
       {
@@ -216,7 +217,10 @@ const nextConfig = {
         source: "/learn/",
         destination: "/learn/index.html",
       },
-    ];
+    ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   eslint: {
     ignoreDuringBuilds: true,
