@@ -77,6 +77,7 @@ export default function AcademyBuilderPage() {
     storageSourceType: "youtube" | "gdrive" | "mixed";
     driveFolderUrl: string;
     isPublished: boolean;
+    alsoListInMarketplace: boolean;
   } | null>(null);
 
   // Lesson Modal State (100% JSON-Free)
@@ -211,7 +212,8 @@ export default function AcademyBuilderPage() {
             priceUsd: Number(editingCourse.priceUsd || 0),
             storageSourceType: editingCourse.storageSourceType,
             driveFolderUrl: editingCourse.driveFolderUrl.trim() || null,
-            isPublished: editingCourse.isPublished
+            isPublished: editingCourse.isPublished,
+            alsoListInMarketplace: editingCourse.alsoListInMarketplace
           }
         })
       });
@@ -297,7 +299,8 @@ export default function AcademyBuilderPage() {
                 priceUsd: 149,
                 storageSourceType: "mixed",
                 driveFolderUrl: "",
-                isPublished: true
+                isPublished: true,
+                alsoListInMarketplace: true
               })
             }
             className="btn btn-secondary btn-sm"
@@ -394,7 +397,8 @@ export default function AcademyBuilderPage() {
                   priceUsd: Number(currentCourse.price_usd || 0),
                   storageSourceType: (currentCourse.storage_source_type as any) || "mixed",
                   driveFolderUrl: currentCourse.drive_folder_url || "",
-                  isPublished: currentCourse.is_published
+                  isPublished: currentCourse.is_published,
+                  alsoListInMarketplace: true
                 })
               }
               className="btn btn-secondary btn-sm"
@@ -948,18 +952,33 @@ export default function AcademyBuilderPage() {
                 </div>
               </div>
 
-              {/* Publication Status Toggle */}
-              <div className="form-group" style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "14px" }}>
-                <input
-                  type="checkbox"
-                  id="coursePublishedCheck"
-                  checked={editingCourse.isPublished}
-                  onChange={(e) => setEditingCourse({ ...editingCourse, isPublished: e.target.checked })}
-                  style={{ width: "16px", height: "16px" }}
-                />
-                <label htmlFor="coursePublishedCheck" style={{ fontSize: "13px", fontWeight: 600, color: "var(--admin-text-main)", cursor: "pointer" }}>
-                  Publish Course (Active &amp; accessible in Majara Portal)
-                </label>
+              {/* Publication Status & Marketplace Sync Toggles */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "14px" }}>
+                <div className="form-group" style={{ display: "flex", alignItems: "center", gap: "10px", margin: 0 }}>
+                  <input
+                    type="checkbox"
+                    id="coursePublishedCheck"
+                    checked={editingCourse.isPublished}
+                    onChange={(e) => setEditingCourse({ ...editingCourse, isPublished: e.target.checked })}
+                    style={{ width: "16px", height: "16px" }}
+                  />
+                  <label htmlFor="coursePublishedCheck" style={{ fontSize: "13px", fontWeight: 600, color: "var(--admin-text-main)", cursor: "pointer" }}>
+                    Publish Course (Active &amp; accessible in Majara Portal)
+                  </label>
+                </div>
+
+                <div className="form-group" style={{ display: "flex", alignItems: "center", gap: "10px", margin: 0 }}>
+                  <input
+                    type="checkbox"
+                    id="courseMarketplaceCheck"
+                    checked={editingCourse.alsoListInMarketplace}
+                    onChange={(e) => setEditingCourse({ ...editingCourse, alsoListInMarketplace: e.target.checked })}
+                    style={{ width: "16px", height: "16px" }}
+                  />
+                  <label htmlFor="courseMarketplaceCheck" style={{ fontSize: "13px", fontWeight: 600, color: "var(--admin-text-main)", cursor: "pointer" }}>
+                    Also list in Marketplace Catalog (Syncs to marketplace_products &amp; /admin/catalog)
+                  </label>
+                </div>
               </div>
 
               <div className="modal-footer">

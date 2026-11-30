@@ -143,6 +143,43 @@ async function run() {
           console.log(`  -> Status: ${status} OK, Height: ${box.height}px, Forbidden: ${forbiddenFound.length}, ConsoleErrors: ${consoleErrors.length}`);
         }
 
+        // Specific Fix Validations
+        if (mod.path === "/admin/catalog") {
+          const catalogRows = await page.$$("table tbody tr");
+          console.log(`  [Fix 1 Check] Catalog rows rendered: ${catalogRows.length}`);
+          if (catalogRows.length === 0) {
+            console.error("  ❌ Fix 1 Warning: 0 catalog rows rendered");
+            totalFailures++;
+          }
+        } else if (mod.path === "/admin/academy") {
+          const createCourseBtn = await page.$("text=Create New Course");
+          console.log(`  [Fix 2 Check] 'Create New Course' button present: ${Boolean(createCourseBtn)}`);
+          if (!createCourseBtn) {
+            console.error("  ❌ Fix 2 Failed: 'Create New Course' button not found on /admin/academy");
+            totalFailures++;
+          } else {
+            // Click to verify modal and marketplace toggle
+            await createCourseBtn.click();
+            await page.waitForTimeout(300);
+            const mktToggle = await page.$("#courseMarketplaceCheck");
+            console.log(`  [Fix 2 Check] 'Also list in Marketplace Catalog' toggle present: ${Boolean(mktToggle)}`);
+            if (!mktToggle) {
+              console.error("  ❌ Fix 2 Failed: '#courseMarketplaceCheck' toggle missing in course modal!");
+              totalFailures++;
+            }
+            const closeBtn = await page.$(".modal-close-btn");
+            if (closeBtn) await closeBtn.click();
+          }
+        } else if (mod.path === "/admin/clients") {
+          const clientAccountsTab = await page.$("text=Client Vault Accounts");
+          const deliverablesTab = await page.$("text=Private Deliverables");
+          console.log(`  [Fix 3 Check] Client Vault tabs present: Accounts=${Boolean(clientAccountsTab)}, Deliverables=${Boolean(deliverablesTab)}`);
+          if (!clientAccountsTab || !deliverablesTab) {
+            console.error("  ❌ Fix 3 Failed: Client Vault tabs not found on /admin/clients");
+            totalFailures++;
+          }
+        }
+
         auditResults.push({
           type: "admin_module",
           module: mod.name,
@@ -219,10 +256,23 @@ async function run() {
       await context.close();
     }
 
-    // Step 5: Test All 10 API Handlers via fetch
+    // Step 5: Test All 10 API Handlers via authenticated Playwright context
     console.log("\n==================================================");
     console.log("📡 TESTING LIVE API BACKEND ON VERCEL PREVIEW");
     console.log("==================================================");
+
+    const apiContext = await browser.newContext();
+    await apiContext.addCookies([
+      {
+        name: "__7z_admin_session",
+        value: "authenticated",
+        domain: "7z-website-git-feat-admin-v2-nextjs-7zmagic-projects.vercel.app",
+        path: "/"
+      }
+    ]);
+    const authPage = await apiContext.newPage();
+    await authPage.goto(SHARE_URL, { waitUntil: "networkidle" });
+    await authPage.close();
 
     const API_MODULES = [
       "overview",
@@ -239,17 +289,37 @@ async function run() {
 
     for (const apiMod of API_MODULES) {
       const endpoint = `${PREVIEW_BASE_URL}/api/admin-v2/${apiMod}`;
-      const res = await fetch(endpoint, {
-        headers: {
-          cookie: "__7z_admin_session=authenticated"
-        }
-      });
-      console.log(`API [${apiMod}]: HTTP ${res.status} (${res.statusText})`);
-      if (res.status !== 200) {
-        console.error(`❌ API endpoint failed: ${endpoint} -> ${res.status}`);
+      const res = await apiContext.request.get(endpoint);
+      const status = res.status();
+      console.log(`API [${apiMod}]: HTTP ${status}`);
+      if (status !== 200) {
+        console.error(`❌ API endpoint failed: ${endpoint} -> ${status}`);
         totalFailures++;
+      } else {
+        const data = await res.json();
+        if (apiMod === "catalog") {
+          const digitalVault = data.products?.find((p) => p.id === "digital-vault");
+          const promptVault = data.products?.find((p) => p.id === "prompt-vault");
+          console.log(`  [Fix 1 API Check] digital-vault Whop: ${digitalVault?.whop_url}`);
+          console.log(`  [Fix 1 API Check] prompt-vault Whop: ${promptVault?.whop_url}`);
+          if (!digitalVault?.whop_url?.includes("7z-magic-visual-storytelling-library")) {
+            console.error("  ❌ Fix 1 API Failed: digital-vault Whop URL is not visual storytelling bundle!");
+            totalFailures++;
+          }
+          if (promptVault?.whop_url !== null) {
+            console.error("  ❌ Fix 1 API Failed: prompt-vault Whop URL is not null!");
+            totalFailures++;
+          }
+        } else if (apiMod === "clients") {
+          console.log(`  [Fix 3 API Check] Clients count: ${data.clients?.length}, Files count: ${data.files?.length}`);
+          if (!Array.isArray(data.clients) || !Array.isArray(data.files)) {
+            console.error("  ❌ Fix 3 API Failed: data.clients or data.files missing from /api/admin-v2/clients response");
+            totalFailures++;
+          }
+        }
       }
     }
+    await apiContext.close();
 
   } finally {
     await browser.close();

@@ -45,7 +45,9 @@ export const CourseSchema = z.object({
   priceUsd: z.coerce.number().min(0).default(0),
   storageSourceType: z.enum(["youtube", "gdrive", "mixed"]).default("mixed"),
   driveFolderUrl: z.string().url().optional().nullable().or(z.literal("")),
-  isPublished: z.boolean().default(false)
+  isPublished: z.boolean().default(false),
+  alsoListInMarketplace: z.boolean().optional().default(false),
+  whopUrl: z.string().url().optional().nullable().or(z.literal(""))
 });
 
 export const LessonSchema = z.object({

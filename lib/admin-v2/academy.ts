@@ -79,6 +79,38 @@ export async function POST(req: Request) {
         courseId = res[0].id;
       }
 
+      // Sync to Marketplace Catalog if toggle enabled
+      if (validated.alsoListInMarketplace) {
+        await sql`
+          INSERT INTO marketplace_products (
+            id, aliases, category, type, price_usd, capacity,
+            name_en, name_ar, delivery_note_en, delivery_note_ar,
+            whop_url, is_active, updated_at
+          ) VALUES (
+            ${validated.slug},
+            '[]'::jsonb,
+            'academy',
+            'course',
+            ${validated.priceUsd},
+            500,
+            ${validated.titleEn},
+            ${validated.titleAr},
+            'Course access activated in Majara Academy upon registration and payment verification.',
+            'تفعيل الوصول للدورة في منصة مجرة فور إتمام التسجيل ومراجعة الدفع.',
+            ${validated.whopUrl || null},
+            ${validated.isPublished},
+            NOW()
+          )
+          ON CONFLICT (id) DO UPDATE SET
+            price_usd = EXCLUDED.price_usd,
+            name_en = EXCLUDED.name_en,
+            name_ar = EXCLUDED.name_ar,
+            whop_url = COALESCE(EXCLUDED.whop_url, marketplace_products.whop_url),
+            is_active = EXCLUDED.is_active,
+            updated_at = NOW();
+        `;
+      }
+
       await logAdminAction({
         actor_id: actorId,
         action: existing.length > 0 ? "UPDATE_ACADEMY_COURSE" : "CREATE_ACADEMY_COURSE",
@@ -188,6 +220,12 @@ export async function DELETE(req: Request) {
           ok: false,
           error: `Cannot delete course: ${count} student enrollment(s) exist. Unpublish it instead.`
         }, { status: 409 });
+      }
+
+      // Deactivate from marketplace_products if linked
+      const targetCourses = await sql`SELECT slug FROM academy_courses WHERE id = ${courseId};`;
+      if (targetCourses.length > 0) {
+        await sql`UPDATE marketplace_products SET is_active = FALSE, updated_at = NOW() WHERE id = ${targetCourses[0].slug};`;
       }
 
       await sql`DELETE FROM academy_lessons WHERE course_id = ${courseId};`;
