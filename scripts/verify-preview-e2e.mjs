@@ -69,10 +69,17 @@ async function run() {
         viewport: { width: vp.width, height: vp.height },
         isMobile: vp.isMobile,
         userAgent: vp.userAgent,
-        extraHTTPHeaders: {
-          cookie: "__7z_admin_session=authenticated"
-        }
       });
+
+      // Add admin session cookie to context
+      await context.addCookies([
+        {
+          name: "__7z_admin_session",
+          value: "authenticated",
+          domain: "7z-website-git-feat-admin-v2-nextjs-7zmagic-projects.vercel.app",
+          path: "/"
+        }
+      ]);
 
       const page = await context.newPage();
       const consoleErrors = [];
@@ -91,16 +98,18 @@ async function run() {
       console.log("🔐 Authenticating to Vercel Preview via _vercel_share link...");
       await page.goto(SHARE_URL, { waitUntil: "networkidle", timeout: 30000 });
       console.log("✅ Authenticated. Current URL:", page.url());
+      consoleErrors.length = 0; // Clear initial redirect errors
 
       // Step 2: Test All 10 Admin Modules
       console.log("\n--- Testing All 10 Admin v2 Modules ---");
       for (const mod of MODULE_ROUTES) {
+        consoleErrors.length = 0; // Fresh error list per route
         const fullUrl = `${PREVIEW_BASE_URL}${mod.path}`;
         console.log(`🔍 Checking [${mod.name}] ${mod.title}...`);
 
-        const res = await page.goto(fullUrl, { waitUntil: "networkidle", timeout: 20000 });
+        const res = await page.goto(fullUrl, { waitUntil: "domcontentloaded", timeout: 20000 });
         const status = res ? res.status() : 0;
-        await page.waitForTimeout(1000);
+        await page.waitForTimeout(1500); // Allow react hydration and data fetch
 
         // Inspect body geometry
         const box = await page.evaluate(() => ({
@@ -129,7 +138,7 @@ async function run() {
         const passed = status === 200 && box.height > 200 && forbiddenFound.length === 0;
         if (!passed) {
           totalFailures++;
-          console.error(`❌ FAILED: ${mod.name} (Status: ${status}, Height: ${box.height}px, ForbiddenColors: ${forbiddenFound.length})`);
+          console.error(`❌ FAILED: ${mod.name} (Status: ${status}, Height: ${box.height}px, ForbiddenColors: ${forbiddenFound.length}, ConsoleErrors: ${consoleErrors.length})`);
         } else {
           console.log(`  -> Status: ${status} OK, Height: ${box.height}px, Forbidden: ${forbiddenFound.length}, ConsoleErrors: ${consoleErrors.length}`);
         }
@@ -145,19 +154,17 @@ async function run() {
           consoleErrors: [...consoleErrors],
           screenshot: screenshotPath
         });
-
-        consoleErrors.length = 0;
       }
 
       // Step 3: Test Theme Toggle on Admin v2 Overview
       console.log("\n--- Testing Theme Toggle (Dark -> Light) on Overview ---");
-      await page.goto(`${PREVIEW_BASE_URL}/admin`, { waitUntil: "networkidle" });
-      await page.waitForTimeout(500);
+      await page.goto(`${PREVIEW_BASE_URL}/admin`, { waitUntil: "domcontentloaded" });
+      await page.waitForTimeout(1500);
 
       const toggleBtn = await page.$(".theme-toggle-btn");
       if (toggleBtn) {
         await toggleBtn.click();
-        await page.waitForTimeout(500);
+        await page.waitForTimeout(1000);
         const currentTheme = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
         const lightScreenshot = path.join(outDir, `01_Overview-${vp.name}-Light.png`);
         await page.screenshot({ path: lightScreenshot });
@@ -174,12 +181,13 @@ async function run() {
       // Step 4: Verify Public Surfaces (Zero Regression)
       console.log("\n--- Testing Public Surfaces for Zero Regression ---");
       for (const pub of PUBLIC_ROUTES) {
+        consoleErrors.length = 0;
         const pubUrl = `${PREVIEW_BASE_URL}${pub.path}`;
         console.log(`🔍 Verifying Public Surface: [${pub.name}] at ${pubUrl}...`);
 
-        const pubRes = await page.goto(pubUrl, { waitUntil: "networkidle", timeout: 25000 });
+        const pubRes = await page.goto(pubUrl, { waitUntil: "domcontentloaded", timeout: 25000 });
         const pubStatus = pubRes ? pubRes.status() : 0;
-        await page.waitForTimeout(1000);
+        await page.waitForTimeout(1500);
 
         const pubBox = await page.evaluate(() => ({
           width: document.body.scrollWidth,
@@ -206,8 +214,6 @@ async function run() {
           consoleErrors: [...consoleErrors],
           screenshot: pubScreenshot
         });
-
-        consoleErrors.length = 0;
       }
 
       await context.close();

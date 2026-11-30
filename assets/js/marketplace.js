@@ -92,7 +92,7 @@
     "digital-vault": {
       id: "digital-vault",
       priceUsd: 25,
-      whopUrl: WHOP_URLS.storeMain
+      whopUrl: WHOP_URLS.visualStorytellingBundle
     },
     "skill-pack": {
       id: "skill-pack",
@@ -109,13 +109,13 @@
       id: "acc-yt-monetized",
       priceUsd: 0,
       isInquiry: true,
-      whopUrl: WHOP_URLS.storeMain
+      whopUrl: null
     },
     "acc-tt-monetized": {
       id: "acc-tt-monetized",
       priceUsd: 0,
       isInquiry: true,
-      whopUrl: WHOP_URLS.storeMain
+      whopUrl: null
     }
   };
 

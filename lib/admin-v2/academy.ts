@@ -37,7 +37,14 @@ export async function POST(req: Request) {
 
     if (type === "course") {
       const validated = CourseSchema.parse(body.data);
-      const existing = await sql`SELECT id FROM academy_courses WHERE slug = ${validated.slug};`;
+      const targetCourseId = body.courseId;
+
+      let existing = [];
+      if (targetCourseId) {
+        existing = await sql`SELECT id, slug FROM academy_courses WHERE id = ${targetCourseId};`;
+      } else {
+        existing = await sql`SELECT id, slug FROM academy_courses WHERE slug = ${validated.slug};`;
+      }
 
       let courseId: string;
       if (existing.length > 0) {
@@ -45,6 +52,7 @@ export async function POST(req: Request) {
         await sql`
           UPDATE academy_courses
           SET 
+            slug = ${validated.slug},
             title_ar = ${validated.titleAr},
             title_en = ${validated.titleEn},
             description_ar = ${validated.descriptionAr},
@@ -79,7 +87,7 @@ export async function POST(req: Request) {
         after_json: validated
       });
 
-      return NextResponse.json({ ok: true, message: `Course '${validated.titleEn}' saved.`, courseId });
+      return NextResponse.json({ ok: true, message: `Course '${validated.titleEn}' saved successfully.`, courseId });
     }
 
     // Otherwise, create or update lesson
@@ -182,6 +190,7 @@ export async function DELETE(req: Request) {
         }, { status: 409 });
       }
 
+      await sql`DELETE FROM academy_lessons WHERE course_id = ${courseId};`;
       await sql`DELETE FROM academy_courses WHERE id = ${courseId};`;
       await logAdminAction({
         actor_id: actorId,

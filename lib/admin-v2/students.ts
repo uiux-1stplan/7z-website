@@ -72,12 +72,13 @@ export async function POST(req: Request) {
     // 3. Sync course enrollments
     // Active courses passed in validated.courseIds
     if (Array.isArray(validated.courseIds)) {
+      const activeIds = validated.courseIds.length > 0 ? validated.courseIds : ["00000000-0000-0000-0000-000000000000"];
       // First revoke existing enrollments not in courseIds
       await sql`
         UPDATE student_course_enrollments
         SET status = 'suspended'
         WHERE student_id = ${validated.studentId}
-        AND course_id NOT IN ${sql(validated.courseIds.length > 0 ? validated.courseIds : ['00000000-0000-0000-0000-000000000000'])};
+        AND NOT (course_id = ANY(${activeIds}));
       `;
 
       // Insert or reactivate granted courses

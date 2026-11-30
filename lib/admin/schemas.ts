@@ -98,7 +98,7 @@ export const LeadActionSchema = z.object({
   action: z.enum(["delete", "export"])
 });
 
-// Module 09: Client Projects
+// Module 09: Client Projects & Private Access Vault
 export const ClientProjectSchema = z.object({
   id: z.string().uuid().optional(),
   name: z.string().min(2),
@@ -110,4 +110,28 @@ export const ClientProjectSchema = z.object({
   contractValueUsd: z.coerce.number().min(0).default(0),
   deliveryDate: z.string().optional().nullable(),
   notes: z.string().optional().default("")
+});
+
+export const ClientAccountSchema = z.object({
+  clientKey: z.string().optional(),
+  displayName: z.string().min(2).max(120),
+  username: z.string().min(3).max(64).regex(/^[A-Za-z0-9._-]+$/, "Client ID must contain only letters, numbers, ., _ and -"),
+  company: z.string().max(160).optional().default(""),
+  password: z.string().min(8).max(200).optional(),
+  status: z.enum(["active", "disabled"]).default("active")
+});
+
+export const ClientFilePermissionSchema = z.object({
+  clientKey: z.string().min(1),
+  fileId: z.string().uuid(),
+  canView: z.boolean().default(true),
+  canDownload: z.boolean().default(true)
+});
+
+export const ClientFileUploadSchema = z.object({
+  originalName: z.string().min(1).max(255),
+  fileBase64: z.string().min(1),
+  contentType: z.string().default("application/octet-stream"),
+  description: z.string().optional().default(""),
+  clientKey: z.string().optional().nullable()
 });

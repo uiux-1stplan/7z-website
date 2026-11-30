@@ -21,6 +21,8 @@ interface Course {
   slug: string;
   title_en: string;
   title_ar: string;
+  description_en?: string;
+  description_ar?: string;
   price_usd: number;
   storage_source_type: string;
   drive_folder_url?: string;
@@ -62,6 +64,20 @@ export default function AcademyBuilderPage() {
   const [selectedCourseId, setSelectedCourseId] = useState<string>("");
   const [loading, setLoading] = useState(true);
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; msg: string } | null>(null);
+
+  // Course Modal State (Create / Edit / Archive)
+  const [editingCourse, setEditingCourse] = useState<{
+    id?: string;
+    slug: string;
+    titleEn: string;
+    titleAr: string;
+    descriptionEn: string;
+    descriptionAr: string;
+    priceUsd: number;
+    storageSourceType: "youtube" | "gdrive" | "mixed";
+    driveFolderUrl: string;
+    isPublished: boolean;
+  } | null>(null);
 
   // Lesson Modal State (100% JSON-Free)
   const [editingLesson, setEditingLesson] = useState<{
@@ -175,6 +191,69 @@ export default function AcademyBuilderPage() {
     }
   };
 
+  const handleSaveCourse = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingCourse) return;
+
+    try {
+      const res = await fetch("/api/admin-v2/academy", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "course",
+          courseId: editingCourse.id,
+          data: {
+            slug: editingCourse.slug.trim().toLowerCase(),
+            titleEn: editingCourse.titleEn.trim(),
+            titleAr: editingCourse.titleAr.trim(),
+            descriptionEn: editingCourse.descriptionEn.trim(),
+            descriptionAr: editingCourse.descriptionAr.trim(),
+            priceUsd: Number(editingCourse.priceUsd || 0),
+            storageSourceType: editingCourse.storageSourceType,
+            driveFolderUrl: editingCourse.driveFolderUrl.trim() || null,
+            isPublished: editingCourse.isPublished
+          }
+        })
+      });
+
+      const data = await res.json();
+      if (data.ok) {
+        setFeedback({ type: "success", msg: data.message });
+        setEditingCourse(null);
+        const savedId = data.courseId;
+        await fetchAcademy();
+        if (savedId) setSelectedCourseId(savedId);
+      } else {
+        setFeedback({ type: "error", msg: data.error || "Failed to save course." });
+      }
+    } catch (err: any) {
+      setFeedback({ type: "error", msg: err.message });
+    }
+  };
+
+  const handleDeleteCourse = async (id: string, title: string) => {
+    if (!confirm(`Are you sure you want to delete course '${title}'? This action is protected and cannot be undone.`)) return;
+
+    try {
+      const res = await fetch(`/api/admin-v2/academy?courseId=${encodeURIComponent(id)}`, {
+        method: "DELETE"
+      });
+      const data = await res.json();
+      if (data.ok) {
+        setFeedback({ type: "success", msg: data.message });
+        await fetchAcademy();
+        if (selectedCourseId === id) {
+          const remaining = courses.filter((c) => c.id !== id);
+          setSelectedCourseId(remaining.length > 0 ? remaining[0].id : "");
+        }
+      } else {
+        setFeedback({ type: "error", msg: data.error });
+      }
+    } catch (err: any) {
+      setFeedback({ type: "error", msg: err.message });
+    }
+  };
+
   const handleDeleteLesson = async (id: string, title: string) => {
     if (!confirm(`Delete lesson '${title}'?`)) return;
 
@@ -206,7 +285,26 @@ export default function AcademyBuilderPage() {
             Visual, 100% JSON-free curriculum, multi-track CC subtitles &amp; downloadable vault attachments.
           </p>
         </div>
-        <div style={{ display: "flex", gap: "10px" }}>
+        <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+          <button
+            onClick={() =>
+              setEditingCourse({
+                slug: "",
+                titleEn: "",
+                titleAr: "",
+                descriptionEn: "",
+                descriptionAr: "",
+                priceUsd: 149,
+                storageSourceType: "mixed",
+                driveFolderUrl: "",
+                isPublished: true
+              })
+            }
+            className="btn btn-secondary btn-sm"
+          >
+            <FolderPlus size={14} />
+            <span>Create New Course</span>
+          </button>
           {selectedCourseId && (
             <button
               onClick={() =>
@@ -258,18 +356,62 @@ export default function AcademyBuilderPage() {
         </div>
       )}
 
-      {/* Course Tabs */}
-      <div style={{ display: "flex", gap: "8px", marginBottom: "24px", overflowX: "auto", paddingBottom: "4px" }}>
-        {courses.map((c) => (
-          <button
-            key={c.id}
-            onClick={() => setSelectedCourseId(c.id)}
-            className={`btn btn-sm ${selectedCourseId === c.id ? "btn-primary" : "btn-secondary"}`}
-          >
-            <GraduationCap size={14} />
-            <span>{c.title_en}</span>
-          </button>
-        ))}
+      {/* Course Bar with Selection & CRUD */}
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px", flexWrap: "wrap", gap: "12px" }}>
+        <div style={{ display: "flex", gap: "8px", overflowX: "auto", paddingBottom: "4px", flex: 1 }}>
+          {courses.map((c) => (
+            <button
+              key={c.id}
+              onClick={() => setSelectedCourseId(c.id)}
+              className={`btn btn-sm ${selectedCourseId === c.id ? "btn-primary" : "btn-secondary"}`}
+              style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
+            >
+              <GraduationCap size={14} />
+              <span>{c.title_en}</span>
+              {!c.is_published && (
+                <span style={{ fontSize: "10px", opacity: 0.8, padding: "1px 5px", borderRadius: "4px", backgroundColor: "rgba(0,0,0,0.25)" }}>
+                  Draft
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+
+        {currentCourse && (
+          <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+            <span className={`badge ${currentCourse.is_published ? "badge-success" : "badge-danger"}`}>
+              {currentCourse.is_published ? "Published" : "Archived / Draft"}
+            </span>
+            <button
+              onClick={() =>
+                setEditingCourse({
+                  id: currentCourse.id,
+                  slug: currentCourse.slug,
+                  titleEn: currentCourse.title_en,
+                  titleAr: currentCourse.title_ar,
+                  descriptionEn: currentCourse.description_en || "",
+                  descriptionAr: currentCourse.description_ar || "",
+                  priceUsd: Number(currentCourse.price_usd || 0),
+                  storageSourceType: (currentCourse.storage_source_type as any) || "mixed",
+                  driveFolderUrl: currentCourse.drive_folder_url || "",
+                  isPublished: currentCourse.is_published
+                })
+              }
+              className="btn btn-secondary btn-sm"
+              title="Edit Course Settings & Pricing"
+            >
+              <Edit2 size={13} />
+              <span>Edit Course</span>
+            </button>
+            <button
+              onClick={() => handleDeleteCourse(currentCourse.id, currentCourse.title_en)}
+              className="btn btn-danger btn-sm"
+              title="Delete Course (Blocked if student enrollments exist)"
+            >
+              <Trash2 size={13} />
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Curriculum Tree */}
@@ -688,6 +830,144 @@ export default function AcademyBuilderPage() {
                 </button>
                 <button type="submit" className="btn btn-primary btn-sm">
                   Save Lesson
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Course Modal (Create / Edit / Archive) */}
+      {editingCourse && (
+        <div className="modal-overlay" onClick={() => setEditingCourse(null)}>
+          <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <div className="modal-title">
+                {editingCourse.id ? `Edit Course: ${editingCourse.titleEn}` : "Create New Academy Course"}
+              </div>
+              <button onClick={() => setEditingCourse(null)} className="modal-close-btn">✕</button>
+            </div>
+            <form onSubmit={handleSaveCourse}>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+                <div className="form-group">
+                  <label className="form-label">Course Slug (e.g. ai-web, cinematic-film)</label>
+                  <input
+                    type="text"
+                    className="form-input"
+                    value={editingCourse.slug}
+                    onChange={(e) => setEditingCourse({ ...editingCourse, slug: e.target.value })}
+                    placeholder="unique-course-slug"
+                    required
+                  />
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Price (USD)</label>
+                  <input
+                    type="number"
+                    className="form-input"
+                    value={editingCourse.priceUsd}
+                    onChange={(e) => setEditingCourse({ ...editingCourse, priceUsd: Number(e.target.value) })}
+                    min="0"
+                    step="1"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+                <div className="form-group">
+                  <label className="form-label">Course Title (English)</label>
+                  <input
+                    type="text"
+                    className="form-input"
+                    value={editingCourse.titleEn}
+                    onChange={(e) => setEditingCourse({ ...editingCourse, titleEn: e.target.value })}
+                    placeholder="e.g. AI Cinema & Filmmaking Masterclass"
+                    required
+                  />
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Course Title (Arabic)</label>
+                  <input
+                    type="text"
+                    className="form-input"
+                    dir="rtl"
+                    value={editingCourse.titleAr}
+                    onChange={(e) => setEditingCourse({ ...editingCourse, titleAr: e.target.value })}
+                    placeholder="مثال: ماستر كلاس صناعة الأفلام السينمائية"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label className="form-label">Course Description (English)</label>
+                <textarea
+                  className="form-textarea"
+                  value={editingCourse.descriptionEn}
+                  onChange={(e) => setEditingCourse({ ...editingCourse, descriptionEn: e.target.value })}
+                  placeholder="Summary of course curriculum and learning outcomes..."
+                  rows={2}
+                />
+              </div>
+
+              <div className="form-group">
+                <label className="form-label">Course Description (Arabic)</label>
+                <textarea
+                  className="form-textarea"
+                  dir="rtl"
+                  value={editingCourse.descriptionAr}
+                  onChange={(e) => setEditingCourse({ ...editingCourse, descriptionAr: e.target.value })}
+                  placeholder="وصف محاور الدورة والمخرجات التعليمية..."
+                  rows={2}
+                />
+              </div>
+
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 2fr", gap: "16px" }}>
+                <div className="form-group">
+                  <label className="form-label">Storage Source Type</label>
+                  <select
+                    className="form-select"
+                    value={editingCourse.storageSourceType}
+                    onChange={(e) => setEditingCourse({ ...editingCourse, storageSourceType: e.target.value as any })}
+                  >
+                    <option value="mixed">Mixed (YouTube + Drive)</option>
+                    <option value="youtube">YouTube Unlisted</option>
+                    <option value="gdrive">Google Drive</option>
+                  </select>
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Google Drive Vault Folder URL (Optional)</label>
+                  <input
+                    type="url"
+                    className="form-input"
+                    value={editingCourse.driveFolderUrl}
+                    onChange={(e) => setEditingCourse({ ...editingCourse, driveFolderUrl: e.target.value })}
+                    placeholder="https://drive.google.com/drive/folders/..."
+                  />
+                </div>
+              </div>
+
+              {/* Publication Status Toggle */}
+              <div className="form-group" style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "14px" }}>
+                <input
+                  type="checkbox"
+                  id="coursePublishedCheck"
+                  checked={editingCourse.isPublished}
+                  onChange={(e) => setEditingCourse({ ...editingCourse, isPublished: e.target.checked })}
+                  style={{ width: "16px", height: "16px" }}
+                />
+                <label htmlFor="coursePublishedCheck" style={{ fontSize: "13px", fontWeight: 600, color: "var(--admin-text-main)", cursor: "pointer" }}>
+                  Publish Course (Active &amp; accessible in Majara Portal)
+                </label>
+              </div>
+
+              <div className="modal-footer">
+                <button type="button" onClick={() => setEditingCourse(null)} className="btn btn-secondary btn-sm">
+                  Cancel
+                </button>
+                <button type="submit" className="btn btn-primary btn-sm">
+                  {editingCourse.id ? "Save Course Changes" : "Create Course"}
                 </button>
               </div>
             </form>

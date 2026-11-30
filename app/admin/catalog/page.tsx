@@ -151,15 +151,15 @@ export default function CatalogPage() {
       )}
 
       {/* Category Filter Tabs */}
-      <div style={{ display: "flex", gap: "8px", marginBottom: "20px" }}>
-        {["all", "academy", "agents", "toolkits", "guides"].map((cat) => (
+      <div style={{ display: "flex", gap: "8px", marginBottom: "20px", flexWrap: "wrap" }}>
+        {["all", "academy", "agents", "skills", "accounts", "free"].map((cat) => (
           <button
             key={cat}
             onClick={() => setCategoryFilter(cat)}
             className={`btn btn-sm ${categoryFilter === cat ? "btn-primary" : "btn-secondary"}`}
             style={{ textTransform: "capitalize" }}
           >
-            {cat === "all" ? "All Offerings (18)" : cat}
+            {cat === "all" ? `All Offerings (${products.length})` : cat}
           </button>
         ))}
       </div>
