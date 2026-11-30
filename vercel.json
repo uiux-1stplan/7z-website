@@ -81,28 +81,6 @@
       "permanent": true
     },
     {
-      "source": "/learn",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/student-access",
-      "permanent": true
-    },
-    {
-      "source": "/learn/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/student-access",
-      "permanent": true
-    },
-    {
       "source": "/academey/",
       "destination": "/marketplace/",
       "statusCode": 301
@@ -174,49 +152,89 @@
     },
     {
       "source": "/talent-partnership",
-      "has": [{ "type": "host", "value": "7z-magic.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "7z-magic.com"
+        }
+      ],
       "destination": "https://nexus.7z-magic.com/talent-partnership",
       "permanent": true
     },
     {
       "source": "/talent-partnership/",
-      "has": [{ "type": "host", "value": "7z-magic.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "7z-magic.com"
+        }
+      ],
       "destination": "https://nexus.7z-magic.com/talent-partnership",
       "permanent": true
     },
     {
       "source": "/Talent-Partnership",
-      "has": [{ "type": "host", "value": "7z-magic.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "7z-magic.com"
+        }
+      ],
       "destination": "https://nexus.7z-magic.com/talent-partnership",
       "permanent": true
     },
     {
       "source": "/Talent-Partnership/",
-      "has": [{ "type": "host", "value": "7z-magic.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "7z-magic.com"
+        }
+      ],
       "destination": "https://nexus.7z-magic.com/talent-partnership",
       "permanent": true
     },
     {
       "source": "/talent",
-      "has": [{ "type": "host", "value": "7z-magic.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "7z-magic.com"
+        }
+      ],
       "destination": "https://nexus.7z-magic.com/talent-partnership",
       "permanent": true
     },
     {
       "source": "/talent/",
-      "has": [{ "type": "host", "value": "7z-magic.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "7z-magic.com"
+        }
+      ],
       "destination": "https://nexus.7z-magic.com/talent-partnership",
       "permanent": true
     },
     {
       "source": "/creator-partnership",
-      "has": [{ "type": "host", "value": "7z-magic.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "7z-magic.com"
+        }
+      ],
       "destination": "https://nexus.7z-magic.com/talent-partnership",
       "permanent": true
     },
     {
       "source": "/creator-partnership/",
-      "has": [{ "type": "host", "value": "7z-magic.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "7z-magic.com"
+        }
+      ],
       "destination": "https://nexus.7z-magic.com/talent-partnership",
       "permanent": true
     }
