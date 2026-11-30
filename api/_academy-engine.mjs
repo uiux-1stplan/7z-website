@@ -483,6 +483,9 @@ export async function ensureDbSchema() {
       if (engCouponMig) {
         // Legacy seed cleaned
       }
+    } catch (e) {
+      console.warn("Coupon migration notice:", e.message);
+    }
 
     // 8. Majara Academy 5-Core Tables Auto-Migration (Zero-Cost Production Schema)
     try {
