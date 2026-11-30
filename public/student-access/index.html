@@ -17,43 +17,43 @@
   <link rel="stylesheet" href="/assets/css/content-shield.css?v=3">
   <script src="/assets/js/content-shield.js?v=3"></script>
 </head>
-<body class="nexus-portal-body">
+<body class="majara-portal-body">
 
   <!-- Ambient Cinematic Mesh Background -->
-  <div class="nexus-ambient-canvas" aria-hidden="true"></div>
+  <div class="majara-ambient-canvas" aria-hidden="true"></div>
 
   <!-- Ultra-Luxury Header -->
-  <header class="nexus-nav" aria-label="Portal Navigation">
-    <div class="nexus-nav-inner">
-      <div class="nexus-brand-group">
+  <header class="majara-nav" aria-label="Portal Navigation">
+    <div class="majara-nav-inner">
+      <div class="majara-brand-group">
         <a href="/" aria-label="7Z Magic Home">
-          <img src="/assets/brand/7Z-LogoT(3).png" alt="7Z Magic" class="nexus-brand-logo">
+          <img src="/assets/brand/7Z-LogoT(3).png" alt="7Z Magic" class="majara-brand-logo">
         </a>
-        <span class="nexus-brand-sep" aria-hidden="true"></span>
-        <span class="nexus-brand-kicker">MAJARA</span>
-        <span class="nexus-brand-sub" data-i18n="brand_sub">بوابة الطالب الأكاديمية</span>
+        <span class="majara-brand-sep" aria-hidden="true"></span>
+        <span class="majara-brand-kicker">7Z NEXUS</span>
+        <span class="majara-brand-sub" data-i18n="brand_sub">بوابة الطالب الأكاديمية</span>
       </div>
 
-      <div class="nexus-nav-actions">
-        <button type="button" class="nexus-nav-btn hidden" id="nav-mycourses-btn">
+      <div class="majara-nav-actions">
+        <button type="button" class="majara-nav-btn hidden" id="nav-mycourses-btn">
           <span>📚</span> <span data-i18n="my_courses">دوراتي</span>
         </button>
 
-        <div class="nexus-user-pill hidden" id="nav-user-pill">
-          <span class="nexus-avatar-dot" aria-hidden="true"></span>
+        <div class="majara-user-pill hidden" id="nav-user-pill">
+          <span class="majara-avatar-dot" aria-hidden="true"></span>
           <span id="nav-student-name">Student</span>
-          <button type="button" class="nexus-switch-link" id="nav-profile-btn" title="Profile &amp; Security">⚙</button>
+          <button type="button" class="majara-switch-link" id="nav-profile-btn" title="Profile &amp; Security">⚙</button>
         </div>
 
-        <button type="button" class="nexus-nav-btn hidden" id="nav-logout-btn" data-i18n="sign_out">
+        <button type="button" class="majara-nav-btn hidden" id="nav-logout-btn" data-i18n="sign_out">
           تسجيل الخروج
         </button>
 
-        <a href="/marketplace/" class="nexus-nav-btn" id="nav-login-btn">
+        <a href="/marketplace/" class="majara-nav-btn" id="nav-login-btn">
           <span>7z-magic.com ↗</span>
         </a>
 
-        <button type="button" class="nexus-lang-toggle" id="nexus-lang-toggle" aria-label="Toggle Language">
+        <button type="button" class="majara-lang-toggle" id="majara-lang-toggle" aria-label="Toggle Language">
           EN
         </button>
       </div>
@@ -61,81 +61,81 @@
   </header>
 
   <!-- Main Portal Viewport -->
-  <main class="nexus-main-container" id="nexus-main-viewport">
+  <main class="majara-main-container" id="majara-main-viewport">
 
     <!-- ================================================================= -->
     <!-- 1. AUTHENTICATION SCREENS (LOGIN / ACTIVATION / RESET)            -->
     <!-- ================================================================= -->
-    <section class="nexus-auth-stage" id="auth-view">
+    <section class="majara-auth-stage" id="auth-view">
       <!-- 1.1 Login Pane -->
       <div id="auth-login-pane">
-        <div class="nexus-auth-header">
-          <span class="nexus-brand-sub">7Z Nexus</span>
-          <h1 class="nexus-auth-title" data-i18n="login_title">تسجيل دخول الطالب</h1>
-          <p class="nexus-auth-desc" data-i18n="login_desc">أدخل بريدك الإلكتروني وكلمة المرور للمتابعة إلى استوديو الدروس.</p>
+        <div class="majara-auth-header">
+          <span class="majara-brand-sub">7Z Nexus</span>
+          <h1 class="majara-auth-title" data-i18n="login_title">تسجيل دخول الطالب</h1>
+          <p class="majara-auth-desc" data-i18n="login_desc">أدخل بريدك الإلكتروني وكلمة المرور للمتابعة إلى استوديو الدروس.</p>
         </div>
 
         <form id="auth-login-form">
-          <div class="nexus-form-group">
-            <label class="nexus-form-label" for="login-email">البريد الإلكتروني / Email</label>
-            <input type="email" id="login-email" class="nexus-form-input" required autocomplete="email" placeholder="student@example.com">
+          <div class="majara-form-group">
+            <label class="majara-form-label" for="login-email">البريد الإلكتروني / Email</label>
+            <input type="email" id="login-email" class="majara-form-input" required autocomplete="email" placeholder="student@example.com">
           </div>
-          <div class="nexus-form-group">
-            <label class="nexus-form-label" for="login-password">كلمة المرور / Password</label>
-            <input type="password" id="login-password" class="nexus-form-input" required autocomplete="current-password" placeholder="••••••••">
+          <div class="majara-form-group">
+            <label class="majara-form-label" for="login-password">كلمة المرور / Password</label>
+            <input type="password" id="login-password" class="majara-form-input" required autocomplete="current-password" placeholder="••••••••">
           </div>
-          <button type="submit" class="nexus-btn-primary" data-i18n="login_btn">تسجيل الدخول إلى الأكاديمية ←</button>
+          <button type="submit" class="majara-btn-primary" data-i18n="login_btn">تسجيل الدخول إلى الأكاديمية ←</button>
         </form>
 
-        <div class="nexus-auth-switch">
-          <button type="button" class="nexus-switch-link" id="switch-to-activate" data-i18n="switch_to_activate">تفعيل حساب جديد لأول مرة</button>
-          <button type="button" class="nexus-switch-link" id="switch-to-reset" data-i18n="switch_to_reset">نسيت كلمة المرور؟</button>
+        <div class="majara-auth-switch">
+          <button type="button" class="majara-switch-link" id="switch-to-activate" data-i18n="switch_to_activate">تفعيل حساب جديد لأول مرة</button>
+          <button type="button" class="majara-switch-link" id="switch-to-reset" data-i18n="switch_to_reset">نسيت كلمة المرور؟</button>
         </div>
       </div>
 
       <!-- 1.2 First-Time Activation Pane -->
       <div id="auth-activate-pane" class="hidden">
-        <div class="nexus-auth-header">
-          <span class="nexus-brand-sub">FIRST-TIME SETUP</span>
-          <h1 class="nexus-auth-title" data-i18n="activate_title">تفعيل الحساب لأول مرة</h1>
-          <p class="nexus-auth-desc" data-i18n="activate_desc">قم بتعيين كلمة المرور الخاصة بحسابك الأكاديمي للوصول الفوري.</p>
+        <div class="majara-auth-header">
+          <span class="majara-brand-sub">FIRST-TIME SETUP</span>
+          <h1 class="majara-auth-title" data-i18n="activate_title">تفعيل الحساب لأول مرة</h1>
+          <p class="majara-auth-desc" data-i18n="activate_desc">قم بتعيين كلمة المرور الخاصة بحسابك الأكاديمي للوصول الفوري.</p>
         </div>
 
         <form id="auth-activate-form">
-          <div class="nexus-form-group">
-            <label class="nexus-form-label" for="activate-email">البريد الإلكتروني المسجل به / Registered Email</label>
-            <input type="email" id="activate-email" class="nexus-form-input" required autocomplete="email" placeholder="student@example.com">
+          <div class="majara-form-group">
+            <label class="majara-form-label" for="activate-email">البريد الإلكتروني المسجل به / Registered Email</label>
+            <input type="email" id="activate-email" class="majara-form-input" required autocomplete="email" placeholder="student@example.com">
           </div>
-          <div class="nexus-form-group">
-            <label class="nexus-form-label" for="activate-password">كلمة المرور الجديدة / New Password (6+ characters)</label>
-            <input type="password" id="activate-password" class="nexus-form-input" required minlength="6" autocomplete="new-password" placeholder="••••••••">
+          <div class="majara-form-group">
+            <label class="majara-form-label" for="activate-password">كلمة المرور الجديدة / New Password (6+ characters)</label>
+            <input type="password" id="activate-password" class="majara-form-input" required minlength="6" autocomplete="new-password" placeholder="••••••••">
           </div>
-          <button type="submit" class="nexus-btn-primary" data-i18n="activate_btn">تفعيل الحساب والدخول ←</button>
+          <button type="submit" class="majara-btn-primary" data-i18n="activate_btn">تفعيل الحساب والدخول ←</button>
         </form>
 
-        <div class="nexus-auth-switch">
-          <button type="button" class="nexus-switch-link" id="switch-to-login" data-i18n="switch_to_login">لديك حساب مفعل؟ تسجيل الدخول</button>
+        <div class="majara-auth-switch">
+          <button type="button" class="majara-switch-link" id="switch-to-login" data-i18n="switch_to_login">لديك حساب مفعل؟ تسجيل الدخول</button>
         </div>
       </div>
 
       <!-- 1.3 Password Reset Pane -->
       <div id="auth-reset-pane" class="hidden">
-        <div class="nexus-auth-header">
-          <span class="nexus-brand-sub">PASSWORD RECOVERY</span>
-          <h1 class="nexus-auth-title" data-i18n="reset_title">استعادة كلمة المرور</h1>
-          <p class="nexus-auth-desc" data-i18n="reset_desc">أدخل بريدك الإلكتروني لإرسال رابط إعادة التعيين عبر Zoho SMTP.</p>
+        <div class="majara-auth-header">
+          <span class="majara-brand-sub">PASSWORD RECOVERY</span>
+          <h1 class="majara-auth-title" data-i18n="reset_title">استعادة كلمة المرور</h1>
+          <p class="majara-auth-desc" data-i18n="reset_desc">أدخل بريدك الإلكتروني لإرسال رابط إعادة التعيين عبر Zoho SMTP.</p>
         </div>
 
         <form id="auth-reset-form">
-          <div class="nexus-form-group">
-            <label class="nexus-form-label" for="reset-email">البريد الإلكتروني / Registered Email</label>
-            <input type="email" id="reset-email" class="nexus-form-input" required autocomplete="email" placeholder="student@example.com">
+          <div class="majara-form-group">
+            <label class="majara-form-label" for="reset-email">البريد الإلكتروني / Registered Email</label>
+            <input type="email" id="reset-email" class="majara-form-input" required autocomplete="email" placeholder="student@example.com">
           </div>
-          <button type="submit" class="nexus-btn-primary" data-i18n="reset_btn">إرسال رابط الاستعادة ←</button>
+          <button type="submit" class="majara-btn-primary" data-i18n="reset_btn">إرسال رابط الاستعادة ←</button>
         </form>
 
-        <div class="nexus-auth-switch">
-          <button type="button" class="nexus-switch-link" id="reset-to-login" data-i18n="switch_to_login">العودة لتسجيل الدخول</button>
+        <div class="majara-auth-switch">
+          <button type="button" class="majara-switch-link" id="reset-to-login" data-i18n="switch_to_login">العودة لتسجيل الدخول</button>
         </div>
       </div>
     </section>
@@ -144,15 +144,15 @@
     <!-- 2. STUDENT DASHBOARD (MY COURSES LIBRARY)                         -->
     <!-- ================================================================= -->
     <section id="dashboard-view" class="hidden">
-      <div class="nexus-hero-banner">
+      <div class="majara-hero-banner">
         <div>
-          <span class="nexus-brand-sub">STUDENT DASHBOARD</span>
-          <h2 class="nexus-hero-title" data-i18n="my_courses">مكتبة دوراتي المسجل بها</h2>
-          <p class="nexus-hero-subtitle">استمر في تطوير مهاراتك الهندسية والسينمائية وتابع تقدمك في الماستر كلاس.</p>
+          <span class="majara-brand-sub">STUDENT DASHBOARD</span>
+          <h2 class="majara-hero-title" data-i18n="my_courses">مكتبة دوراتي المسجل بها</h2>
+          <p class="majara-hero-subtitle">استمر في تطوير مهاراتك الهندسية والسينمائية وتابع تقدمك في الماستر كلاس.</p>
         </div>
       </div>
 
-      <div class="nexus-courses-grid" id="dashboard-courses-grid">
+      <div class="majara-courses-grid" id="dashboard-courses-grid">
         <!-- Rendered dynamically -->
       </div>
     </section>
@@ -162,63 +162,63 @@
     <!-- ================================================================= -->
     <section id="classroom-view" class="hidden">
       <!-- Breadcrumb Bar -->
-      <div class="nexus-hero-banner py-4 mb-4">
+      <div class="majara-hero-banner py-4 mb-4">
         <div>
-          <button type="button" class="nexus-nav-btn mb-2" id="nav-back-dashboard-btn">
+          <button type="button" class="majara-nav-btn mb-2" id="nav-back-dashboard-btn">
             <span>←</span> <span data-i18n="back_dashboard">العودة إلى دوراتي</span>
           </button>
-          <h2 class="nexus-hero-title mb-1" id="classroom-course-title">Masterclass Title</h2>
-          <p class="nexus-hero-subtitle" id="classroom-lesson-title">Lesson Title</p>
+          <h2 class="majara-hero-title mb-1" id="classroom-course-title">Masterclass Title</h2>
+          <p class="majara-hero-subtitle" id="classroom-lesson-title">Lesson Title</p>
         </div>
       </div>
 
-      <div class="nexus-classroom-grid">
+      <div class="majara-classroom-grid">
         <!-- Main Column: Cinema Video Player + Notes -->
-        <div class="nexus-main-column">
+        <div class="majara-main-column">
           <!-- Cinema Player Stage -->
-          <div class="nexus-cinema-container" id="cinema-container">
-            <div class="nexus-video-frame-box">
+          <div class="majara-cinema-container" id="cinema-container">
+            <div class="majara-video-frame-box">
               <iframe
                 id="cinema-video-iframe"
-                class="nexus-video-iframe"
+                class="majara-video-iframe"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowfullscreen
-                title="7Z Nexus Cinema Video"
+                title="7Z NEXUS Cinema Video"
               ></iframe>
 
               <!-- Anti-Branding Protective Shields -->
-              <div class="nexus-conceal-shield-top" aria-hidden="true"></div>
-              <div class="nexus-popout-blocker" title="Protected Content" aria-hidden="true"></div>
-              <div class="nexus-yt-corner-blocker" title="Protected Content" aria-hidden="true"></div>
+              <div class="majara-conceal-shield-top" aria-hidden="true"></div>
+              <div class="majara-popout-blocker" title="Protected Content" aria-hidden="true"></div>
+              <div class="majara-yt-corner-blocker" title="Protected Content" aria-hidden="true"></div>
 
               <!-- Dynamic Forensic Watermark (Tamper-evident anti-piracy layer) -->
-              <div class="nexus-forensic-watermark" id="cinema-watermark">
-                MAJARA // 7Z MAGIC
+              <div class="majara-forensic-watermark" id="cinema-watermark">
+                7Z NEXUS // 7Z MAGIC
               </div>
 
               <!-- Cinematic Translucent Caption Overlay (CC) -->
-              <div id="cinema-caption-overlay" class="nexus-caption-overlay hidden" aria-live="polite"></div>
+              <div id="cinema-caption-overlay" class="majara-caption-overlay hidden" aria-live="polite"></div>
             </div>
 
             <!-- Custom Controls -->
-            <div class="nexus-player-controls">
-              <div class="nexus-controls-group">
-                <span class="nexus-brand-sub">CINEMA 4K</span>
-                <span class="nexus-time-display">PROTECTED PLAYER</span>
+            <div class="majara-player-controls">
+              <div class="majara-controls-group">
+                <span class="majara-brand-sub">CINEMA 4K</span>
+                <span class="majara-time-display">PROTECTED PLAYER</span>
               </div>
-              <div class="nexus-controls-group">
+              <div class="majara-controls-group">
                 <!-- CC Subtitle Switcher -->
-                <div class="nexus-cc-dropdown-wrap">
-                  <button type="button" class="nexus-ctrl-btn" id="ctrl-cc" title="Subtitles &amp; Captions (CC)" aria-expanded="false">
+                <div class="majara-cc-dropdown-wrap">
+                  <button type="button" class="majara-ctrl-btn" id="ctrl-cc" title="Subtitles &amp; Captions (CC)" aria-expanded="false">
                     CC
                   </button>
-                  <div class="nexus-cc-menu hidden" id="cinema-cc-menu">
-                    <button type="button" class="nexus-cc-opt active" data-lang="off">Subtitles: Off</button>
+                  <div class="majara-cc-menu hidden" id="cinema-cc-menu">
+                    <button type="button" class="majara-cc-opt active" data-lang="off">Subtitles: Off</button>
                     <!-- Tracks populated dynamically -->
                   </div>
                 </div>
 
-                <button type="button" class="nexus-ctrl-btn" id="ctrl-fullscreen" title="Toggle Fullscreen">
+                <button type="button" class="majara-ctrl-btn" id="ctrl-fullscreen" title="Toggle Fullscreen">
                   ⛶ Fullscreen
                 </button>
               </div>
@@ -226,29 +226,29 @@
           </div>
 
           <!-- Lesson Interaction & Content Details -->
-          <div class="nexus-lesson-details-card">
-            <div class="nexus-details-head">
-              <h3 class="nexus-lesson-headline" id="classroom-lesson-headline">Lesson Details</h3>
-              <button type="button" class="nexus-complete-btn" id="classroom-mark-completed-btn" data-i18n="mark_completed">
+          <div class="majara-lesson-details-card">
+            <div class="majara-details-head">
+              <h3 class="majara-lesson-headline" id="classroom-lesson-headline">Lesson Details</h3>
+              <button type="button" class="majara-complete-btn" id="classroom-mark-completed-btn" data-i18n="mark_completed">
                 تحديد الدرس كمكتمل ✓
               </button>
             </div>
 
-            <div class="nexus-tabs-row" role="tablist">
-              <button type="button" class="nexus-tab-link active" id="tab-notes-btn" data-i18n="tab_notes">
+            <div class="majara-tabs-row" role="tablist">
+              <button type="button" class="majara-tab-link active" id="tab-notes-btn" data-i18n="tab_notes">
                 ملخص وملاحظات الدرس
               </button>
-              <button type="button" class="nexus-tab-link" id="tab-resources-btn" data-i18n="tab_resources">
+              <button type="button" class="majara-tab-link" id="tab-resources-btn" data-i18n="tab_resources">
                 المرفقات والملفات الرقمية
               </button>
             </div>
 
-            <div class="nexus-tab-pane" id="classroom-notes-pane">
+            <div class="majara-tab-pane" id="classroom-notes-pane">
               <!-- Rendered dynamically -->
             </div>
 
-            <div class="nexus-tab-pane hidden" id="classroom-resources-pane">
-              <div class="nexus-resources-list" id="classroom-resources-list">
+            <div class="majara-tab-pane hidden" id="classroom-resources-pane">
+              <div class="majara-resources-list" id="classroom-resources-list">
                 <!-- Rendered dynamically -->
               </div>
             </div>
@@ -256,11 +256,11 @@
         </div>
 
         <!-- Side Column: Modules & Lessons Playlist -->
-        <aside class="nexus-curriculum-panel" aria-label="Curriculum Navigation">
-          <div class="nexus-panel-header">
-            <h4 class="nexus-panel-header-title">منهج الدورة والدروس</h4>
+        <aside class="majara-curriculum-panel" aria-label="Curriculum Navigation">
+          <div class="majara-panel-header">
+            <h4 class="majara-panel-header-title">منهج الدورة والدروس</h4>
           </div>
-          <div class="nexus-lessons-scroll" id="classroom-curriculum-list">
+          <div class="majara-lessons-scroll" id="classroom-curriculum-list">
             <!-- Rendered dynamically -->
           </div>
         </aside>
@@ -270,38 +270,38 @@
     <!-- ================================================================= -->
     <!-- 4. PROFILE & SECURITY VIEW                                        -->
     <!-- ================================================================= -->
-    <section id="profile-view" class="nexus-auth-stage hidden">
-      <div class="nexus-auth-header">
-        <span class="nexus-brand-sub">STUDENT SETTINGS</span>
-        <h2 class="nexus-auth-title" data-i18n="profile_title">الملف الشخصي والأمان</h2>
+    <section id="profile-view" class="majara-auth-stage hidden">
+      <div class="majara-auth-header">
+        <span class="majara-brand-sub">STUDENT SETTINGS</span>
+        <h2 class="majara-auth-title" data-i18n="profile_title">الملف الشخصي والأمان</h2>
       </div>
 
       <form id="profile-form">
-        <div class="nexus-form-group">
-          <label class="nexus-form-label" for="profile-name">الاسم الكامل / Full Name</label>
-          <input type="text" id="profile-name" class="nexus-form-input" required>
+        <div class="majara-form-group">
+          <label class="majara-form-label" for="profile-name">الاسم الكامل / Full Name</label>
+          <input type="text" id="profile-name" class="majara-form-input" required>
         </div>
-        <div class="nexus-form-group">
-          <label class="nexus-form-label" for="profile-phone">رقم الهاتف / Phone (WhatsApp)</label>
-          <input type="text" id="profile-phone" class="nexus-form-input">
+        <div class="majara-form-group">
+          <label class="majara-form-label" for="profile-phone">رقم الهاتف / Phone (WhatsApp)</label>
+          <input type="text" id="profile-phone" class="majara-form-input">
         </div>
-        <button type="submit" class="nexus-btn-primary mb-4" data-i18n="save_profile">حفظ التغييرات</button>
+        <button type="submit" class="majara-btn-primary mb-4" data-i18n="save_profile">حفظ التغييرات</button>
       </form>
 
-      <div class="nexus-auth-header mt-4">
-        <h3 class="nexus-auth-title text-base" data-i18n="change_password_title">تغيير كلمة المرور</h3>
+      <div class="majara-auth-header mt-4">
+        <h3 class="majara-auth-title text-base" data-i18n="change_password_title">تغيير كلمة المرور</h3>
       </div>
 
       <form id="password-change-form">
-        <div class="nexus-form-group">
-          <label class="nexus-form-label" for="profile-old-pass">كلمة المرور الحالية</label>
-          <input type="password" id="profile-old-pass" class="nexus-form-input" required>
+        <div class="majara-form-group">
+          <label class="majara-form-label" for="profile-old-pass">كلمة المرور الحالية</label>
+          <input type="password" id="profile-old-pass" class="majara-form-input" required>
         </div>
-        <div class="nexus-form-group">
-          <label class="nexus-form-label" for="profile-new-pass">كلمة المرور الجديدة (6+ أحرف)</label>
-          <input type="password" id="profile-new-pass" class="nexus-form-input" required minlength="6">
+        <div class="majara-form-group">
+          <label class="majara-form-label" for="profile-new-pass">كلمة المرور الجديدة (6+ أحرف)</label>
+          <input type="password" id="profile-new-pass" class="majara-form-input" required minlength="6">
         </div>
-        <button type="submit" class="nexus-btn-primary">تحديث كلمة المرور</button>
+        <button type="submit" class="majara-btn-primary">تحديث كلمة المرور</button>
       </form>
     </section>
 
