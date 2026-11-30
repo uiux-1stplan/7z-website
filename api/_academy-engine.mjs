@@ -481,10 +481,8 @@ export async function ensureDbSchema() {
         RETURNING migration_key;
       `;
       if (engCouponMig) {
-        await sql`
-          INSERT INTO academy_coupons (code, discount_percent, course_scope, status)
-          // Legacy seed cleaned
-    }
+        // Legacy seed cleaned
+      }
 
     // 8. Majara Academy 5-Core Tables Auto-Migration (Zero-Cost Production Schema)
     try {

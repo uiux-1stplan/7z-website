@@ -8,7 +8,7 @@ const COURSES = Object.freeze({ "cinematic-film": { name: "7Z AI Cinematic Filmm
 const DEFAULT_COURSE = "cinematic-film";
 const MAX_PROOF_BYTES = 5 * 1024 * 1024;
 const PROOF_TYPES = Object.freeze({ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" });
-const ALLOWED_ORIGINS = new Set(["https://7z-magic.com", "https://www.7z-magic.com"]);
+const ALLOWED_ORIGINS = new Set(["https://7z-magic.com", "https://www.7z-magic.com", "https://nexus.7z-magic.com"]);
 
 async function resolveCourseCoupon(sql, code, courseId) {
   if (!code) return null;

@@ -60,7 +60,7 @@ export async function POST(req: Request) {
         ${validated.discountAmount},
         ${validated.discountType},
         ${validated.commissionPercent},
-        ${validated.affiliateName || null},
+        ${validated.affiliateName || 'Direct'},
         ${validated.maxRedemptions},
         ${validated.expiresAt ? new Date(validated.expiresAt) : null},
         ${validated.status}
