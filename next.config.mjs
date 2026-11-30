@@ -142,7 +142,7 @@ const nextConfig = {
       // 7Z-MAGIC HOST & FALLBACK ROUTING
       {
         source: "/",
-        destination: "/index.html",
+        destination: "/agency-home.html",
       },
       {
         source: "/marketplace",
