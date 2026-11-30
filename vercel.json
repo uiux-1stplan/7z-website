@@ -173,34 +173,52 @@
       "statusCode": 301
     },
     {
+      "source": "/talent-partnership",
+      "has": [{ "type": "host", "value": "7z-magic.com" }],
+      "destination": "https://nexus.7z-magic.com/talent-partnership",
+      "permanent": true
+    },
+    {
+      "source": "/talent-partnership/",
+      "has": [{ "type": "host", "value": "7z-magic.com" }],
+      "destination": "https://nexus.7z-magic.com/talent-partnership",
+      "permanent": true
+    },
+    {
       "source": "/Talent-Partnership",
-      "destination": "/talent-partnership/",
-      "statusCode": 301
+      "has": [{ "type": "host", "value": "7z-magic.com" }],
+      "destination": "https://nexus.7z-magic.com/talent-partnership",
+      "permanent": true
     },
     {
       "source": "/Talent-Partnership/",
-      "destination": "/talent-partnership/",
-      "statusCode": 301
+      "has": [{ "type": "host", "value": "7z-magic.com" }],
+      "destination": "https://nexus.7z-magic.com/talent-partnership",
+      "permanent": true
     },
     {
       "source": "/talent",
-      "destination": "/talent-partnership/",
-      "statusCode": 301
+      "has": [{ "type": "host", "value": "7z-magic.com" }],
+      "destination": "https://nexus.7z-magic.com/talent-partnership",
+      "permanent": true
     },
     {
       "source": "/talent/",
-      "destination": "/talent-partnership/",
-      "statusCode": 301
+      "has": [{ "type": "host", "value": "7z-magic.com" }],
+      "destination": "https://nexus.7z-magic.com/talent-partnership",
+      "permanent": true
     },
     {
       "source": "/creator-partnership",
-      "destination": "/talent-partnership/",
-      "statusCode": 301
+      "has": [{ "type": "host", "value": "7z-magic.com" }],
+      "destination": "https://nexus.7z-magic.com/talent-partnership",
+      "permanent": true
     },
     {
       "source": "/creator-partnership/",
-      "destination": "/talent-partnership/",
-      "statusCode": 301
+      "has": [{ "type": "host", "value": "7z-magic.com" }],
+      "destination": "https://nexus.7z-magic.com/talent-partnership",
+      "permanent": true
     }
   ],
   "headers": [

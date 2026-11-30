@@ -127,6 +127,17 @@ const nextConfig = {
         has: [{ type: "host", value: "nexus.7z-magic.com" }],
         destination: "/private-access/:path*",
       },
+      // d) https://nexus.7z-magic.com/talent-partnership -> Talent Partnership page
+      {
+        source: "/talent-partnership",
+        has: [{ type: "host", value: "nexus.7z-magic.com" }],
+        destination: "/talent-partnership/index.html",
+      },
+      {
+        source: "/talent-partnership/",
+        has: [{ type: "host", value: "nexus.7z-magic.com" }],
+        destination: "/talent-partnership/index.html",
+      },
 
       // 7Z-MAGIC HOST & FALLBACK ROUTING
       {
