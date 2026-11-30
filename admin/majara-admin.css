@@ -16,7 +16,7 @@
   --majara-admin-cyan-glow: rgba(56, 189, 248, 0.2);
   --majara-admin-emerald: #10b981;
   --majara-admin-emerald-glow: rgba(16, 185, 129, 0.2);
-  --majara-admin-amber: #fbbf24;
+  --majara-admin-amber: #38BDF8;
   --majara-admin-backdrop: rgba(3, 5, 8, 0.82);
   --majara-admin-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
 }
@@ -33,7 +33,7 @@ html[data-theme="light"] {
   --majara-admin-cyan-glow: rgba(2, 132, 199, 0.15);
   --majara-admin-emerald: #059669;
   --majara-admin-emerald-glow: rgba(5, 150, 105, 0.15);
-  --majara-admin-amber: #d97706;
+  --majara-admin-amber: #0369A1;
   --majara-admin-backdrop: rgba(15, 23, 42, 0.65);
   --majara-admin-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
 }

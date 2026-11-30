@@ -59,14 +59,14 @@
       </p>
       
       <div class="acad-success-ref">
-        <span data-i18n="success_ref">رقم الحجز المرجعي:</span> <strong id="successRefNum" style="color: #ffffff; letter-spacing: 0.05em;">7Z-REG-100000</strong>
+        <span data-i18n="success_ref">رقم الحجز المرجعي:</span> <strong class="acad-text-white-tracking" id="successRefNum" >7Z-REG-100000</strong>
       </div>
 
-      <div style="background: rgba(37, 99, 235, 0.1); border: 1px solid var(--acad-border); border-radius: 12px; padding: 18px; max-width: 520px; margin: 0 auto 30px; font-size: 13.5px; color: var(--acad-sky); line-height: 1.6;" data-i18n="success_note">
+      <div class="acad-box-notice"  data-i18n="success_note">
         ⚡ تفعيل مقعدك في الدورة سيتم فور مراجعة وتأكيد إيصال الدفع من قبل الإدارة.
       </div>
 
-      <a href="/marketplace/" class="acad-pill-btn acad-pill-btn--primary" style="padding: 12px 32px;" data-i18n="back_to_academy">
+      <a href="/marketplace/" class="acad-pill-btn acad-pill-btn--primary acad-btn-pad-12-32"  data-i18n="back_to_academy">
         العودة للأكاديمية
       </a>
     </div>
@@ -76,7 +76,7 @@
       
       <!-- Left Column: Summary of student, Promo Code & Receipt Upload -->
       <div class="acad-reg-card">
-        <span class="acad-hero__badge" style="background: rgba(37, 99, 235, 0.15); border-color: var(--acad-sky); color: var(--acad-sky); font-weight: 700; margin-bottom: 16px;" data-i18n="step2_badge">
+        <span class="acad-hero__badge acad-highlight-badge"  data-i18n="step2_badge">
           الخطوة 2 من 2: الدفع وتأكيد الحجز
         </span>
         <h1 class="acad-reg-title" data-i18n="pay_title">إتمام الدفع وإرفاق الإيصال</h1>
@@ -85,23 +85,23 @@
         </p>
 
         <!-- Student Contact Summary Box -->
-        <div style="background: rgba(37, 99, 235, 0.08); border: 1px solid var(--acad-border); border-radius: 12px; padding: 16px; margin-bottom: 24px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-            <strong style="font-size: 13px; color: var(--acad-sky); text-transform: uppercase; letter-spacing: 0.08em;" data-i18n="student_info_title">بيانات الطالب المسجل</strong>
-            <a href="/marketplace/cinematic-filmmaking-with-ai/registration/" style="font-size: 12px; color: var(--acad-sky); text-decoration: underline;" data-i18n="edit_student_info">تعديل البيانات</a>
+        <div class="acad-box-callout" >
+          <div class="acad-flex-between-mb" >
+            <strong class="acad-heading-kicker"  data-i18n="student_info_title">بيانات الطالب المسجل</strong>
+            <a class="acad-link-sky" href="/marketplace/cinematic-filmmaking-with-ai/registration/"  data-i18n="edit_student_info">تعديل البيانات</a>
           </div>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; font-size: 13px;">
-            <div><span style="color: var(--acad-text-muted);" data-i18n="label_student_name">الاسم:</span> <strong id="payStudentName">—</strong></div>
-            <div><span style="color: var(--acad-text-muted);" data-i18n="label_student_email">البريد:</span> <strong id="payStudentEmail">—</strong></div>
-            <div><span style="color: var(--acad-text-muted);" data-i18n="label_student_phone">الهاتف:</span> <strong id="payStudentPhone" dir="ltr">—</strong></div>
-            <div><span style="color: var(--acad-text-muted);" data-i18n="label_student_city">المدينة:</span> <strong id="payStudentCity">—</strong></div>
+          <div class="acad-grid-features" >
+            <div><span class="acad-text-muted-color"  data-i18n="label_student_name">الاسم:</span> <strong id="payStudentName">—</strong></div>
+            <div><span class="acad-text-muted-color"  data-i18n="label_student_email">البريد:</span> <strong id="payStudentEmail">—</strong></div>
+            <div><span class="acad-text-muted-color"  data-i18n="label_student_phone">الهاتف:</span> <strong id="payStudentPhone" dir="ltr">—</strong></div>
+            <div><span class="acad-text-muted-color"  data-i18n="label_student_city">المدينة:</span> <strong id="payStudentCity">—</strong></div>
           </div>
         </div>
 
         <form id="academyPaymentForm" data-course-id="cinematic-film" data-course-name="صناعة الأفلام والمحتوى السينمائي بالذكاء الاصطناعي">
           
           <!-- Promo / Affiliate Code Section -->
-          <div class="acad-field" style="margin-bottom: 22px;">
+          <div class="acad-field acad-mb-22" >
             <label class="acad-label" for="payPromoCode">
               <span data-i18n="label_promo">كود الخصم أو كود المسوق</span>
             </label>
@@ -113,12 +113,12 @@
           </div>
 
           <!-- Receipt Upload Section -->
-          <div class="acad-field" style="margin-bottom: 26px;">
+          <div class="acad-field acad-mb-26" >
             <label class="acad-label">
               <span><span data-i18n="label_receipt">إيصال التحويل المالي (صورة أو PDF)</span> <span class="req">*</span></span>
             </label>
             
-            <input type="file" id="receiptFile" accept="image/png,image/jpeg,image/webp,application/pdf" style="display: none;">
+            <input class="acad-hidden" type="file" id="receiptFile" accept="image/png,image/jpeg,image/webp,application/pdf" >
             
             <div class="acad-upload-zone" id="uploadDropZone">
               <svg class="acad-upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -131,8 +131,8 @@
             <!-- Live Preview Box -->
             <div class="acad-preview-box" id="receiptPreviewBox">
               <button type="button" class="acad-preview-remove" id="receiptRemoveBtn" data-i18n="receipt_remove">حذف وتغيير الملف</button>
-              <img id="receiptPreviewImg" src="" alt="Payment Receipt Preview" style="display: none;">
-              <div id="receiptPreviewPdf" class="acad-preview-pdf" style="display: none;"></div>
+              <img class="acad-hidden" id="receiptPreviewImg" src="" alt="Payment Receipt Preview" >
+              <div id="receiptPreviewPdf" class="acad-preview-pdf acad-hidden" ></div>
             </div>
           </div>
 
@@ -152,13 +152,13 @@
         <div class="acad-summary-lines">
           <div class="acad-summary-line">
             <span data-i18n="summary_course">الدورة التدريبية:</span>
-            <strong data-i18n="c1_title_short" style="max-width: 200px; text-align: end;">صناعة الأفلام والمحتوى السينمائي</strong>
+            <strong class="acad-max-w-200-end" data-i18n="c1_title_short" >صناعة الأفلام والمحتوى السينمائي</strong>
           </div>
           <div class="acad-summary-line">
             <span data-i18n="summary_price">السعر الأساسي:</span>
             <strong id="summaryBasePrice">$199 USD</strong>
           </div>
-          <div class="acad-summary-line is-discount" id="summaryDiscountLine" style="display: none;">
+          <div class="acad-summary-line is-discount acad-hidden" id="summaryDiscountLine" >
             <span data-i18n="summary_discount">الخصم المطبق:</span>
             <strong id="summaryDiscountVal">-$0.00 USD</strong>
           </div>
@@ -194,7 +194,7 @@
             <div class="acad-method-row">
               <span class="label" data-i18n="label_alias">الاسم المستعار (Alias):</span>
               <div class="val-wrap">
-                <code style="color: var(--acad-sky); font-size: 13px;">SANZI</code>
+                <code class="acad-text-sky-sm" >SANZI</code>
                 <button type="button" class="acad-copy-btn" data-copy="SANZI" aria-label="Copy Alias">
                   <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                   <span data-i18n="copy_btn">نسخ</span>
@@ -216,7 +216,7 @@
             <div class="acad-method-row">
               <span class="label" data-i18n="label_bank">البنك:</span>
               <div class="val-wrap">
-                <strong style="font-size: 12.5px; color: var(--acad-text);" data-i18n="bank_name_val">البنك العربي (Arab Bank)</strong>
+                <strong class="acad-text-reg"  data-i18n="bank_name_val">البنك العربي (Arab Bank)</strong>
               </div>
             </div>
           </div>
@@ -227,7 +227,7 @@
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                 <span data-i18n="method_wu_title">2. حوالة Western Union (كافة الدول)</span>
               </strong>
-              <span class="acad-method-badge" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.3);">Worldwide</span>
+              <span class="acad-method-badge acad-badge-tech-blue" >Worldwide</span>
             </div>
 
             <div class="acad-method-row">
@@ -255,13 +255,13 @@
             <div class="acad-method-row">
               <span class="label" data-i18n="label_country_city">الدولة والمدينة:</span>
               <div class="val-wrap">
-                <strong style="font-size: 12.5px; color: var(--acad-text);" data-i18n="country_city_val">عمّان، الأردن (Amman, Jordan)</strong>
+                <strong class="acad-text-reg"  data-i18n="country_city_val">عمّان، الأردن (Amman, Jordan)</strong>
               </div>
             </div>
           </div>
         </div>
 
-        <div data-i18n="pay_receipt_note" style="font-size: 12px; color: var(--acad-text-muted); line-height: 1.6; text-align: center;">
+        <div class="acad-text-muted-center" data-i18n="pay_receipt_note" >
           بعد إتمام التحويل عبر تطبيق بنكك أو محفظتك، يرجى حفظ لقطة الشاشة (Screenshot) أو إيصال الـ PDF ورفعه في النموذج لتأكيد مقعدك.
         </div>
       </aside>
@@ -270,17 +270,17 @@
   </main>
 
   <!-- Academy Footer -->
-  <footer style="border-top: 1px solid var(--acad-border); padding: 40px 0; background: var(--acad-panel); text-align: center;">
-    <div class="academy-shell" style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
-      <img src="/assets/brand/7Z-LogoT(3).png" alt="7Z Magic Logo" class="acad-logo-adaptive" width="120" style="object-fit: contain;">
-      <p data-i18n="footer_desc" style="font-size: 13px; color: var(--acad-text-muted); max-width: 500px;">
+  <footer class="acad-footer-strip" >
+    <div class="academy-shell acad-flex-col-center" >
+      <img src="/assets/brand/7Z-LogoT(3).png" alt="7Z Magic Logo" class="acad-logo-adaptive acad-obj-contain" width="120" >
+      <p class="acad-text-max-500" data-i18n="footer_desc" >
         أكاديمية 7Z MAGIC — تحويل الرؤية الإبداعية إلى واقع سينمائي وهندسي بتقنيات الذكاء الاصطناعي.
       </p>
-      <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+      <div class="acad-flex-wrap-center" >
         <a href="mailto:creative@7z-magic.com" class="acad-pill-btn" data-i18n="footer_contact_email">creative@7z-magic.com</a>
         <a href="https://wa.me/962797020089" target="_blank" rel="noopener noreferrer" class="acad-pill-btn" data-i18n="footer_contact_wa">واتساب: +962 79 702 0089</a>
       </div>
-      <small data-i18n="footer_copyright" style="color: var(--acad-text-dim); margin-top: 10px;">جميع الحقوق محفوظة © 2026 7Z Magic.</small>
+      <small class="acad-text-dim-mt" data-i18n="footer_copyright" >جميع الحقوق محفوظة © 2026 7Z Magic.</small>
     </div>
   </footer>
 

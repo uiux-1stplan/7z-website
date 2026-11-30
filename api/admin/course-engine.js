@@ -143,7 +143,6 @@ async function ensureSchema(sql) {
       }
 
       const legacyCodes = [
-        ["HASSAN10", "legacy-hassan", 10, 25, false],
         ["SHAS10", "legacy-shaas", 10, 25, false],
         ["ABDULRAHMAN10", "legacy-abdulrahman", 10, 25, false],
         ["7Z10", null, 10, 0, false],

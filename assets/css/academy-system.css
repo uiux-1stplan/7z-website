@@ -27,7 +27,7 @@
   --acad-input-bg: rgba(6, 9, 18, 0.85);
   --acad-success: #10b981;
   --acad-danger: #ef4444;
-  --acad-warning: #f59e0b;
+  --acad-warning: #0284C7;
 }
 
 [data-theme="light"] {
@@ -1294,3 +1294,48 @@ html[dir="rtl"] .acad-acc-content {
 .acad-card {
   contain: layout style;
 }
+
+
+/* Strict CSP Class Rules for Subpages */
+.acad-alert-success { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 10px 14px; margin-bottom: 18px; font-size: 12px; color: var(--acad-success); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.acad-badge-tech-blue { background: rgba(37, 99, 235, 0.15); color: #38BDF8; border: 1px solid rgba(37, 99, 235, 0.3); }
+.acad-box-callout { background: rgba(37, 99, 235, 0.08); border: 1px solid var(--acad-border); border-radius: 12px; padding: 16px; margin-bottom: 24px; }
+.acad-box-note { background: rgba(37, 99, 235, 0.08); border: 1px solid var(--acad-border); border-radius: 12px; padding: 16px; margin-top: 18px; font-size: 13px; color: var(--acad-text-muted); line-height: 1.6; }
+.acad-box-notice { background: rgba(37, 99, 235, 0.1); border: 1px solid var(--acad-border); border-radius: 12px; padding: 18px; max-width: 520px; margin: 0 auto 30px; font-size: 13.5px; color: var(--acad-sky); line-height: 1.6; }
+.acad-highlight-badge { background: rgba(37, 99, 235, 0.15); border-color: var(--acad-sky); color: var(--acad-sky); font-weight: 700; margin-bottom: 16px; }
+.acad-hero-frame { border-radius: 20px; overflow: hidden; border: 1px solid var(--acad-border); height: clamp(240px, 35vw, 450px); margin-bottom: 60px; box-shadow: var(--acad-card-shadow); background: #020408; }
+.acad-footer-strip { border-top: 1px solid var(--acad-border); padding: 40px 0; background: var(--acad-panel); text-align: center; }
+.acad-text-white-tracking { color: #ffffff; letter-spacing: 0.05em; }
+.acad-text-sky { color: var(--acad-sky); }
+.acad-text-sky-sm { color: var(--acad-sky); font-size: 13px; }
+.acad-text-dim-mt { color: var(--acad-text-dim); margin-top: 10px; }
+.acad-text-muted-color { color: var(--acad-text-muted); }
+.acad-flex-col-center { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.acad-flex-wrap-center { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.acad-flex-row-wrap { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.acad-flex-between-mb { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.acad-grid-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; font-size: 13px; }
+.acad-hidden { display: none; }
+.acad-text-reg { font-size: 12.5px; color: var(--acad-text); }
+.acad-link-sky { font-size: 12px; color: var(--acad-sky); text-decoration: underline; }
+.acad-text-muted-center { font-size: 12px; color: var(--acad-text-muted); line-height: 1.6; text-align: center; }
+.acad-heading-kicker { font-size: 13px; color: var(--acad-sky); text-transform: uppercase; letter-spacing: 0.08em; }
+.acad-text-max-500 { font-size: 13px; color: var(--acad-text-muted); max-width: 500px; }
+.acad-text-lead { font-size: 15px; color: var(--acad-text-muted); max-width: 600px; margin: 0 auto 28px; line-height: 1.7; }
+.acad-heading-hero { font-size: clamp(22px, 4vw, 30px); font-weight: 800; margin-bottom: 12px; }
+.acad-justify-start-mb { justify-content: flex-start; margin-bottom: 30px; }
+.acad-banner-preview { margin-bottom: 20px; border-radius: 12px; overflow: hidden; height: 160px; border: 1px solid var(--acad-border); }
+.acad-mb-22 { margin-bottom: 22px; }
+.acad-mb-26 { margin-bottom: 26px; }
+.acad-margin-inline-0 { margin-inline: 0; }
+.acad-margin-inline-0-max-840 { margin-inline: 0; max-width: 840px; }
+.acad-cta-banner { margin: 60px 0 90px; padding: clamp(32px, 5vw, 48px) clamp(20px, 4vw, 36px); border-radius: 24px; background: linear-gradient(135deg, rgba(30, 58, 138, 0.35), rgba(13, 17, 30, 0.9)); border: 1px solid var(--acad-border-strong); text-align: center; box-shadow: var(--acad-card-shadow); }
+.acad-max-w-200-end { max-width: 200px; text-align: end; }
+.acad-obj-contain { object-fit: contain; }
+.acad-btn-pad-12-32 { padding: 12px 32px; }
+.acad-btn-pad-14-24 { padding: 14px 24px; font-size: 14px; }
+.acad-btn-pad-14-32 { padding: 14px 32px; font-size: 15px; }
+.acad-btn-pad-16-40 { padding: 16px 40px; font-size: 16px; }
+.acad-text-inherit { text-align: inherit; }
+.acad-text-inherit-pb-40 { text-align: inherit; padding-bottom: 40px; }
+.acad-full-cover { width: 100%; height: 100%; object-fit: cover; }

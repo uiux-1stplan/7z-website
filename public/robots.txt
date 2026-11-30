@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private-access/
+Disallow: /api/
+Disallow: /view/
+Disallow: /course-registration/form/
+Disallow: /course-registration/checkout/
+Disallow: /marketplace/*/registration/
+Disallow: /marketplace/*/payment/
+
+Sitemap: https://7z-magic.com/sitemap.xml

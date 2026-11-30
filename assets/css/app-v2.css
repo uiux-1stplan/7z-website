@@ -687,3 +687,14 @@ html[data-z7-core][data-theme="light"] [data-z7-page="partners"] .z7p-partner im
 @media (prefers-reduced-motion: reduce) {
  html[data-z7-core] .hero-backdrop__layer,html[data-z7-core] .logo-hero__copy::before { animation: none; transition: none; }
 }
+
+/* Zero-Pixel-Impact Utility Classes for Strict CSP */
+.img-cover-top {
+  object-fit: cover;
+  object-position: center top;
+}
+.img-cover-center-20 {
+  object-fit: cover;
+  object-position: center 20%;
+}
+
