@@ -1,19 +1,20 @@
 (() => {
   try {
-    const savedLang = localStorage.getItem("z7-partnership-lang") || localStorage.getItem("z7-lang");
-    const lang = savedLang === "ar" ? "ar" : "en";
+    const savedLang = localStorage.getItem("z7-partnership-lang");
+    const lang = savedLang === "en" ? "en" : "ar";
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   } catch (e) {
-    document.documentElement.lang = "en";
-    document.documentElement.dir = "ltr";
+    document.documentElement.lang = "ar";
+    document.documentElement.dir = "rtl";
   }
   try {
-    const theme = localStorage.getItem("z7-theme") || localStorage.getItem("7z-course-theme") || "dark";
+    const savedTheme = localStorage.getItem("z7-partnership-theme");
+    const theme = savedTheme === "dark" ? "dark" : "light";
     document.documentElement.dataset.theme = theme;
     document.documentElement.classList.toggle("dark", theme === "dark");
   } catch (e) {
-    document.documentElement.dataset.theme = "dark";
-    document.documentElement.classList.add("dark");
+    document.documentElement.dataset.theme = "light";
+    document.documentElement.classList.remove("dark");
   }
 })();

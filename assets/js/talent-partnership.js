@@ -298,8 +298,8 @@
   };
 
   // --- Core State ---
-  let currentLang = "en";
-  let currentTheme = "dark";
+  let currentLang = "ar";
+  let currentTheme = "light";
 
   // --- Calculator Calculation Constants ---
   // Average Order List Price = $199 USD. With 15% VIP discount applied, net paid = $169.15.
@@ -369,13 +369,12 @@
   }
 
   function setLanguage(lang) {
-    currentLang = lang === "ar" ? "ar" : "en";
+    currentLang = lang === "en" ? "en" : "ar";
     document.documentElement.lang = currentLang;
     document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
 
     try {
       localStorage.setItem("z7-partnership-lang", currentLang);
-      localStorage.setItem("z7-lang", currentLang);
     } catch (_) {}
 
     updateI18n(currentLang);
@@ -383,7 +382,7 @@
 
   // --- Theme Management ---
   function setTheme(theme) {
-    currentTheme = theme === "light" ? "light" : "dark";
+    currentTheme = theme === "dark" ? "dark" : "light";
     document.documentElement.dataset.theme = currentTheme;
     document.documentElement.classList.toggle("dark", currentTheme === "dark");
 
@@ -391,17 +390,16 @@
     const moonIcon = document.getElementById("moonIcon");
     if (sunIcon && moonIcon) {
       if (currentTheme === "dark") {
-        sunIcon.classList.add("hidden");
-        moonIcon.classList.remove("hidden");
-      } else {
         sunIcon.classList.remove("hidden");
         moonIcon.classList.add("hidden");
+      } else {
+        sunIcon.classList.add("hidden");
+        moonIcon.classList.remove("hidden");
       }
     }
 
     try {
-      localStorage.setItem("z7-theme", currentTheme);
-      localStorage.setItem("7z-course-theme", currentTheme);
+      localStorage.setItem("z7-partnership-theme", currentTheme);
     } catch (_) {}
   }
 
@@ -641,7 +639,8 @@
   // --- Initialize All Components on DOMContentLoaded ---
   document.addEventListener("DOMContentLoaded", () => {
     // 1. Language Initialization
-    const initialLang = document.documentElement.lang === "ar" ? "ar" : "en";
+    const savedLang = localStorage.getItem("z7-partnership-lang");
+    const initialLang = savedLang === "en" ? "en" : "ar";
     setLanguage(initialLang);
 
     // Lang toggle buttons
@@ -649,7 +648,8 @@
     document.getElementById("btnLangAr")?.addEventListener("click", () => setLanguage("ar"));
 
     // 2. Theme Initialization
-    const initialTheme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const savedTheme = localStorage.getItem("z7-partnership-theme");
+    const initialTheme = savedTheme === "dark" ? "dark" : "light";
     setTheme(initialTheme);
     document.getElementById("themeToggleBtn")?.addEventListener("click", toggleTheme);
 
