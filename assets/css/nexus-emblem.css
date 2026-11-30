@@ -1,0 +1,67 @@
+﻿/* 7Z Nexus Cinematic Architectural Emblem — Strict CSP, Zero Gold/Pink */
+.nexus-emblem {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  box-shadow: 0 0 18px rgba(37, 99, 235, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  vertical-align: middle;
+}
+.nexus-emblem:hover {
+  transform: translateY(-1px) scale(1.05);
+  border-color: rgba(56, 189, 248, 0.78);
+  box-shadow: 0 0 26px rgba(56, 189, 248, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.nexus-emblem--header {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  margin-inline-start: 10px;
+}
+.nexus-emblem--hero {
+  width: 78px;
+  height: 78px;
+  border-radius: 16px;
+  border-width: 1.5px;
+  animation: nexusOpticalPulse 4.5s ease-in-out infinite;
+}
+@keyframes nexusOpticalPulse {
+  0%, 100% { box-shadow: 0 8px 28px rgba(37, 99, 235, 0.25), 0 0 0 1px rgba(56, 189, 248, 0.15); }
+  50% { box-shadow: 0 12px 36px rgba(56, 189, 248, 0.42), 0 0 0 1px rgba(56, 189, 248, 0.45); }
+}
+.nexus-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Default Dark Mode */
+.nexus-emblem .nexus-img-dark { display: block; }
+.nexus-emblem .nexus-img-light { display: none; }
+
+/* Light Mode Auto-Switch */
+html[data-theme="light"] .nexus-emblem .nexus-img-dark,
+body[data-theme="light"] .nexus-emblem .nexus-img-dark,
+body.light-mode .nexus-emblem .nexus-img-dark,
+body.light-theme .nexus-emblem .nexus-img-dark,
+html.light .nexus-emblem .nexus-img-dark { display: none; }
+
+html[data-theme="light"] .nexus-emblem .nexus-img-light,
+body[data-theme="light"] .nexus-emblem .nexus-img-light,
+body.light-mode .nexus-emblem .nexus-img-light,
+body.light-theme .nexus-emblem .nexus-img-light,
+html.light .nexus-emblem .nexus-img-light { display: block; }
+
+/* Talent Partnership defaults to Light Mode */
+.tp-nexus-emblem .nexus-img-dark { display: none; }
+.tp-nexus-emblem .nexus-img-light { display: block; }
+html[data-theme="dark"] .tp-nexus-emblem .nexus-img-dark,
+body[data-theme="dark"] .tp-nexus-emblem .nexus-img-dark,
+body.dark-mode .tp-nexus-emblem .nexus-img-dark { display: block; }
+html[data-theme="dark"] .tp-nexus-emblem .nexus-img-light,
+body[data-theme="dark"] .tp-nexus-emblem .nexus-img-light,
+body.dark-mode .tp-nexus-emblem .nexus-img-light { display: none; }
