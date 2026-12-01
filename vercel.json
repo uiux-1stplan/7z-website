@@ -1,871 +1,871 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs",
-  "cleanUrls": true,
-  "redirects": [
-    {
-      "source": "/marketplace",
-      "has": [
-        {
-          "type": "host",
-          "value": "7z-magic.com"
-        }
-      ],
-      "destination": "https://nexus.7z-magic.com/",
-      "permanent": true
-    },
-    {
-      "source": "/marketplace/",
-      "has": [
-        {
-          "type": "host",
-          "value": "7z-magic.com"
-        }
-      ],
-      "destination": "https://nexus.7z-magic.com/",
-      "permanent": true
-    },
-    {
-      "source": "/learn",
-      "has": [
-        {
-          "type": "host",
-          "value": "7z-magic.com"
-        }
-      ],
-      "destination": "https://nexus.7z-magic.com/student-access",
-      "permanent": true
-    },
-    {
-      "source": "/learn/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "7z-magic.com"
-        }
-      ],
-      "destination": "https://nexus.7z-magic.com/student-access",
-      "permanent": true
-    },
-    {
-      "source": "/private-access",
-      "has": [
-        {
-          "type": "host",
-          "value": "7z-magic.com"
-        }
-      ],
-      "destination": "https://nexus.7z-magic.com/private-access/",
-      "permanent": true
-    },
-    {
-      "source": "/private-access/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "7z-magic.com"
-        }
-      ],
-      "destination": "https://nexus.7z-magic.com/private-access/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/admin/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "https://7z-magic.com/admin/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/academey/",
-      "destination": "/marketplace/",
-      "statusCode": 301
-    },
-    {
-      "source": "/courses/",
-      "destination": "/marketplace/",
-      "statusCode": 301
-    },
-    {
-      "source": "/Marketplace/",
-      "destination": "/marketplace/",
-      "statusCode": 301
-    },
-    {
-      "source": "/Marketplace",
-      "destination": "/marketplace/",
-      "statusCode": 301
-    },
-    {
-      "source": "/Marketplace/:path*",
-      "destination": "/marketplace/:path*",
-      "statusCode": 301
-    },
-    {
-      "source": "/courses",
-      "destination": "/marketplace/",
-      "statusCode": 301
-    },
-    {
-      "source": "/courses/:path*",
-      "destination": "/marketplace/",
-      "statusCode": 301
-    },
-    {
-      "source": "/academy",
-      "destination": "/marketplace/",
-      "statusCode": 301
-    },
-    {
-      "source": "/academy/",
-      "destination": "/marketplace/",
-      "statusCode": 301
-    },
-    {
-      "source": "/academy/:path*",
-      "destination": "/marketplace/",
-      "statusCode": 301
-    },
-    {
-      "source": "/academey",
-      "destination": "/marketplace/",
-      "statusCode": 301
-    },
-    {
-      "source": "/marketplace/ai-engineering",
-      "destination": "/marketplace/ai-for-engineers/",
-      "statusCode": 301
-    },
-    {
-      "source": "/marketplace/ai-engineering/",
-      "destination": "/marketplace/ai-for-engineers/",
-      "statusCode": 301
-    },
-    {
-      "source": "/marketplace/ai-engineering/(.*)",
-      "destination": "/marketplace/ai-for-engineers/$1",
-      "statusCode": 301
-    },
-    {
-      "source": "/talent-partnership",
-      "has": [
-        {
-          "type": "host",
-          "value": "7z-magic.com"
-        }
-      ],
-      "destination": "https://nexus.7z-magic.com/talent-partnership",
-      "permanent": true
-    },
-    {
-      "source": "/talent-partnership/",
-      "has": [
-        {
-          "type": "host",
-          "value": "7z-magic.com"
-        }
-      ],
-      "destination": "https://nexus.7z-magic.com/talent-partnership",
-      "permanent": true
-    },
-    {
-      "source": "/Talent-Partnership",
-      "has": [
-        {
-          "type": "host",
-          "value": "7z-magic.com"
-        }
-      ],
-      "destination": "https://nexus.7z-magic.com/talent-partnership",
-      "permanent": true
-    },
-    {
-      "source": "/Talent-Partnership/",
-      "has": [
-        {
-          "type": "host",
-          "value": "7z-magic.com"
-        }
-      ],
-      "destination": "https://nexus.7z-magic.com/talent-partnership",
-      "permanent": true
-    },
-    {
-      "source": "/talent",
-      "has": [
-        {
-          "type": "host",
-          "value": "7z-magic.com"
-        }
-      ],
-      "destination": "https://nexus.7z-magic.com/talent-partnership",
-      "permanent": true
-    },
-    {
-      "source": "/talent/",
-      "has": [
-        {
-          "type": "host",
-          "value": "7z-magic.com"
-        }
-      ],
-      "destination": "https://nexus.7z-magic.com/talent-partnership",
-      "permanent": true
-    },
-    {
-      "source": "/creator-partnership",
-      "has": [
-        {
-          "type": "host",
-          "value": "7z-magic.com"
-        }
-      ],
-      "destination": "https://nexus.7z-magic.com/talent-partnership",
-      "permanent": true
-    },
-    {
-      "source": "/creator-partnership/",
-      "has": [
-        {
-          "type": "host",
-          "value": "7z-magic.com"
-        }
-      ],
-      "destination": "https://nexus.7z-magic.com/talent-partnership",
-      "permanent": true
-    }
-  ],
-  "headers": [
-    {
-      "source": "/robots.txt",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/plain; charset=utf-8"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=86400, stale-while-revalidate=86400"
-        }
-      ]
-    },
-    {
-      "source": "/sitemap.xml",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/xml; charset=utf-8"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=86400, stale-while-revalidate=86400"
-        }
-      ]
-    },
-    {
-      "source": "/access/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, max-age=0"
-        },
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "no-referrer"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "https://7z-magic.com"
-        }
-      ]
-    },
-    {
-      "source": "/admin",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, max-age=0"
-        },
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "https://7z-magic.com"
-        },
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://*.clerk.accounts.dev https://*.clerk.com https://vercel.live https://js.whop.com https://cdn.whop.com https://whop.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss: https://vitals.vercel-insights.com https://vercel.live; frame-src 'self' https://whop.com https://js.whop.com https://cdn.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'none';"
-        }
-      ]
-    },
-    {
-      "source": "/checkout",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, max-age=0"
-        },
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://*.clerk.accounts.dev https://*.clerk.com https://vercel.live https://js.whop.com https://cdn.whop.com https://whop.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss: https://vitals.vercel-insights.com https://vercel.live; frame-src 'self' https://whop.com https://cdn.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'none';"
-        }
-      ]
-    },
-    {
-      "source": "/checkout/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, max-age=0"
-        },
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://*.clerk.accounts.dev https://*.clerk.com https://vercel.live https://js.whop.com https://cdn.whop.com https://whop.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss: https://vitals.vercel-insights.com https://vercel.live; frame-src 'self' https://whop.com https://cdn.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'none';"
-        }
-      ]
-    },
-    {
-      "source": "/admin/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, max-age=0"
-        },
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "https://7z-magic.com"
-        },
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://*.clerk.accounts.dev https://*.clerk.com https://vercel.live https://js.whop.com https://cdn.whop.com https://whop.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss: https://vitals.vercel-insights.com https://vercel.live; frame-src 'self' https://whop.com https://js.whop.com https://cdn.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'none';"
-        }
-      ]
-    },
-    {
-      "source": "/private-access/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, max-age=0"
-        },
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "https://7z-magic.com"
-        }
-      ]
-    },
-    {
-      "source": "/api/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, max-age=0"
-        },
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "https://7z-magic.com"
-        }
-      ]
-    },
-    {
-      "source": "/assets/downloads/(.*)",
-      "headers": [
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=3600, stale-while-revalidate=86400"
-        }
-      ]
-    },
-    {
-      "source": "/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        }
-      ]
-    },
-    {
-      "source": "/marketplace/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        }
-      ]
-    },
-    {
-      "source": "/media/posters/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        }
-      ]
-    },
-    {
-      "source": "/media/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=2592000, stale-while-revalidate=86400"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Content-Disposition",
-          "value": "inline"
-        },
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, noarchive, nosnippet"
-        },
-        {
-          "key": "Cross-Origin-Resource-Policy",
-          "value": "same-origin"
-        }
-      ]
-    },
-    {
-      "source": "/media/uploads/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, max-age=0"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "https://7z-magic.com"
-        }
-      ]
-    },
-    {
-      "source": "/view/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "private, no-cache, no-store, must-revalidate"
-        },
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "no-referrer"
-        }
-      ]
-    },
-    {
-      "source": "/((?!view/|admin).*)",
-      "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Strict-Transport-Security",
-          "value": "max-age=63072000; includeSubDomains; preload"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "Cross-Origin-Opener-Policy",
-          "value": "same-origin"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=(), picture-in-picture=(), display-capture=()"
-        },
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self' https:; script-src 'self' 'sha256-DBhwPsepWAQlVEsD97nqvAadDSTc46ukZOZO2L4RJb4=' 'sha256-CICeW+tNYPhTGEXMcCTtBoLtiURzJWPD75bvyqBbAdM=' 'sha256-BBf+axJf18crIS7weOHSzHRjpLO1oyKyVw+XFKXua/g=' 'sha256-egdy1DkfwGej83GsqYNSWm2W0ItC9LfYiQFMvFZVb9U=' 'sha256-vOZ2Y8Ghj9EoHAdj1DWFJc2FogcOPfQwAM54WXr2rV8=' 'sha256-ZrbFex1e5IXh6T3lwy8McDLJ+UHzw7zoTSNZSkF/gA4=' 'sha256-aeDl0iGX4CBnn6Q2O1iOfB4jbXrUoIHaLkC4dPXY/8I=' 'sha256-C4qmgTZWUok7ypwJ3f2PnTWnofP+BMSYphSXT981/Z0=' 'sha256-AhObvy6+u19wksnXsylXGh7EZ5d6+8ShNmdnepm++is=' 'sha256-dfRzZkBA1wEjhe2VChMkbP+6ARc+E/yQTyJOxYtIBC8=' 'sha256-C9emKzpyodo2nLyVJ6yq0NvrfcSEhb42z3/7B80Zv9Y=' 'sha256-/AgBMuH2jVw8wL329HTUF91zda/qnBeALXlGmPJmlpc=' 'sha256-T+q8eYZ7t3uqwkKW6Vq9hXMThGkTSWMEPl/xn4X+HiI=' 'sha256-Ali+pixCVvQAUWUUaSTxHwoykQbGlK+6nXUHwrzwCAw=' 'sha256-ODUwYDhz5KsTINcY9AOrlILoEHYYsRQCY/nybhWkK28=' 'sha256-yYNn3gdQPWk07IMnc+fwok59qlGX/UwYsVdn9N2Yr5E=' 'sha256-TBJpBHTSZMRCp94K6HDj4JbBn1U7/9Ay3/LiwtXw1g0=' 'sha256-pSXsdyB875ufgU/nCOAZFX5pMnhzqHEyg1+m1e+W1U4=' 'sha256-knS7zsjZYWhibHMrXTHHdaqM+36qBZm+wMF1kIosHOI=' 'sha256-dhdj+kH6Xy6MidvxCzrDGhbbJpNcoiWc9HQF96mFKh0=' 'sha256-vqHnv2m2zE5CzY9349zSUriy1LXxJ4IoIs1zW8Eetqo=' https://cdn.jsdelivr.net https://*.clerk.accounts.dev https://*.clerk.com https://vercel.live https://js.whop.com https://cdn.whop.com https://whop.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss: https://vitals.vercel-insights.com https://vercel.live; frame-src 'self' https://whop.com https://js.whop.com https://cdn.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'none';"
-        }
-      ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/api/whop-webhook",
-      "destination": "/api/marketplace/catalog?webhook=whop"
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/marketplace/index.html"
-    },
-    {
-      "source": "/marketplace",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/marketplace/index.html"
-    },
-    {
-      "source": "/marketplace/",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/marketplace/index.html"
-    },
-    {
-      "source": "/marketplace/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/marketplace/:path*"
-    },
-    {
-      "source": "/ai-for-engineers",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/marketplace/ai-for-engineers/index.html"
-    },
-    {
-      "source": "/ai-for-engineers/",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/marketplace/ai-for-engineers/index.html"
-    },
-    {
-      "source": "/ai-for-engineers/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/marketplace/ai-for-engineers/:path*"
-    },
-    {
-      "source": "/cinematic-filmmaking-with-ai",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/marketplace/cinematic-filmmaking-with-ai/index.html"
-    },
-    {
-      "source": "/cinematic-filmmaking-with-ai/",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/marketplace/cinematic-filmmaking-with-ai/index.html"
-    },
-    {
-      "source": "/cinematic-filmmaking-with-ai/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/marketplace/cinematic-filmmaking-with-ai/:path*"
-    },
-    {
-      "source": "/student-access",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/learn/index.html"
-    },
-    {
-      "source": "/student-access/",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/learn/index.html"
-    },
-    {
-      "source": "/student-access/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/learn/index.html"
-    },
-    {
-      "source": "/private-access",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/private-access/index.html"
-    },
-    {
-      "source": "/private-access/",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/private-access/index.html"
-    },
-    {
-      "source": "/private-access/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/private-access/:path*"
-    },
-    {
-      "source": "/student-access",
-      "destination": "/learn/index.html"
-    },
-    {
-      "source": "/student-access/",
-      "destination": "/learn/index.html"
-    },
-    {
-      "source": "/student-access/:path*",
-      "destination": "/learn/index.html"
-    },
-    {
-      "source": "/private-access",
-      "destination": "/private-access/index.html"
-    },
-    {
-      "source": "/private-access/",
-      "destination": "/private-access/index.html"
-    },
-    {
-      "source": "/api/talent-partnership",
-      "destination": "/api/talent-partnership"
-    },
-    {
-      "source": "/talent-partnership",
-      "destination": "/talent-partnership/index.html"
-    },
-    {
-      "source": "/talent-partnership/",
-      "destination": "/talent-partnership/index.html"
-    },
-    {
-      "source": "/api/student-portal",
-      "destination": "/api/student-portal"
-    },
-    {
-      "source": "/api/academy/:path*",
-      "destination": "/api/academy-router"
-    },
-    {
-      "source": "/api/admin/admin-accounts",
-      "destination": "/api/admin-router?__z7route=admin-accounts"
-    },
-    {
-      "source": "/api/admin/files",
-      "destination": "/api/admin-router?__z7route=files"
-    },
-    {
-      "source": "/api/admin/course-engine",
-      "destination": "/api/admin-router?__z7route=course-engine"
-    },
-    {
-      "source": "/api/admin/file-manage",
-      "destination": "/api/admin-router?__z7route=file-manage"
-    },
-    {
-      "source": "/api/admin/all-clients",
-      "destination": "/api/admin-router?__z7route=all-clients"
-    },
-    {
-      "source": "/api/admin/blob-finalize",
-      "destination": "/api/admin-router?__z7route=blob-finalize"
-    },
-    {
-      "source": "/api/admin/blob-upload",
-      "destination": "/api/admin-router?__z7route=blob-upload"
-    },
-    {
-      "source": "/api/admin/blob-upload-intent",
-      "destination": "/api/admin-router?__z7route=blob-upload-intent"
-    },
-    {
-      "source": "/api/admin/client-file-access",
-      "destination": "/api/admin-router?__z7route=client-file-access"
-    },
-    {
-      "source": "/api/admin/clients",
-      "destination": "/api/admin-router?__z7route=clients"
-    },
-    {
-      "source": "/api/admin/user-password",
-      "destination": "/api/admin-router?__z7route=user-password"
-    },
-    {
-      "source": "/api/admin/user-role",
-      "destination": "/api/admin-router?__z7route=user-role"
-    },
-    {
-      "source": "/api/admin/users",
-      "destination": "/api/admin-router?__z7route=users"
-    },
-    {
-      "source": "/api/admin/user-status",
-      "destination": "/api/admin-router?__z7route=user-status"
-    },
-    {
-      "source": "/api/portal/config",
-      "destination": "/api/portal-router?__z7route=config"
-    },
-    {
-      "source": "/api/portal/me",
-      "destination": "/api/portal-router?__z7route=me"
-    },
-    {
-      "source": "/view/file",
-      "destination": "/api/portal-router?__z7route=view-file"
-    },
-    {
-      "source": "/view/file/(.*)",
-      "destination": "/api/portal-router?__z7route=view-file"
-    },
-    {
-      "source": "/view/(.*)",
-      "destination": "/api/portal-router?__z7route=view-file"
-    },
-    {
-      "source": "/api/private-auth/admin-login",
-      "destination": "/api/private-auth-router?__z7route=admin-login"
-    },
-    {
-      "source": "/api/private-auth/admin-logout",
-      "destination": "/api/private-auth-router?__z7route=admin-logout"
-    },
-    {
-      "source": "/api/private-auth/admin-status",
-      "destination": "/api/private-auth-router?__z7route=admin-status"
-    },
-    {
-      "source": "/api/private-auth/hub-login",
-      "destination": "/api/private-auth-router?__z7route=hub-login"
-    },
-    {
-      "source": "/api/private-auth/hub-logout",
-      "destination": "/api/private-auth-router?__z7route=hub-logout"
-    },
-    {
-      "source": "/api/private-auth/hub-status",
-      "destination": "/api/private-auth-router?__z7route=hub-status"
-    },
-    {
-      "source": "/api/private-auth/login",
-      "destination": "/api/private-auth-router?__z7route=login"
-    },
-    {
-      "source": "/api/private-auth/logout",
-      "destination": "/api/private-auth-router?__z7route=logout"
-    },
-    {
-      "source": "/api/private-auth/portal-file",
-      "destination": "/api/private-auth-router?__z7route=portal-file"
-    },
-    {
-      "source": "/api/private-auth/portal-files",
-      "destination": "/api/private-auth-router?__z7route=portal-files"
-    },
-    {
-      "source": "/api/private-auth/resource-check",
-      "destination": "/api/private-auth-router?__z7route=resource-check"
-    }
-  ]
+﻿{
+    "$schema":  "https://openapi.vercel.sh/vercel.json",
+    "framework":  "nextjs",
+    "cleanUrls":  true,
+    "redirects":  [
+                      {
+                          "source":  "/marketplace",
+                          "has":  [
+                                      {
+                                          "type":  "host",
+                                          "value":  "7z-magic.com"
+                                      }
+                                  ],
+                          "destination":  "https://nexus.7z-magic.com/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/marketplace/",
+                          "has":  [
+                                      {
+                                          "type":  "host",
+                                          "value":  "7z-magic.com"
+                                      }
+                                  ],
+                          "destination":  "https://nexus.7z-magic.com/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/learn",
+                          "has":  [
+                                      {
+                                          "type":  "host",
+                                          "value":  "7z-magic.com"
+                                      }
+                                  ],
+                          "destination":  "https://nexus.7z-magic.com/student-access",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/learn/:path*",
+                          "has":  [
+                                      {
+                                          "type":  "host",
+                                          "value":  "7z-magic.com"
+                                      }
+                                  ],
+                          "destination":  "https://nexus.7z-magic.com/student-access",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/private-access",
+                          "has":  [
+                                      {
+                                          "type":  "host",
+                                          "value":  "7z-magic.com"
+                                      }
+                                  ],
+                          "destination":  "https://nexus.7z-magic.com/private-access/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/private-access/:path*",
+                          "has":  [
+                                      {
+                                          "type":  "host",
+                                          "value":  "7z-magic.com"
+                                      }
+                                  ],
+                          "destination":  "https://nexus.7z-magic.com/private-access/:path*",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/admin/:path*",
+                          "has":  [
+                                      {
+                                          "type":  "host",
+                                          "value":  "nexus.7z-magic.com"
+                                      }
+                                  ],
+                          "destination":  "https://7z-magic.com/admin/:path*",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/academey/",
+                          "destination":  "/marketplace/",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/courses/",
+                          "destination":  "/marketplace/",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/Marketplace/",
+                          "destination":  "/marketplace/",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/Marketplace",
+                          "destination":  "/marketplace/",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/Marketplace/:path*",
+                          "destination":  "/marketplace/:path*",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/courses",
+                          "destination":  "/marketplace/",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/courses/:path*",
+                          "destination":  "/marketplace/",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/academy",
+                          "destination":  "/marketplace/",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/academy/",
+                          "destination":  "/marketplace/",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/academy/:path*",
+                          "destination":  "/marketplace/",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/academey",
+                          "destination":  "/marketplace/",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/marketplace/ai-engineering",
+                          "destination":  "/marketplace/ai-for-engineers/",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/marketplace/ai-engineering/",
+                          "destination":  "/marketplace/ai-for-engineers/",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/marketplace/ai-engineering/(.*)",
+                          "destination":  "/marketplace/ai-for-engineers/$1",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/talent-partnership",
+                          "has":  [
+                                      {
+                                          "type":  "host",
+                                          "value":  "7z-magic.com"
+                                      }
+                                  ],
+                          "destination":  "https://nexus.7z-magic.com/talent-partnership",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/talent-partnership/",
+                          "has":  [
+                                      {
+                                          "type":  "host",
+                                          "value":  "7z-magic.com"
+                                      }
+                                  ],
+                          "destination":  "https://nexus.7z-magic.com/talent-partnership",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/Talent-Partnership",
+                          "has":  [
+                                      {
+                                          "type":  "host",
+                                          "value":  "7z-magic.com"
+                                      }
+                                  ],
+                          "destination":  "https://nexus.7z-magic.com/talent-partnership",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/Talent-Partnership/",
+                          "has":  [
+                                      {
+                                          "type":  "host",
+                                          "value":  "7z-magic.com"
+                                      }
+                                  ],
+                          "destination":  "https://nexus.7z-magic.com/talent-partnership",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/talent",
+                          "has":  [
+                                      {
+                                          "type":  "host",
+                                          "value":  "7z-magic.com"
+                                      }
+                                  ],
+                          "destination":  "https://nexus.7z-magic.com/talent-partnership",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/talent/",
+                          "has":  [
+                                      {
+                                          "type":  "host",
+                                          "value":  "7z-magic.com"
+                                      }
+                                  ],
+                          "destination":  "https://nexus.7z-magic.com/talent-partnership",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/creator-partnership",
+                          "has":  [
+                                      {
+                                          "type":  "host",
+                                          "value":  "7z-magic.com"
+                                      }
+                                  ],
+                          "destination":  "https://nexus.7z-magic.com/talent-partnership",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/creator-partnership/",
+                          "has":  [
+                                      {
+                                          "type":  "host",
+                                          "value":  "7z-magic.com"
+                                      }
+                                  ],
+                          "destination":  "https://nexus.7z-magic.com/talent-partnership",
+                          "permanent":  true
+                      }
+                  ],
+    "headers":  [
+                    {
+                        "source":  "/robots.txt",
+                        "headers":  [
+                                        {
+                                            "key":  "Content-Type",
+                                            "value":  "text/plain; charset=utf-8"
+                                        },
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=86400, stale-while-revalidate=86400"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/sitemap.xml",
+                        "headers":  [
+                                        {
+                                            "key":  "Content-Type",
+                                            "value":  "application/xml; charset=utf-8"
+                                        },
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=86400, stale-while-revalidate=86400"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/access/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "no-store, max-age=0"
+                                        },
+                                        {
+                                            "key":  "X-Robots-Tag",
+                                            "value":  "noindex, nofollow, noarchive"
+                                        },
+                                        {
+                                            "key":  "Referrer-Policy",
+                                            "value":  "no-referrer"
+                                        },
+                                        {
+                                            "key":  "Access-Control-Allow-Origin",
+                                            "value":  "https://7z-magic.com"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/admin",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "no-store, max-age=0"
+                                        },
+                                        {
+                                            "key":  "X-Robots-Tag",
+                                            "value":  "noindex, nofollow, noarchive"
+                                        },
+                                        {
+                                            "key":  "Access-Control-Allow-Origin",
+                                            "value":  "https://7z-magic.com"
+                                        },
+                                        {
+                                            "key":  "Content-Security-Policy",
+                                            "value":  "default-src \u0027self\u0027 https:; script-src \u0027self\u0027 \u0027unsafe-inline\u0027 \u0027unsafe-eval\u0027 https://cdn.jsdelivr.net https://*.clerk.accounts.dev https://*.clerk.com https://vercel.live https://js.whop.com https://cdn.whop.com https://whop.com; style-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://fonts.googleapis.com; font-src \u0027self\u0027 https://fonts.gstatic.com data:; img-src \u0027self\u0027 data: blob: https:; media-src \u0027self\u0027 data: blob: https:; connect-src \u0027self\u0027 https: wss: https://vitals.vercel-insights.com https://vercel.live; frame-src \u0027self\u0027 https://whop.com https://js.whop.com https://cdn.whop.com; worker-src \u0027self\u0027 blob:; object-src \u0027none\u0027; base-uri \u0027self\u0027; form-action \u0027self\u0027 https:; frame-ancestors \u0027none\u0027;"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/admin/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "no-store, max-age=0"
+                                        },
+                                        {
+                                            "key":  "X-Robots-Tag",
+                                            "value":  "noindex, nofollow, noarchive"
+                                        },
+                                        {
+                                            "key":  "Access-Control-Allow-Origin",
+                                            "value":  "https://7z-magic.com"
+                                        },
+                                        {
+                                            "key":  "Content-Security-Policy",
+                                            "value":  "default-src \u0027self\u0027 https:; script-src \u0027self\u0027 \u0027unsafe-inline\u0027 \u0027unsafe-eval\u0027 https://cdn.jsdelivr.net https://*.clerk.accounts.dev https://*.clerk.com https://vercel.live https://js.whop.com https://cdn.whop.com https://whop.com; style-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://fonts.googleapis.com; font-src \u0027self\u0027 https://fonts.gstatic.com data:; img-src \u0027self\u0027 data: blob: https:; media-src \u0027self\u0027 data: blob: https:; connect-src \u0027self\u0027 https: wss: https://vitals.vercel-insights.com https://vercel.live; frame-src \u0027self\u0027 https://whop.com https://js.whop.com https://cdn.whop.com; worker-src \u0027self\u0027 blob:; object-src \u0027none\u0027; base-uri \u0027self\u0027; form-action \u0027self\u0027 https:; frame-ancestors \u0027none\u0027;"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/private-access/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "no-store, max-age=0"
+                                        },
+                                        {
+                                            "key":  "X-Robots-Tag",
+                                            "value":  "noindex, nofollow, noarchive"
+                                        },
+                                        {
+                                            "key":  "Access-Control-Allow-Origin",
+                                            "value":  "https://7z-magic.com"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/api/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "no-store, max-age=0"
+                                        },
+                                        {
+                                            "key":  "X-Robots-Tag",
+                                            "value":  "noindex, nofollow"
+                                        },
+                                        {
+                                            "key":  "Access-Control-Allow-Origin",
+                                            "value":  "https://7z-magic.com"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/assets/downloads/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "Access-Control-Allow-Origin",
+                                            "value":  "*"
+                                        },
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=3600, stale-while-revalidate=86400"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/assets/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=31536000, immutable"
+                                        },
+                                        {
+                                            "key":  "X-Content-Type-Options",
+                                            "value":  "nosniff"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/marketplace/assets/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=31536000, immutable"
+                                        },
+                                        {
+                                            "key":  "X-Content-Type-Options",
+                                            "value":  "nosniff"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/media/posters/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=31536000, immutable"
+                                        },
+                                        {
+                                            "key":  "X-Content-Type-Options",
+                                            "value":  "nosniff"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/media/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=2592000, stale-while-revalidate=86400"
+                                        },
+                                        {
+                                            "key":  "X-Content-Type-Options",
+                                            "value":  "nosniff"
+                                        },
+                                        {
+                                            "key":  "Content-Disposition",
+                                            "value":  "inline"
+                                        },
+                                        {
+                                            "key":  "X-Robots-Tag",
+                                            "value":  "noindex, noarchive, nosnippet"
+                                        },
+                                        {
+                                            "key":  "Cross-Origin-Resource-Policy",
+                                            "value":  "same-origin"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/media/uploads/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "no-store, max-age=0"
+                                        },
+                                        {
+                                            "key":  "X-Content-Type-Options",
+                                            "value":  "nosniff"
+                                        },
+                                        {
+                                            "key":  "X-Robots-Tag",
+                                            "value":  "noindex, nofollow, noarchive"
+                                        },
+                                        {
+                                            "key":  "Access-Control-Allow-Origin",
+                                            "value":  "https://7z-magic.com"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/view/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "private, no-cache, no-store, must-revalidate"
+                                        },
+                                        {
+                                            "key":  "X-Robots-Tag",
+                                            "value":  "noindex, nofollow, noarchive"
+                                        },
+                                        {
+                                            "key":  "X-Content-Type-Options",
+                                            "value":  "nosniff"
+                                        },
+                                        {
+                                            "key":  "Referrer-Policy",
+                                            "value":  "no-referrer"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/((?!view/|admin).*)",
+                        "headers":  [
+                                        {
+                                            "key":  "X-Content-Type-Options",
+                                            "value":  "nosniff"
+                                        },
+                                        {
+                                            "key":  "Strict-Transport-Security",
+                                            "value":  "max-age=63072000; includeSubDomains; preload"
+                                        },
+                                        {
+                                            "key":  "X-Frame-Options",
+                                            "value":  "DENY"
+                                        },
+                                        {
+                                            "key":  "Referrer-Policy",
+                                            "value":  "strict-origin-when-cross-origin"
+                                        },
+                                        {
+                                            "key":  "Cross-Origin-Opener-Policy",
+                                            "value":  "same-origin"
+                                        },
+                                        {
+                                            "key":  "Permissions-Policy",
+                                            "value":  "camera=(), microphone=(), geolocation=(), picture-in-picture=(), display-capture=()"
+                                        },
+                                        {
+                                            "key":  "Content-Security-Policy",
+                                            "value":  "default-src \u0027self\u0027 https:; script-src \u0027self\u0027 \u0027sha256-DBhwPsepWAQlVEsD97nqvAadDSTc46ukZOZO2L4RJb4=\u0027 \u0027sha256-CICeW+tNYPhTGEXMcCTtBoLtiURzJWPD75bvyqBbAdM=\u0027 \u0027sha256-BBf+axJf18crIS7weOHSzHRjpLO1oyKyVw+XFKXua/g=\u0027 \u0027sha256-egdy1DkfwGej83GsqYNSWm2W0ItC9LfYiQFMvFZVb9U=\u0027 \u0027sha256-vOZ2Y8Ghj9EoHAdj1DWFJc2FogcOPfQwAM54WXr2rV8=\u0027 \u0027sha256-ZrbFex1e5IXh6T3lwy8McDLJ+UHzw7zoTSNZSkF/gA4=\u0027 \u0027sha256-aeDl0iGX4CBnn6Q2O1iOfB4jbXrUoIHaLkC4dPXY/8I=\u0027 \u0027sha256-C4qmgTZWUok7ypwJ3f2PnTWnofP+BMSYphSXT981/Z0=\u0027 \u0027sha256-AhObvy6+u19wksnXsylXGh7EZ5d6+8ShNmdnepm++is=\u0027 \u0027sha256-dfRzZkBA1wEjhe2VChMkbP+6ARc+E/yQTyJOxYtIBC8=\u0027 \u0027sha256-C9emKzpyodo2nLyVJ6yq0NvrfcSEhb42z3/7B80Zv9Y=\u0027 \u0027sha256-/AgBMuH2jVw8wL329HTUF91zda/qnBeALXlGmPJmlpc=\u0027 \u0027sha256-T+q8eYZ7t3uqwkKW6Vq9hXMThGkTSWMEPl/xn4X+HiI=\u0027 \u0027sha256-Ali+pixCVvQAUWUUaSTxHwoykQbGlK+6nXUHwrzwCAw=\u0027 \u0027sha256-ODUwYDhz5KsTINcY9AOrlILoEHYYsRQCY/nybhWkK28=\u0027 \u0027sha256-yYNn3gdQPWk07IMnc+fwok59qlGX/UwYsVdn9N2Yr5E=\u0027 \u0027sha256-TBJpBHTSZMRCp94K6HDj4JbBn1U7/9Ay3/LiwtXw1g0=\u0027 \u0027sha256-pSXsdyB875ufgU/nCOAZFX5pMnhzqHEyg1+m1e+W1U4=\u0027 \u0027sha256-knS7zsjZYWhibHMrXTHHdaqM+36qBZm+wMF1kIosHOI=\u0027 \u0027sha256-dhdj+kH6Xy6MidvxCzrDGhbbJpNcoiWc9HQF96mFKh0=\u0027 \u0027sha256-vqHnv2m2zE5CzY9349zSUriy1LXxJ4IoIs1zW8Eetqo=\u0027 https://cdn.jsdelivr.net https://*.clerk.accounts.dev https://*.clerk.com https://vercel.live https://js.whop.com https://cdn.whop.com https://whop.com; style-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://fonts.googleapis.com; font-src \u0027self\u0027 https://fonts.gstatic.com data:; img-src \u0027self\u0027 data: blob: https:; media-src \u0027self\u0027 data: blob: https:; connect-src \u0027self\u0027 https: wss: https://vitals.vercel-insights.com https://vercel.live; frame-src \u0027self\u0027 https://whop.com https://js.whop.com https://cdn.whop.com; worker-src \u0027self\u0027 blob:; object-src \u0027none\u0027; base-uri \u0027self\u0027; form-action \u0027self\u0027 https:; frame-ancestors \u0027none\u0027;"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/checkout",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "no-store, max-age=0"
+                                        },
+                                        {
+                                            "key":  "Content-Security-Policy",
+                                            "value":  "default-src \u0027self\u0027 https:; script-src \u0027self\u0027 \u0027unsafe-inline\u0027 \u0027unsafe-eval\u0027 https://cdn.jsdelivr.net https://*.clerk.accounts.dev https://*.clerk.com https://vercel.live https://js.whop.com https://cdn.whop.com https://whop.com; style-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://fonts.googleapis.com; font-src \u0027self\u0027 https://fonts.gstatic.com data:; img-src \u0027self\u0027 data: blob: https:; media-src \u0027self\u0027 data: blob: https:; connect-src \u0027self\u0027 https: wss: https://vitals.vercel-insights.com https://vercel.live; frame-src \u0027self\u0027 https://whop.com https://cdn.whop.com; worker-src \u0027self\u0027 blob:; object-src \u0027none\u0027; base-uri \u0027self\u0027; form-action \u0027self\u0027 https:; frame-ancestors \u0027none\u0027;"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/checkout/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "no-store, max-age=0"
+                                        },
+                                        {
+                                            "key":  "Content-Security-Policy",
+                                            "value":  "default-src \u0027self\u0027 https:; script-src \u0027self\u0027 \u0027unsafe-inline\u0027 \u0027unsafe-eval\u0027 https://cdn.jsdelivr.net https://*.clerk.accounts.dev https://*.clerk.com https://vercel.live https://js.whop.com https://cdn.whop.com https://whop.com; style-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://fonts.googleapis.com; font-src \u0027self\u0027 https://fonts.gstatic.com data:; img-src \u0027self\u0027 data: blob: https:; media-src \u0027self\u0027 data: blob: https:; connect-src \u0027self\u0027 https: wss: https://vitals.vercel-insights.com https://vercel.live; frame-src \u0027self\u0027 https://whop.com https://cdn.whop.com; worker-src \u0027self\u0027 blob:; object-src \u0027none\u0027; base-uri \u0027self\u0027; form-action \u0027self\u0027 https:; frame-ancestors \u0027none\u0027;"
+                                        }
+                                    ]
+                    }
+                ],
+    "rewrites":  [
+                     {
+                         "source":  "/api/whop-webhook",
+                         "destination":  "/api/marketplace/catalog?webhook=whop"
+                     },
+                     {
+                         "source":  "/",
+                         "has":  [
+                                     {
+                                         "type":  "host",
+                                         "value":  "nexus.7z-magic.com"
+                                     }
+                                 ],
+                         "destination":  "/marketplace/index.html"
+                     },
+                     {
+                         "source":  "/marketplace",
+                         "has":  [
+                                     {
+                                         "type":  "host",
+                                         "value":  "nexus.7z-magic.com"
+                                     }
+                                 ],
+                         "destination":  "/marketplace/index.html"
+                     },
+                     {
+                         "source":  "/marketplace/",
+                         "has":  [
+                                     {
+                                         "type":  "host",
+                                         "value":  "nexus.7z-magic.com"
+                                     }
+                                 ],
+                         "destination":  "/marketplace/index.html"
+                     },
+                     {
+                         "source":  "/marketplace/:path*",
+                         "has":  [
+                                     {
+                                         "type":  "host",
+                                         "value":  "nexus.7z-magic.com"
+                                     }
+                                 ],
+                         "destination":  "/marketplace/:path*"
+                     },
+                     {
+                         "source":  "/ai-for-engineers",
+                         "has":  [
+                                     {
+                                         "type":  "host",
+                                         "value":  "nexus.7z-magic.com"
+                                     }
+                                 ],
+                         "destination":  "/marketplace/ai-for-engineers/index.html"
+                     },
+                     {
+                         "source":  "/ai-for-engineers/",
+                         "has":  [
+                                     {
+                                         "type":  "host",
+                                         "value":  "nexus.7z-magic.com"
+                                     }
+                                 ],
+                         "destination":  "/marketplace/ai-for-engineers/index.html"
+                     },
+                     {
+                         "source":  "/ai-for-engineers/:path*",
+                         "has":  [
+                                     {
+                                         "type":  "host",
+                                         "value":  "nexus.7z-magic.com"
+                                     }
+                                 ],
+                         "destination":  "/marketplace/ai-for-engineers/:path*"
+                     },
+                     {
+                         "source":  "/cinematic-filmmaking-with-ai",
+                         "has":  [
+                                     {
+                                         "type":  "host",
+                                         "value":  "nexus.7z-magic.com"
+                                     }
+                                 ],
+                         "destination":  "/marketplace/cinematic-filmmaking-with-ai/index.html"
+                     },
+                     {
+                         "source":  "/cinematic-filmmaking-with-ai/",
+                         "has":  [
+                                     {
+                                         "type":  "host",
+                                         "value":  "nexus.7z-magic.com"
+                                     }
+                                 ],
+                         "destination":  "/marketplace/cinematic-filmmaking-with-ai/index.html"
+                     },
+                     {
+                         "source":  "/cinematic-filmmaking-with-ai/:path*",
+                         "has":  [
+                                     {
+                                         "type":  "host",
+                                         "value":  "nexus.7z-magic.com"
+                                     }
+                                 ],
+                         "destination":  "/marketplace/cinematic-filmmaking-with-ai/:path*"
+                     },
+                     {
+                         "source":  "/student-access",
+                         "has":  [
+                                     {
+                                         "type":  "host",
+                                         "value":  "nexus.7z-magic.com"
+                                     }
+                                 ],
+                         "destination":  "/learn/index.html"
+                     },
+                     {
+                         "source":  "/student-access/",
+                         "has":  [
+                                     {
+                                         "type":  "host",
+                                         "value":  "nexus.7z-magic.com"
+                                     }
+                                 ],
+                         "destination":  "/learn/index.html"
+                     },
+                     {
+                         "source":  "/student-access/:path*",
+                         "has":  [
+                                     {
+                                         "type":  "host",
+                                         "value":  "nexus.7z-magic.com"
+                                     }
+                                 ],
+                         "destination":  "/learn/index.html"
+                     },
+                     {
+                         "source":  "/private-access",
+                         "has":  [
+                                     {
+                                         "type":  "host",
+                                         "value":  "nexus.7z-magic.com"
+                                     }
+                                 ],
+                         "destination":  "/private-access/index.html"
+                     },
+                     {
+                         "source":  "/private-access/",
+                         "has":  [
+                                     {
+                                         "type":  "host",
+                                         "value":  "nexus.7z-magic.com"
+                                     }
+                                 ],
+                         "destination":  "/private-access/index.html"
+                     },
+                     {
+                         "source":  "/private-access/:path*",
+                         "has":  [
+                                     {
+                                         "type":  "host",
+                                         "value":  "nexus.7z-magic.com"
+                                     }
+                                 ],
+                         "destination":  "/private-access/:path*"
+                     },
+                     {
+                         "source":  "/student-access",
+                         "destination":  "/learn/index.html"
+                     },
+                     {
+                         "source":  "/student-access/",
+                         "destination":  "/learn/index.html"
+                     },
+                     {
+                         "source":  "/student-access/:path*",
+                         "destination":  "/learn/index.html"
+                     },
+                     {
+                         "source":  "/private-access",
+                         "destination":  "/private-access/index.html"
+                     },
+                     {
+                         "source":  "/private-access/",
+                         "destination":  "/private-access/index.html"
+                     },
+                     {
+                         "source":  "/api/talent-partnership",
+                         "destination":  "/api/talent-partnership"
+                     },
+                     {
+                         "source":  "/talent-partnership",
+                         "destination":  "/talent-partnership/index.html"
+                     },
+                     {
+                         "source":  "/talent-partnership/",
+                         "destination":  "/talent-partnership/index.html"
+                     },
+                     {
+                         "source":  "/api/student-portal",
+                         "destination":  "/api/student-portal"
+                     },
+                     {
+                         "source":  "/api/academy/:path*",
+                         "destination":  "/api/academy-router"
+                     },
+                     {
+                         "source":  "/api/admin/admin-accounts",
+                         "destination":  "/api/admin-router?__z7route=admin-accounts"
+                     },
+                     {
+                         "source":  "/api/admin/files",
+                         "destination":  "/api/admin-router?__z7route=files"
+                     },
+                     {
+                         "source":  "/api/admin/course-engine",
+                         "destination":  "/api/admin-router?__z7route=course-engine"
+                     },
+                     {
+                         "source":  "/api/admin/file-manage",
+                         "destination":  "/api/admin-router?__z7route=file-manage"
+                     },
+                     {
+                         "source":  "/api/admin/all-clients",
+                         "destination":  "/api/admin-router?__z7route=all-clients"
+                     },
+                     {
+                         "source":  "/api/admin/blob-finalize",
+                         "destination":  "/api/admin-router?__z7route=blob-finalize"
+                     },
+                     {
+                         "source":  "/api/admin/blob-upload",
+                         "destination":  "/api/admin-router?__z7route=blob-upload"
+                     },
+                     {
+                         "source":  "/api/admin/blob-upload-intent",
+                         "destination":  "/api/admin-router?__z7route=blob-upload-intent"
+                     },
+                     {
+                         "source":  "/api/admin/client-file-access",
+                         "destination":  "/api/admin-router?__z7route=client-file-access"
+                     },
+                     {
+                         "source":  "/api/admin/clients",
+                         "destination":  "/api/admin-router?__z7route=clients"
+                     },
+                     {
+                         "source":  "/api/admin/user-password",
+                         "destination":  "/api/admin-router?__z7route=user-password"
+                     },
+                     {
+                         "source":  "/api/admin/user-role",
+                         "destination":  "/api/admin-router?__z7route=user-role"
+                     },
+                     {
+                         "source":  "/api/admin/users",
+                         "destination":  "/api/admin-router?__z7route=users"
+                     },
+                     {
+                         "source":  "/api/admin/user-status",
+                         "destination":  "/api/admin-router?__z7route=user-status"
+                     },
+                     {
+                         "source":  "/api/portal/config",
+                         "destination":  "/api/portal-router?__z7route=config"
+                     },
+                     {
+                         "source":  "/api/portal/me",
+                         "destination":  "/api/portal-router?__z7route=me"
+                     },
+                     {
+                         "source":  "/view/file",
+                         "destination":  "/api/portal-router?__z7route=view-file"
+                     },
+                     {
+                         "source":  "/view/file/(.*)",
+                         "destination":  "/api/portal-router?__z7route=view-file"
+                     },
+                     {
+                         "source":  "/view/(.*)",
+                         "destination":  "/api/portal-router?__z7route=view-file"
+                     },
+                     {
+                         "source":  "/api/private-auth/admin-login",
+                         "destination":  "/api/private-auth-router?__z7route=admin-login"
+                     },
+                     {
+                         "source":  "/api/private-auth/admin-logout",
+                         "destination":  "/api/private-auth-router?__z7route=admin-logout"
+                     },
+                     {
+                         "source":  "/api/private-auth/admin-status",
+                         "destination":  "/api/private-auth-router?__z7route=admin-status"
+                     },
+                     {
+                         "source":  "/api/private-auth/hub-login",
+                         "destination":  "/api/private-auth-router?__z7route=hub-login"
+                     },
+                     {
+                         "source":  "/api/private-auth/hub-logout",
+                         "destination":  "/api/private-auth-router?__z7route=hub-logout"
+                     },
+                     {
+                         "source":  "/api/private-auth/hub-status",
+                         "destination":  "/api/private-auth-router?__z7route=hub-status"
+                     },
+                     {
+                         "source":  "/api/private-auth/login",
+                         "destination":  "/api/private-auth-router?__z7route=login"
+                     },
+                     {
+                         "source":  "/api/private-auth/logout",
+                         "destination":  "/api/private-auth-router?__z7route=logout"
+                     },
+                     {
+                         "source":  "/api/private-auth/portal-file",
+                         "destination":  "/api/private-auth-router?__z7route=portal-file"
+                     },
+                     {
+                         "source":  "/api/private-auth/portal-files",
+                         "destination":  "/api/private-auth-router?__z7route=portal-files"
+                     },
+                     {
+                         "source":  "/api/private-auth/resource-check",
+                         "destination":  "/api/private-auth-router?__z7route=resource-check"
+                     }
+                 ]
 }
