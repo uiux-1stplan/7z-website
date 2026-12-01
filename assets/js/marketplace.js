@@ -1413,14 +1413,30 @@
       ? "Whop"
       : "CliQ / Western Union";
 
-    if (!isInquiry && activePayMethod === "cliq" && !uploadedReceipt.url && !uploadedReceipt.base64) {
-      showToast(
-        currentLang === "ar" ? "الإيصال مطلوب" : "Receipt Required",
-        currentLang === "ar"
-          ? "يرجى إرفاق صورة أو ملف إيصال التحويل البنكي أولاً"
-          : "Please upload your transfer receipt first",
-        true
-      );
+    if (!isInquiry) {
+      const promoVal = (appliedPromo && appliedPromo.code) || "";
+      const baseUsd = Number(currentModalProduct.priceUsd || 0);
+      const discountPct = Number((appliedPromo && (appliedPromo.discountPercent || appliedPromo.percent)) || 0);
+      const discountUsd = discountPct > 0 ? Math.round(((baseUsd * discountPct) / 100) * 100) / 100 : 0;
+      const netUsd = Math.max(0, Math.round((baseUsd - discountUsd) * 100) / 100);
+      try {
+        sessionStorage.setItem(
+          "7z_checkout_session",
+          JSON.stringify({
+            productId: currentModalProduct.id,
+            productTitle: currentModalProduct.title,
+            fullName,
+            email,
+            phone: whatsapp,
+            country: city,
+            baseUsd,
+            discountUsd,
+            netUsd,
+            appliedPromoCode: promoVal,
+          })
+        );
+      } catch {}
+      window.location.href = `/checkout?product=${encodeURIComponent(currentModalProduct.id)}`;
       return;
     }
 
@@ -1464,33 +1480,6 @@
             ? `مرحباً فريق 7Z، أتممت التسجيل برقم المرجع (${data.reference}) للمنتج: ${currentModalProduct.title} | المبلغ: $${data.finalPriceUsd} USD | البريد: ${email}`
             : `Hello 7Z Team, I completed registration Ref (${data.reference}) for: ${currentModalProduct.title} | Amount: $${data.finalPriceUsd} USD | Email: ${email}`;
         waConfirmEl.href = `https://wa.me/${OFFICIAL_WA_NUMBER}?text=${encodeURIComponent(waText)}`;
-      }
-
-      if (!isInquiry) {
-        const promoVal = (typeof activePromoCode !== "undefined" ? activePromoCode : document.getElementById("pmPromoInput")?.value?.trim() || "");
-        const baseUsd = Number(currentModalProduct.priceUsd || 0);
-        const discountPct = Number(typeof activePromoPercent !== "undefined" ? activePromoPercent : 0);
-        const discountUsd = discountPct > 0 ? Math.round(((baseUsd * discountPct) / 100) * 100) / 100 : 0;
-        const netUsd = Math.max(0, Math.round((baseUsd - discountUsd) * 100) / 100);
-        try {
-          sessionStorage.setItem(
-            "7z_checkout_session",
-            JSON.stringify({
-              productId: currentModalProduct.id,
-              productTitle: currentModalProduct.title,
-              fullName,
-              email,
-              phone: (typeof whatsapp !== "undefined" ? whatsapp : ""),
-              country: (typeof countryCity !== "undefined" ? countryCity : ""),
-              baseUsd,
-              discountUsd,
-              netUsd,
-              appliedPromoCode: promoVal,
-            })
-          );
-        } catch {}
-        window.location.href = `/checkout?product=${encodeURIComponent(currentModalProduct.id)}`;
-        return;
       }
 
       if (formWrap) formWrap.classList.add("hidden");
