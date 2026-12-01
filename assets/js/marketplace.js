@@ -295,6 +295,7 @@
       p1_b3: "Automated BOQ Tables",
       p1_b4: "10-Second Renders",
       countdown_headline: "Early-Bird Launch Offer Ends Jan 1, 2027",
+      fomo_alert: "ALERT: Extra 10% Annual / 30% Monthly slots are filling fast!",
       cd_days: "Days",
       cd_hours: "Hours",
       cd_mins: "Mins",

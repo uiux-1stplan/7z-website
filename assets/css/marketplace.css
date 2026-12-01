@@ -931,3 +931,137 @@ html:not(.dark) .shimmer-toast-close {
   scrollbar-width: thin;
   scrollbar-color: rgba(56, 189, 248, 0.35) transparent;
 }
+
+/* === 7Z NEXUS FOMO LAUNCH COUNTDOWN === */
+@keyframes fomoBorderPulse {
+  0%, 100% {
+    border-color: rgba(56, 189, 248, 0.5);
+    box-shadow: 0 0 18px rgba(37, 99, 235, 0.28), inset 0 0 14px rgba(15, 23, 42, 0.7);
+  }
+  50% {
+    border-color: rgba(239, 68, 68, 0.65);
+    box-shadow: 0 0 26px rgba(239, 68, 68, 0.32), inset 0 0 16px rgba(15, 23, 42, 0.85);
+  }
+}
+@keyframes fomoPing {
+  0% { transform: scale(1); opacity: 0.9; }
+  75%, 100% { transform: scale(2.1); opacity: 0; }
+}
+@keyframes fomoSecTick {
+  0%, 100% { transform: scale(1); border-color: rgba(239, 68, 68, 0.55); }
+  50% { transform: scale(1.03); border-color: rgba(248, 113, 113, 0.9); }
+}
+@keyframes fomoSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+.fomo-countdown {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.97), rgba(9, 10, 14, 0.99));
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  padding: 0.85rem 0.9rem;
+  margin-bottom: 0.85rem;
+  color: #f8fafc;
+  animation: fomoBorderPulse 2.6s ease-in-out infinite;
+}
+.fomo-countdown::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #38bdf8, #ef4444, transparent);
+  animation: fomoSweep 3.2s linear infinite;
+}
+.fomo-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-bottom: 0.6rem;
+}
+.fomo-live-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #ef4444;
+  flex-shrink: 0;
+}
+.fomo-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #ef4444;
+  animation: fomoPing 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.fomo-headline {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #38bdf8;
+  text-transform: uppercase;
+}
+.fomo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  text-align: center;
+}
+.fomo-tile {
+  border-radius: 0.75rem;
+  background: rgba(2, 6, 23, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  padding: 0.45rem 0.25rem;
+}
+.fomo-tile-secs {
+  border-radius: 0.75rem;
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.16), rgba(2, 6, 23, 0.95));
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  padding: 0.45rem 0.25rem;
+  animation: fomoSecTick 1s ease-in-out infinite;
+}
+.fomo-num {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.05rem;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #ffffff;
+}
+.fomo-tile-secs .fomo-num {
+  color: #f87171;
+}
+.fomo-lbl {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-top: 0.12rem;
+}
+.fomo-bar-wrap {
+  margin-top: 0.6rem;
+}
+.fomo-bar-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+}
+.fomo-bar-fill {
+  width: 82%;
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2563eb, #38bdf8, #ef4444);
+}
+.fomo-alert-txt {
+  margin-top: 0.38rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #f87171;
+  text-align: center;
+}
