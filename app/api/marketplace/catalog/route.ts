@@ -342,6 +342,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       ok: true,
       sessionId: whopData.id,
+      planId: whopData?.plan?.id || whopData?.variant?.id || whopData?.plan_id || whopData?.variant_id || "",
       purchaseUrl: whopData.purchase_url || "",
       netUsd,
       discountUsd,

@@ -1497,7 +1497,10 @@
         if (loadingEl) loadingEl.classList.add("hidden");
         if (containerEl) {
           const embedDiv = document.createElement("div");
+          if (sessionData.planId) embedDiv.setAttribute("data-whop-checkout-plan-id", sessionData.planId);
           embedDiv.setAttribute("data-whop-checkout-session", sessionData.sessionId);
+          if (email) embedDiv.setAttribute("data-whop-checkout-prefill-email", email);
+          if (fullName) embedDiv.setAttribute("data-whop-checkout-prefill-name", fullName);
           embedDiv.setAttribute("data-whop-checkout-theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
           containerEl.appendChild(embedDiv);
           const oldScript = document.getElementById("whop-checkout-embed-script");
