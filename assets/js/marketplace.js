@@ -289,7 +289,21 @@
       mob_catalog: "Catalog",
       mob_free_vault: "Free Prompts",
       mob_consult: "WhatsApp",
-      p1_title: "Smart Architect AI Assistant (AutoCAD & 3D MAX)",
+      p1_title: "Smart Engineer AI Agent (Engineering Drafting & 3D Modeling)",
+      p1_b1: "AutoCAD .DWG Sets",
+      p1_b2: "3D MAX & SketchUp",
+      p1_b3: "Automated BOQ Tables",
+      p1_b4: "10-Second Renders",
+      countdown_headline: "Early-Bird Launch Offer Ends Jan 1, 2027",
+      cd_days: "Days",
+      cd_hours: "Hours",
+      cd_mins: "Mins",
+      cd_secs: "Secs",
+      per_month: "month",
+      per_year: "year",
+      early_bonus_tag: "(Extra 10% Annual / 30% Monthly Off)",
+      btn_early_bird_reserve: "Reserve Early Access — Extra 10% Annual / 30% Monthly Off",
+      badge_vip_soon: "Launching Soon · VIP Early Access",
       p1_desc:
         "Autonomous AI agent that receives your hand-drawn architectural sketches or project brief, generates complete production-grade AutoCAD .DWG sets, lifts 3D masses in 3ds Max and SketchUp, and renders photorealistic visuals with BOQ schedules in minutes.",
       p1_status_tag: "Architectural Intelligence",
@@ -1999,4 +2013,32 @@
   } else {
     boot();
   }
+
+  function initLaunchCountdowns() {
+    const boxes = document.querySelectorAll(".launch-countdown-box[data-countdown-target]");
+    if (!boxes.length) return;
+    function tick() {
+      const now = Date.now();
+      boxes.forEach((box) => {
+        const targetStr = box.getAttribute("data-countdown-target");
+        const targetMs = targetStr ? Date.parse(targetStr) : 0;
+        const diff = Math.max(0, targetMs - now);
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        const dEl = box.querySelector(".cd-days");
+        const hEl = box.querySelector(".cd-hours");
+        const mEl = box.querySelector(".cd-mins");
+        const sEl = box.querySelector(".cd-secs");
+        if (dEl) dEl.textContent = String(days).padStart(2, "0");
+        if (hEl) hEl.textContent = String(hours).padStart(2, "0");
+        if (mEl) mEl.textContent = String(mins).padStart(2, "0");
+        if (sEl) sEl.textContent = String(secs).padStart(2, "0");
+      });
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+  initLaunchCountdowns();
 })();
