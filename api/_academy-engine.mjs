@@ -664,107 +664,16 @@ export async function validateAndResolveDiscountCode(codeStr, courseId = "all") 
         };
       }
 
-      // 2. Check academy_coupons
-      const couponRows = await sql`
-        SELECT code, discount_percent, course_scope, status
-        FROM academy_coupons
-        WHERE UPPER(TRIM(code)) = ${code}
-        LIMIT 1;
-      `;
-      if (couponRows && couponRows.length > 0) {
-        const item = couponRows[0];
-        if (!isStatusActive(item.status)) {
-          return { valid: false, message: "الكود غير مفعّل حالياً / Code is inactive" };
-        }
-        if (!isCourseScopeMatch(item.course_scope)) {
-          return { valid: false, message: "هذا الكود غير مخصص لهذه الدورة / Code not valid for this course" };
-        }
-        return {
-          valid: true,
-          code: item.code.toUpperCase(),
-          discountPercent: Number(item.discount_percent),
-          commissionPercent: 0,
-          affiliateName: "",
-          type: "coupon"
-        };
-      }
-
-      // 3. Check academy_affiliates
-      const affRows = await sql`
-        SELECT code, name, discount_percent, commission_percent, status
-        FROM academy_affiliates
-        WHERE UPPER(TRIM(code)) = ${code}
-        LIMIT 1;
-      `;
-      if (affRows && affRows.length > 0) {
-        const item = affRows[0];
-        if (!isStatusActive(item.status)) {
-          return { valid: false, message: "الكود غير مفعّل حالياً / Code is inactive" };
-        }
-        return {
-          valid: true,
-          code: item.code.toUpperCase(),
-          discountPercent: Number(item.discount_percent),
-          commissionPercent: Number(item.commission_percent || 20),
-          affiliateName: item.name || "",
-          type: "affiliate"
-        };
-      }
-    } catch (e) {
+      } catch (e) {
       console.warn("[Dual-Lookup] SQL lookup notice, falling back to local store:", e.message);
     }
   }
 
-  // Step 2: Local JSON Storage Fallback
-  try {
-    const local = readLocalData();
-    const c = (local.coupons || []).find(
-      (x) => String(x.code || "").trim().toUpperCase() === code
-    );
-    if (c) {
-      if (!isStatusActive(c.status)) {
-        return { valid: false, message: "الكود غير مفعّل حالياً / Code is inactive" };
-      }
-      if (!isCourseScopeMatch(c.courseScope)) {
-        return { valid: false, message: "هذا الكود غير مخصص لهذه الدورة / Code not valid for this course" };
-      }
-      return {
-        valid: true,
-        code: c.code.toUpperCase(),
-        discountPercent: Number(c.discountPercent),
-        commissionPercent: 0,
-        affiliateName: "",
-        type: "coupon"
-      };
-    }
-
-    const a = (local.affiliates || []).find(
-      (x) => String(x.code || "").trim().toUpperCase() === code
-    );
-    if (a) {
-      if (!isStatusActive(a.status)) {
-        return { valid: false, message: "الكود غير مفعّل حالياً / Code is inactive" };
-      }
-      return {
-        valid: true,
-        code: a.code.toUpperCase(),
-        discountPercent: Number(a.discountPercent || 15),
-        commissionPercent: Number(a.commissionPercent || 20),
-        affiliateName: a.name || "",
-        type: "affiliate"
-      };
-    }
-  } catch (err) {
-    console.warn("[Dual-Lookup] Local store notice:", err.message);
-  }
-
-  // Dynamic lookup from database only
-  return { valid: false, message: 'Invalid or expired promo code' };
-
-  return { valid: false, message: "الكود المدخل غير صالح أو منتهي الصلاحية / Invalid or expired code" };
+  return {
+    valid: false,
+    message: "كود الخصم غير صحيح أو منتهي الصلاحية / Invalid or expired promo code"
+  };
 }
-
-// Dual Persistence: Saves a coupon to both Postgres tables and local JSON
 export async function saveDiscountCodeDual(couponData) {
   const code = String(couponData.code || "").trim().toUpperCase();
   const discountPercent = Number(couponData.discountPercent || 10);

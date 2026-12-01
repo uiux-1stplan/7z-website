@@ -311,12 +311,13 @@ export async function POST(req: NextRequest) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        plan: {
-          company_id: whopCompanyId,
+        account_id: whopCompanyId,
+        mode: "payment",
+        variant: {
+          title: productTitle.slice(0, 30),
+          billing_type: "one_time",
           initial_price: netUsd,
-          plan_type: "one_time",
           currency: "usd",
-          title: productTitle,
         },
         metadata: {
           order_id: orderId,
@@ -333,7 +334,7 @@ export async function POST(req: NextRequest) {
     const whopData = await whopRes.json();
     if (!whopRes.ok || !whopData?.id) {
       return NextResponse.json(
-        { ok: false, error: whopData?.error?.message || "Failed to create Whop checkout session" },
+        { ok: false, error: whopData?.error?.message || whopData?.message || JSON.stringify(whopData) || "Failed to create Whop checkout session" },
         { status: 502 }
       );
     }
