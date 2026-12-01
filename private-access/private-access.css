@@ -673,7 +673,7 @@ body.z7pa-is-authenticated
 .z7-login-vault__brand { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:25px; }
 .z7-login-vault__mark { display:grid; place-items:center; width:42px; height:46px; }
 .z7-login-vault__mark img { width:34px; height:38px; object-fit:contain; }
-html[data-theme="light"] .z7-login-vault__mark img { filter:invert(1); }
+
 .z7-login-vault__badge { display:inline-flex; align-items:center; gap:8px; min-height:29px; padding:0 10px; border:1px solid var(--z7-rule); border-radius:999px; color:var(--z7-muted); background:rgba(79,140,255,.055); font-size:.67rem; }
 .z7-login-vault__badge i { width:6px; height:6px; border-radius:50%; background:#4f8cff; box-shadow:0 0 12px rgba(79,140,255,.42); }
 .z7-login-vault .z7icx__form-kicker { margin:0 0 8px; color:var(--z7-accent); font:700 9px/1.4 var(--z7-mono); letter-spacing:.14em; }
