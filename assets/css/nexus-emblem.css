@@ -1,55 +1,108 @@
-﻿/* 7Z Nexus Cinematic Architectural Emblem — Strict CSP, Zero Gold/Pink */
+﻿/* 7Z Nexus Cinematic Architectural Emblem — Unboxed Transparent Silhouette, Strict CSP, Zero Gold/Pink */
 .nexus-emblem {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
   flex-shrink: 0;
-  border: 1px solid rgba(56, 189, 248, 0.38);
-  box-shadow: 0 0 18px rgba(37, 99, 235, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
   vertical-align: middle;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
 }
+
 .nexus-emblem:hover {
-  transform: translateY(-1px) scale(1.05);
-  border-color: rgba(56, 189, 248, 0.78);
-  box-shadow: 0 0 26px rgba(56, 189, 248, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px) scale(1.04);
 }
-.nexus-emblem--header {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  margin-inline-start: 10px;
-}
-.nexus-emblem--hero {
-  width: 78px;
-  height: 78px;
-  border-radius: 16px;
-  border-width: 1.5px;
-  animation: nexusOpticalPulse 4.5s ease-in-out infinite;
-}
-@keyframes nexusOpticalPulse {
-  0%, 100% { box-shadow: 0 8px 28px rgba(37, 99, 235, 0.25), 0 0 0 1px rgba(56, 189, 248, 0.15); }
-  50% { box-shadow: 0 12px 36px rgba(56, 189, 248, 0.42), 0 0 0 1px rgba(56, 189, 248, 0.45); }
-}
+
 .nexus-emblem img {
-  width: 100%;
   height: 100%;
-  object-fit: cover;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
   display: block;
+  border: none;
+  background: transparent;
+  box-shadow: none;
 }
-/* Default Dark Mode */
+
+/* Navbar / Header Emblem */
+.nexus-emblem--header {
+  height: 46px;
+  width: auto;
+}
+.nexus-emblem--header img {
+  height: 46px;
+  width: auto;
+  filter: drop-shadow(0 4px 12px rgba(37, 99, 235, 0.28));
+}
+
+/* Commanding Hero Stage Emblem (Marketplace 165-190px) */
+.nexus-emblem--hero {
+  height: 176px;
+  width: auto;
+  margin: 0 auto 24px;
+  animation: nexusFloat 5s ease-in-out infinite;
+}
+.nexus-emblem--hero img {
+  height: 176px;
+  width: auto;
+  filter: drop-shadow(0 16px 36px rgba(37, 99, 235, 0.38)) drop-shadow(0 0 22px rgba(56, 189, 248, 0.25));
+}
+
+/* Portal Stage Emblem (Student Access 140px / Private Access 135px) */
+.nexus-emblem--portal {
+  height: 140px;
+  width: auto;
+  margin: 0 auto 20px;
+  animation: nexusFloat 5.5s ease-in-out infinite;
+}
+.nexus-emblem--portal img {
+  height: 140px;
+  width: auto;
+  filter: drop-shadow(0 14px 32px rgba(37, 99, 235, 0.35)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.22));
+}
+
+@keyframes nexusFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Razor-thin Animated Tech Blue Light-Beam Divider */
+.nexus-beam-divider {
+  width: min(260px, 72%);
+  height: 1px;
+  margin: 18px auto 22px;
+  background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.85) 50%, transparent 100%);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+  position: relative;
+}
+
+/* Default Dark Theme: Show nexus-on-dark (bright silver + tech-blue glow) */
+.nexus-emblem .nexus-img-on-dark,
 .nexus-emblem .nexus-img-dark { display: block; }
+.nexus-emblem .nexus-img-on-light,
 .nexus-emblem .nexus-img-light { display: none; }
 
-/* Light Mode Auto-Switch */
+/* Light Theme Auto-Switch: Show nexus-on-light (dark brushed titanium) */
+html[data-theme="light"] .nexus-emblem .nexus-img-on-dark,
+body[data-theme="light"] .nexus-emblem .nexus-img-on-dark,
+body.light-mode .nexus-emblem .nexus-img-on-dark,
+body.light-theme .nexus-emblem .nexus-img-on-dark,
+html.light .nexus-emblem .nexus-img-on-dark,
 html[data-theme="light"] .nexus-emblem .nexus-img-dark,
 body[data-theme="light"] .nexus-emblem .nexus-img-dark,
 body.light-mode .nexus-emblem .nexus-img-dark,
 body.light-theme .nexus-emblem .nexus-img-dark,
 html.light .nexus-emblem .nexus-img-dark { display: none; }
 
+html[data-theme="light"] .nexus-emblem .nexus-img-on-light,
+body[data-theme="light"] .nexus-emblem .nexus-img-on-light,
+body.light-mode .nexus-emblem .nexus-img-on-light,
+body.light-theme .nexus-emblem .nexus-img-on-light,
+html.light .nexus-emblem .nexus-img-on-light,
 html[data-theme="light"] .nexus-emblem .nexus-img-light,
 body[data-theme="light"] .nexus-emblem .nexus-img-light,
 body.light-mode .nexus-emblem .nexus-img-light,
@@ -57,11 +110,21 @@ body.light-theme .nexus-emblem .nexus-img-light,
 html.light .nexus-emblem .nexus-img-light { display: block; }
 
 /* Talent Partnership defaults to Light Mode */
+.tp-nexus-emblem .nexus-img-on-dark,
 .tp-nexus-emblem .nexus-img-dark { display: none; }
+.tp-nexus-emblem .nexus-img-on-light,
 .tp-nexus-emblem .nexus-img-light { display: block; }
+
+html[data-theme="dark"] .tp-nexus-emblem .nexus-img-on-dark,
+body[data-theme="dark"] .tp-nexus-emblem .nexus-img-on-dark,
+body.dark-mode .tp-nexus-emblem .nexus-img-on-dark,
 html[data-theme="dark"] .tp-nexus-emblem .nexus-img-dark,
 body[data-theme="dark"] .tp-nexus-emblem .nexus-img-dark,
 body.dark-mode .tp-nexus-emblem .nexus-img-dark { display: block; }
+
+html[data-theme="dark"] .tp-nexus-emblem .nexus-img-on-light,
+body[data-theme="dark"] .tp-nexus-emblem .nexus-img-on-light,
+body.dark-mode .tp-nexus-emblem .nexus-img-on-light,
 html[data-theme="dark"] .tp-nexus-emblem .nexus-img-light,
 body[data-theme="dark"] .tp-nexus-emblem .nexus-img-light,
 body.dark-mode .tp-nexus-emblem .nexus-img-light { display: none; }
