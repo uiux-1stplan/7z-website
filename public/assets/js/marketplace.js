@@ -1482,28 +1482,16 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             productId: currentModalProduct.id,
-            promoCode: (typeof appliedPromo !== "undefined" && appliedPromo && appliedPromo.code) ? appliedPromo.code : "",
+            promoCode: (appliedPromo && appliedPromo.code) || "",
             fullName,
             email,
-            phone,
-            country,
+            phone: whatsapp,
+            country: city,
           }),
         });
         const sessionData = await sessionRes.json();
         if (!sessionRes.ok || !sessionData?.ok || !sessionData?.sessionId) {
           throw new Error(sessionData?.error || "Failed to initialize Whop checkout");
-        }
-
-        if (!document.getElementById("whop-checkout-embed-script")) {
-          await new Promise((resolve, reject) => {
-            const s = document.createElement("script");
-            s.id = "whop-checkout-embed-script";
-            s.src = "https://js.whop.com/static/checkout/loader.js";
-            s.async = true;
-            s.onload = resolve;
-            s.onerror = reject;
-            document.head.appendChild(s);
-          }).catch(() => null);
         }
 
         if (loadingEl) loadingEl.classList.add("hidden");
@@ -1512,9 +1500,13 @@
           embedDiv.setAttribute("data-whop-checkout-session", sessionData.sessionId);
           embedDiv.setAttribute("data-whop-checkout-theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
           containerEl.appendChild(embedDiv);
-          if (window.WhopCheckout && typeof window.WhopCheckout.init === "function") {
-            window.WhopCheckout.init();
-          }
+          const oldScript = document.getElementById("whop-checkout-embed-script");
+          if (oldScript) oldScript.remove();
+          const s = document.createElement("script");
+          s.id = "whop-checkout-embed-script";
+          s.src = "https://js.whop.com/static/checkout/loader.js";
+          s.async = true;
+          document.head.appendChild(s);
         }
         return;
       }

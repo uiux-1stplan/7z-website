@@ -228,7 +228,7 @@ export async function POST(req: NextRequest) {
     }
 
     const product = productRows[0];
-    const productTitle = String(productTitle || productTitle_en || product.name || productTitle_ar || product.id);
+    const productTitle = String((product as any).title || (product as any).title_en || (product as any).name || (product as any).title_ar || product.id);
     const baseUsd = Number(product.price_usd || 0);
     let netUsd = baseUsd;
     let discountUsd = 0;
