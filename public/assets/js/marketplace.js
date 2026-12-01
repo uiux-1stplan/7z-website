@@ -1472,7 +1472,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             productId: currentModalProduct.id,
-            promoCode: appliedPromoCode || "",
+            promoCode: (typeof activePromoCode !== "undefined" ? activePromoCode : document.getElementById("pmPromoInput")?.value?.trim() || ""),
             fullName,
             email,
             phone,
@@ -1498,7 +1498,7 @@
               baseUsd: Number(currentModalProduct.priceUsd || sessionData.netUsd || 0),
               discountUsd: Number(sessionData.discountUsd || 0),
               netUsd: Number(sessionData.netUsd || 0),
-              appliedPromoCode: sessionData.appliedPromoCode || appliedPromoCode || "",
+              appliedPromoCode: sessionData.appliedPromoCode || (typeof activePromoCode !== "undefined" ? activePromoCode : "") || "",
               paymentMethod: "whop",
               purchaseUrl: sessionData.purchaseUrl,
               sessionId: sessionData.sessionId,
