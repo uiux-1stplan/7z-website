@@ -17,8 +17,10 @@ import {
   Sun,
   Moon,
   ExternalLink,
-  Lock
+  Lock,
+  LogOut
 } from "lucide-react";
+import { ClerkProvider, UserButton, SignOutButton, useUser } from "@clerk/nextjs";
 
 const NAV_ITEMS = [
   { href: "/admin", label: "01. Overview", icon: LayoutDashboard },
@@ -38,7 +40,20 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
+  return (
+    <ClerkProvider>
+      <AdminLayoutInner>{children}</AdminLayoutInner>
+    </ClerkProvider>
+  );
+}
+
+function AdminLayoutInner({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
+  const { user, isLoaded } = useUser();
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [mounted, setMounted] = useState(false);
 
@@ -140,9 +155,39 @@ export default function AdminLayout({
               )}
             </button>
 
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 12px", borderRadius: "8px", backgroundColor: "var(--admin-card)", border: "1px solid var(--admin-border)", fontSize: "12px", color: "var(--admin-text-main)" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "5px 12px", borderRadius: "8px", backgroundColor: "var(--admin-card)", border: "1px solid var(--admin-border)", fontSize: "12px", color: "var(--admin-text-main)" }}>
               <Lock size={13} color="var(--tech-cyan)" />
-              <span style={{ fontWeight: 600 }}>Clerk Protected</span>
+              <div style={{ display: "flex", flexDirection: "column", lineHeight: 1.2 }}>
+                <span style={{ fontWeight: 700 }}>
+                  {isLoaded && user ? (user.fullName || user.primaryEmailAddress?.emailAddress || "Admin") : "Admin Session"}
+                </span>
+                <span style={{ fontSize: "10px", color: "var(--tech-cyan)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                  {String((user?.publicMetadata as Record<string, unknown> | undefined)?.role || "SUPER ADMIN")}
+                </span>
+              </div>
+              <UserButton afterSignOutUrl="/" />
+              <SignOutButton redirectUrl="/">
+                <button
+                  type="button"
+                  title="Sign Out"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "4px",
+                    padding: "4px 8px",
+                    borderRadius: "6px",
+                    border: "1px solid var(--admin-border)",
+                    backgroundColor: "transparent",
+                    color: "var(--admin-text-muted)",
+                    cursor: "pointer",
+                    fontSize: "11px",
+                    fontWeight: 600
+                  }}
+                >
+                  <LogOut size={13} />
+                  <span>Sign Out</span>
+                </button>
+              </SignOutButton>
             </div>
           </div>
         </header>

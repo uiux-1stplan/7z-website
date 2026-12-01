@@ -3,6 +3,7 @@ import { getDb } from "@/lib/admin/db";
 import { verifyAdminSession } from "@/lib/admin/auth";
 import { logAdminAction } from "@/lib/admin/audit";
 import { TalentActionSchema } from "@/lib/admin/schemas";
+import { sendTalentWelcomeEmail } from "@/lib/admin/email";
 
 export const dynamic = "force-dynamic";
 
@@ -130,6 +131,19 @@ export async function POST(req: Request) {
         discount_percent: 15
       }
     });
+
+    if (app.email) {
+      try {
+        await sendTalentWelcomeEmail({
+          toEmail: app.email,
+          partnerName: app.full_name,
+          promoCode,
+          commissionRate
+        });
+      } catch (emailErr) {
+        console.error("[Talent welcome email error]:", emailErr);
+      }
+    }
 
     return NextResponse.json({
       ok: true,

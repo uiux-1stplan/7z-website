@@ -1940,6 +1940,32 @@
         setTimeout(() => ribbon.remove(), 700);
       }
     }, 3000);
+
+    // Live-sync prices and Whop URLs from Neon marketplace_products
+    fetch("/api/marketplace/catalog", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || !data.ok || !Array.isArray(data.products)) return;
+        const byId = new Map(data.products.map((p) => [p.id, p]));
+        let changed = false;
+        PRODUCTS.forEach((item) => {
+          const live = byId.get(item.id);
+          if (!live) return;
+          if (typeof live.price_usd === "number" && live.price_usd !== item.price) {
+            item.price = live.price_usd;
+            changed = true;
+          }
+          const nextWhop = live.whop_url || null;
+          if (nextWhop !== (item.whopUrl || null)) {
+            item.whopUrl = nextWhop;
+            changed = true;
+          }
+        });
+        if (changed && typeof renderCatalog === "function") {
+          renderCatalog();
+        }
+      })
+      .catch(() => {});
   }
 
   if (document.readyState === "loading") {

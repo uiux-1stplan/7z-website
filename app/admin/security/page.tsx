@@ -227,41 +227,41 @@ export default function SecurityPage() {
               <div className="modal-title">Audit Diff Inspector: {selectedDiff.action}</div>
               <button onClick={() => setSelectedDiff(null)} className="modal-close-btn">✕</button>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
-              <div>
-                <label className="form-label">Before State (JSON)</label>
-                <pre
-                  style={{
-                    backgroundColor: "var(--admin-surface)",
-                    padding: "14px",
-                    borderRadius: "8px",
-                    border: "1px solid var(--admin-border)",
-                    fontSize: "11px",
-                    color: "var(--admin-text-dim)",
-                    maxHeight: "300px",
-                    overflow: "auto"
-                  }}
-                >
-                  {JSON.stringify(selectedDiff.before, null, 2) || "null (Initial Creation)"}
-                </pre>
-              </div>
-              <div>
-                <label className="form-label" style={{ color: "var(--tech-cyan)" }}>After State (JSON)</label>
-                <pre
-                  style={{
-                    backgroundColor: "var(--admin-surface)",
-                    padding: "14px",
-                    borderRadius: "8px",
-                    border: "1px solid var(--admin-border)",
-                    fontSize: "11px",
-                    color: "var(--tech-cyan)",
-                    maxHeight: "300px",
-                    overflow: "auto"
-                  }}
-                >
-                  {JSON.stringify(selectedDiff.after, null, 2) || "null (Deleted)"}
-                </pre>
-              </div>
+            <div style={{ maxHeight: "360px", overflow: "auto", border: "1px solid var(--admin-border)", borderRadius: "10px", backgroundColor: "var(--admin-surface)" }}>
+              {(() => {
+                const beforeObj = selectedDiff.before && typeof selectedDiff.before === "object" ? selectedDiff.before : {};
+                const afterObj = selectedDiff.after && typeof selectedDiff.after === "object" ? selectedDiff.after : {};
+                const keys = Array.from(new Set([...Object.keys(beforeObj), ...Object.keys(afterObj)]));
+                if (keys.length === 0) {
+                  return <div style={{ padding: "16px", fontSize: "12px", color: "var(--admin-text-dim)" }}>No structured field changes recorded.</div>;
+                }
+                const fmt = (v: unknown) => (v === undefined ? "—" : v === null ? "null" : typeof v === "object" ? JSON.stringify(v) : String(v));
+                return (
+                  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "12px" }}>
+                    <thead>
+                      <tr style={{ borderBottom: "1px solid var(--admin-border)", textAlign: "left", color: "var(--admin-text-dim)" }}>
+                        <th style={{ padding: "10px 12px" }}>Field</th>
+                        <th style={{ padding: "10px 12px" }}>Before</th>
+                        <th style={{ padding: "10px 12px", color: "var(--tech-cyan)" }}>After</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {keys.map((k) => {
+                        const bVal = fmt(beforeObj[k]);
+                        const aVal = fmt(afterObj[k]);
+                        const changed = bVal !== aVal;
+                        return (
+                          <tr key={k} style={{ borderBottom: "1px solid var(--admin-border)", backgroundColor: changed ? "rgba(56, 189, 248, 0.06)" : "transparent" }}>
+                            <td style={{ padding: "8px 12px", fontWeight: 600, color: "var(--admin-text-main)" }}>{k}</td>
+                            <td style={{ padding: "8px 12px", color: "var(--admin-text-dim)", wordBreak: "break-word" }}>{bVal}</td>
+                            <td style={{ padding: "8px 12px", color: changed ? "var(--tech-cyan)" : "var(--admin-text-main)", fontWeight: changed ? 600 : 400, wordBreak: "break-word" }}>{aVal}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                );
+              })()}
             </div>
             <div className="modal-footer">
               <button onClick={() => setSelectedDiff(null)} className="btn btn-primary btn-sm">

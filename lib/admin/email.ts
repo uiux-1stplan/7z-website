@@ -111,3 +111,68 @@ export async function sendAvantGardeCinemaPass(params: {
     html
   });
 }
+
+export async function sendTalentWelcomeEmail(params: {
+  toEmail: string;
+  partnerName: string;
+  promoCode: string;
+  commissionRate: number;
+}): Promise<void> {
+  const transporter = getTransporter();
+  const fromUser = process.env.ZOHO_SMTP_USER || "creative@7z-magic.com";
+  const portalUrl = "https://nexus.7z-magic.com/talent-partnership";
+  const subject = `7Z Nexus Talent Partnership — Welcome & Your 15% VIP Promo Code (${params.promoCode})`;
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>${subject}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#090A0C;color:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#090A0C;padding:40px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background-color:#111316;border:1px solid #1E293B;border-radius:16px;overflow:hidden;">
+          <tr>
+            <td style="padding:32px 32px 24px;border-bottom:1px solid #1E293B;background:linear-gradient(135deg,#0F172A 0%,#090A0C 100%);">
+              <div style="font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#38BDF8;margin-bottom:8px;">7Z NEXUS · TALENT PARTNERSHIP</div>
+              <h1 style="margin:0;font-size:24px;font-weight:700;color:#FFFFFF;line-height:1.3;">Welcome to the 7Z Nexus Partner Network</h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:32px;">
+              <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#CBD5E1;">Hi ${params.partnerName},</p>
+              <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#CBD5E1;">Your application to the <strong style="color:#FFFFFF;">7Z Nexus Talent &amp; Creator Partnership</strong> has been approved. Your exclusive 15% VIP audience discount code is now active.</p>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#090A0C;border:1px solid #2563EB;border-radius:12px;margin-bottom:24px;">
+                <tr>
+                  <td style="padding:20px 24px;">
+                    <div style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#94A3B8;margin-bottom:6px;">YOUR 15% VIP PROMO CODE</div>
+                    <div style="font-size:26px;font-weight:800;letter-spacing:0.08em;color:#38BDF8;">${params.promoCode}</div>
+                    <div style="margin-top:8px;font-size:13px;color:#94A3B8;">Partner Commission Tier: <strong style="color:#FFFFFF;">${params.commissionRate}%</strong> on net referred sales</div>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:0 0 24px;font-size:14px;line-height:1.6;color:#94A3B8;">Share your code across your channels and direct your audience to the 7Z Nexus Hub. Full program terms, payout tiers, and partner resources are available on your partnership portal:</p>
+              <a href="${portalUrl}" style="display:inline-block;padding:12px 24px;background-color:#2563EB;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:700;border-radius:8px;">Open Talent Partnership Portal</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:20px 32px;border-top:1px solid #1E293B;font-size:12px;color:#64748B;">
+              7Z Magic · 7Z Nexus · <a href="${portalUrl}" style="color:#38BDF8;text-decoration:none;">nexus.7z-magic.com/talent-partnership</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+
+  await transporter.sendMail({
+    from: `"7Z Nexus" <${fromUser}>`,
+    to: params.toEmail,
+    subject,
+    html
+  });
+}
