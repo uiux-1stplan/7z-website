@@ -1094,11 +1094,7 @@
     } else {
       labelEl.textContent = currentLang === "ar" ? "متابعة إلى صفحة الدفع الآمن" : "Continue to Secure Checkout";
     }
-  } else if (activePayMethod === "whop") {
-      labelEl.textContent = dict("pm_submit_whop");
-    } else {
-      labelEl.textContent = dict("pm_submit_cliq");
-    }
+  
   }
 
   function resetProductModalState() {
