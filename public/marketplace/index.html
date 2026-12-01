@@ -1765,11 +1765,16 @@
             </div>
 
             <!-- Panel B: Whop Card Checkout -->
-            <div id="pmWhopPanel" class="hidden rounded-2xl bg-purple-500/10 border border-purple-500/30 p-3.5 space-y-2 text-xs text-slate-700 dark:text-slate-200">
-              <div class="font-bold text-purple-700 dark:text-purple-300">الدفع بالبطاقة الائتمانية / الوصول الفوري عبر منصة Whop الرسمية</div>
+            <div id="pmWhopPanel" class="hidden rounded-2xl bg-purple-500/10 border border-purple-500/30 p-3.5 space-y-3 text-xs text-slate-700 dark:text-slate-200">
+              <div class="font-bold text-purple-700 dark:text-purple-300">الدفع بالبطاقة / Apple Pay / Google Pay عبر Whop</div>
               <p class="text-[11px] leading-relaxed">
-                عند الضغط على الزر أدناه سيتم حفظ طلبك في قاعدة بيانات الموقع ونقلك فوراً لصفحة الدفع المؤمّنة على Whop لإتمام عملية الشراء بالبطاقة.
+                أدخل بياناتك أعلاه ثم اضغط على زر الدفع لفتح بوابة Whop المؤمّنة مباشرة داخل هذه النافذة بالسعر المخصوم تلقائياً.
               </p>
+              <div id="whopCheckoutEmbedWrap" class="hidden rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-2 min-h-[260px]">
+                <div id="whopCheckoutLoading" class="hidden py-10 text-center text-xs text-slate-500 dark:text-slate-400">جاري تجهيز بوابة الدفع المؤمّنة...</div>
+                <div id="whopCheckoutContainer" class="w-full"></div>
+                <div id="whopCheckoutComplete" class="hidden py-8 text-center space-y-2"><div class="text-emerald-600 dark:text-emerald-400 font-bold text-sm">✓ تم الدفع بنجاح!</div><p class="text-[11px] text-slate-600 dark:text-slate-300">تم تأكيد طلبك وإرسال تفاصيل الوصول إلى بريدك الإلكتروني.</p></div>
+              </div>
             </div>
           </div>
 

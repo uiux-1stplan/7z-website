@@ -1466,13 +1466,61 @@
         waConfirmEl.href = `https://wa.me/${OFFICIAL_WA_NUMBER}?text=${encodeURIComponent(waText)}`;
       }
 
+      if (activePayMethod === "whop" && !isInquiry) {
+        const embedWrap = document.getElementById("whopCheckoutEmbedWrap");
+        const loadingEl = document.getElementById("whopCheckoutLoading");
+        const containerEl = document.getElementById("whopCheckoutContainer");
+        const completeEl = document.getElementById("whopCheckoutComplete");
+
+        if (embedWrap) embedWrap.classList.remove("hidden");
+        if (loadingEl) loadingEl.classList.remove("hidden");
+        if (completeEl) completeEl.classList.add("hidden");
+        if (containerEl) containerEl.innerHTML = "";
+
+        const sessionRes = await fetch("/api/marketplace/catalog", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            productId: currentModalProduct.id,
+            promoCode: appliedPromoCode || "",
+            fullName,
+            email,
+            phone,
+            country,
+          }),
+        });
+        const sessionData = await sessionRes.json();
+        if (!sessionRes.ok || !sessionData?.ok || !sessionData?.sessionId) {
+          throw new Error(sessionData?.error || "Failed to initialize Whop checkout");
+        }
+
+        if (!document.getElementById("whop-checkout-embed-script")) {
+          await new Promise((resolve, reject) => {
+            const s = document.createElement("script");
+            s.id = "whop-checkout-embed-script";
+            s.src = "https://cdn.whop.com/checkout/embed.js";
+            s.async = true;
+            s.onload = resolve;
+            s.onerror = reject;
+            document.head.appendChild(s);
+          }).catch(() => null);
+        }
+
+        if (loadingEl) loadingEl.classList.add("hidden");
+        if (containerEl) {
+          const embedDiv = document.createElement("div");
+          embedDiv.setAttribute("data-whop-checkout-session", sessionData.sessionId);
+          embedDiv.setAttribute("data-whop-checkout-theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+          containerEl.appendChild(embedDiv);
+          if (window.WhopCheckout && typeof window.WhopCheckout.init === "function") {
+            window.WhopCheckout.init();
+          }
+        }
+        return;
+      }
+
       if (formWrap) formWrap.classList.add("hidden");
       if (successPanel) successPanel.classList.remove("hidden");
-
-      if (activePayMethod === "whop" && !isInquiry) {
-        const targetWhop = data.whopUrl || currentModalProduct.whopUrl || WHOP_URLS.storeMain;
-        window.open(targetWhop, "_blank", "noopener,noreferrer");
-      }
     } catch (err) {
       showToast(
         currentLang === "ar" ? "تعذر إرسال الطلب" : "Submission Error",
