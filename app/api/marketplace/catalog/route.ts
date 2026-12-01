@@ -7,7 +7,7 @@ export async function GET() {
   try {
     const sql = getDb();
     const products = await sql`
-      SELECT id, title, category, price_usd, whop_url, is_active, updated_at
+      SELECT id, title, category, price_usd, whop_url, is_active
       FROM marketplace_products
       WHERE is_active = true
       ORDER BY id ASC
