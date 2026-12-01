@@ -320,6 +320,7 @@ export async function POST(req: NextRequest) {
           currency: "usd",
           visibility: "quick_link",
         },
+        redirect_url: "https://nexus.7z-magic.com/checkout/success",
         metadata: {
           order_id: orderId,
           product_id: productId,

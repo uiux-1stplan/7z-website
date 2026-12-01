@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 7Z MAGIC DIGITAL MARKETPLACE & ACADEMY (/courses/)
  * Strict CSP-compliant external controller: zero inline scripts, zero inline event attributes.
  * Integrates USD canonical backend pricing, FX display converter (JOD = 0.708 / 2 decimals),
@@ -1467,59 +1467,46 @@
       }
 
       if (activePayMethod === "whop" && !isInquiry) {
-        const embedWrap = document.getElementById("whopCheckoutEmbedWrap");
-        const loadingEl = document.getElementById("whopCheckoutLoading");
-        const containerEl = document.getElementById("whopCheckoutContainer");
-        const completeEl = document.getElementById("whopCheckoutComplete");
-
-        if (embedWrap) embedWrap.classList.remove("hidden");
-        if (loadingEl) loadingEl.classList.remove("hidden");
-        if (completeEl) completeEl.classList.add("hidden");
-        if (containerEl) containerEl.innerHTML = "";
-
         const sessionRes = await fetch("/api/marketplace/catalog", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             productId: currentModalProduct.id,
-            promoCode: (appliedPromo && appliedPromo.code) || "",
+            promoCode: appliedPromoCode || "",
             fullName,
             email,
-            phone: whatsapp,
-            country: city,
+            phone,
+            country,
           }),
         });
         const sessionData = await sessionRes.json();
-        if (!sessionRes.ok || !sessionData?.ok || !sessionData?.sessionId) {
+        if (!sessionRes.ok || !sessionData?.ok || !sessionData?.purchaseUrl) {
           throw new Error(sessionData?.error || "Failed to initialize Whop checkout");
         }
 
-        if (loadingEl) loadingEl.classList.add("hidden");
-        if (containerEl) {
-          if (sessionData.purchaseUrl) {
-            const iframe = document.createElement("iframe");
-            iframe.src = sessionData.purchaseUrl;
-            iframe.title = "Whop Secure Checkout";
-            iframe.className = "w-full min-h-[540px] rounded-xl border-0 bg-white dark:bg-slate-900";
-            iframe.setAttribute("allow", "payment *; clipboard-write *");
-            containerEl.appendChild(iframe);
-          } else {
-            const embedDiv = document.createElement("div");
-            if (sessionData.planId) embedDiv.setAttribute("data-whop-checkout-plan-id", sessionData.planId);
-            embedDiv.setAttribute("data-whop-checkout-session", sessionData.sessionId);
-            if (email) embedDiv.setAttribute("data-whop-checkout-prefill-email", email);
-            if (fullName) embedDiv.setAttribute("data-whop-checkout-prefill-name", fullName);
-            embedDiv.setAttribute("data-whop-checkout-theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
-            containerEl.appendChild(embedDiv);
-            const oldScript = document.getElementById("whop-checkout-embed-script");
-            if (oldScript) oldScript.remove();
-            const s = document.createElement("script");
-            s.id = "whop-checkout-embed-script";
-            s.src = "https://js.whop.com/static/checkout/loader.js";
-            s.async = true;
-            document.head.appendChild(s);
-          }
-        }
+        try {
+          sessionStorage.setItem(
+            "7z_checkout_session",
+            JSON.stringify({
+              orderId: sessionData.orderId,
+              productId: currentModalProduct.id,
+              productTitle: currentModalProduct.title,
+              fullName,
+              email,
+              phone,
+              country,
+              baseUsd: Number(currentModalProduct.priceUsd || sessionData.netUsd || 0),
+              discountUsd: Number(sessionData.discountUsd || 0),
+              netUsd: Number(sessionData.netUsd || 0),
+              appliedPromoCode: sessionData.appliedPromoCode || appliedPromoCode || "",
+              paymentMethod: "whop",
+              purchaseUrl: sessionData.purchaseUrl,
+              sessionId: sessionData.sessionId,
+            })
+          );
+        } catch {}
+
+        window.location.href = `/checkout?order=${encodeURIComponent(sessionData.orderId)}`;
         return;
       }
 
