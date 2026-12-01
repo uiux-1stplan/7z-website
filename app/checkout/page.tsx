@@ -17,6 +17,8 @@ interface CheckoutSessionData {
   appliedPromoCode?: string;
   purchaseUrl?: string;
   sessionId?: string;
+  lang?: "ar" | "en";
+  theme?: "dark" | "light";
 }
 
 export default function CheckoutPage() {
@@ -28,26 +30,46 @@ export default function CheckoutPage() {
   const [iframeLoaded, setIframeLoaded] = useState<boolean>(false);
   const [whopError, setWhopError] = useState<string>("");
   const [receiptUrl, setReceiptUrl] = useState<string>("");
+  const [receiptName, setReceiptName] = useState<string>("");
   const [receiptStatus, setReceiptStatus] = useState<string>("");
   const [submittingLocal, setSubmittingLocal] = useState<boolean>(false);
   const [localError, setLocalError] = useState<string>("");
+  const [copiedKey, setCopiedKey] = useState<string>("");
   const whopInitRef = useRef<boolean>(false);
 
   useEffect(() => {
     try {
-      const savedLang = localStorage.getItem("7z_lang");
-      if (savedLang === "en" || savedLang === "ar") setLang(savedLang);
-      const isDark =
-        document.documentElement.classList.contains("dark") ||
-        localStorage.getItem("7z_theme") !== "light";
-      setDark(isDark);
-      document.documentElement.classList.toggle("dark", isDark);
+      const params = new URLSearchParams(window.location.search);
+      const qLang = params.get("lang");
+      const qTheme = params.get("theme");
 
       const raw = sessionStorage.getItem("7z_checkout_session");
+      let parsed: CheckoutSessionData | null = null;
       if (raw) {
-        const parsed: CheckoutSessionData = JSON.parse(raw);
+        parsed = JSON.parse(raw);
         setSession(parsed);
       }
+
+      const resolvedLang =
+        qLang === "en" || qLang === "ar"
+          ? qLang
+          : parsed?.lang === "en" || parsed?.lang === "ar"
+          ? parsed.lang
+          : localStorage.getItem("7z_lang") === "en"
+          ? "en"
+          : "ar";
+      setLang(resolvedLang);
+
+      const resolvedDark =
+        qTheme === "light"
+          ? false
+          : qTheme === "dark"
+          ? true
+          : parsed?.theme
+          ? parsed.theme === "dark"
+          : localStorage.getItem("7z_theme") !== "light";
+      setDark(resolvedDark);
+      document.documentElement.classList.toggle("dark", resolvedDark);
     } catch {
       // ignore
     } finally {
@@ -72,6 +94,7 @@ export default function CheckoutPage() {
             email: session.email,
             phone: session.phone || "",
             country: session.country || "",
+            theme: dark ? "dark" : "light",
           }),
         });
         const data = await res.json();
@@ -95,7 +118,7 @@ export default function CheckoutPage() {
         setWhopError(err instanceof Error ? err.message : "Whop initialization failed");
       }
     })();
-  }, [session, activeTab]);
+  }, [session, activeTab, dark]);
 
   const isAr = lang === "ar";
 
@@ -116,9 +139,18 @@ export default function CheckoutPage() {
     } catch {}
   };
 
+  const handleCopy = async (key: string, text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey(""), 2000);
+    } catch {}
+  };
+
   const handleReceiptChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    setReceiptName(file.name);
     setReceiptStatus(isAr ? "جاري رفع الإيصال..." : "Uploading receipt...");
     setLocalError("");
     try {
@@ -130,13 +162,15 @@ export default function CheckoutPage() {
       });
       const data = await res.json();
       if (!res.ok || !data?.url) {
-        throw new Error(data?.error || "Upload failed");
+        throw new Error(data?.error || (isAr ? "تعذر رفع الإيصال" : "Upload failed"));
       }
       setReceiptUrl(data.url);
       setReceiptStatus(isAr ? "✓ تم رفع الإيصال بنجاح" : "✓ Receipt uploaded");
     } catch (err: unknown) {
       setReceiptStatus("");
-      setLocalError(err instanceof Error ? err.message : "Failed to upload receipt");
+      setLocalError(
+        err instanceof Error ? err.message : isAr ? "تعذر رفع الإيصال" : "Failed to upload receipt"
+      );
     }
   };
 
@@ -161,12 +195,14 @@ export default function CheckoutPage() {
       });
       const data = await res.json();
       if (!res.ok || !data?.ok) {
-        throw new Error(data?.error || "Registration failed");
+        throw new Error(data?.error || (isAr ? "تعذر إرسال الطلب" : "Registration failed"));
       }
       const ref = data.reference || session.orderId || `7Z-${Date.now()}`;
-      window.location.href = `/checkout/success?order=${encodeURIComponent(ref)}&method=local`;
+      window.location.href = `/checkout/success?order=${encodeURIComponent(ref)}&method=local&lang=${lang}`;
     } catch (err: unknown) {
-      setLocalError(err instanceof Error ? err.message : "Failed to submit transfer");
+      setLocalError(
+        err instanceof Error ? err.message : isAr ? "تعذر إرسال التحويل" : "Failed to submit transfer"
+      );
     } finally {
       setSubmittingLocal(false);
     }
@@ -293,6 +329,14 @@ export default function CheckoutPage() {
                   <div className="ck-error">{whopError}</div>
                 ) : (
                   <div className="ck-iframe-wrap">
+                    <div className="ck-whop-bar">
+                      <span className="ck-shield-badge">
+                        {isAr ? "🔒 بوابة دفع مشفرة — 7Z NEXUS" : "🔒 Encrypted Checkout — 7Z NEXUS"}
+                      </span>
+                      <span className="ck-muted">
+                        {isAr ? "دعم البطاقات والمحافظ الرقمية" : "Cards & Digital Wallets"}
+                      </span>
+                    </div>
                     {(!iframeLoaded || !session.purchaseUrl) && (
                       <div className="ck-loading">
                         <div className="ck-spinner" />
@@ -316,31 +360,58 @@ export default function CheckoutPage() {
                 <div className="ck-local-box">
                   <div className="ck-info-grid">
                     <div className="ck-info-item">
-                      <div className="ck-muted">CliQ Alias (Arab Bank)</div>
-                      <strong className="ck-mono">SANZI</strong>
+                      <div>
+                        <div className="ck-muted">{isAr ? "معرّف CliQ (البنك العربي)" : "CliQ Alias (Arab Bank)"}</div>
+                        <strong className="ck-mono">SANZI</strong>
+                      </div>
+                      <button type="button" onClick={() => handleCopy("alias", "SANZI")} className="ck-copy-btn">
+                        {copiedKey === "alias" ? (isAr ? "تم النسخ ✓" : "Copied ✓") : isAr ? "نسخ" : "Copy"}
+                      </button>
                     </div>
                     <div className="ck-info-item">
-                      <div className="ck-muted">CliQ &amp; Western Union Phone</div>
-                      <strong className="ck-mono" dir="ltr">+962797020089</strong>
+                      <div>
+                        <div className="ck-muted">{isAr ? "رقم الهاتف (CliQ و Western Union)" : "CliQ & Western Union Phone"}</div>
+                        <strong className="ck-mono" dir="ltr">+962797020089</strong>
+                      </div>
+                      <button type="button" onClick={() => handleCopy("phone", "+962797020089")} className="ck-copy-btn">
+                        {copiedKey === "phone" ? (isAr ? "تم النسخ ✓" : "Copied ✓") : isAr ? "نسخ" : "Copy"}
+                      </button>
                     </div>
                     <div className="ck-info-item">
-                      <div className="ck-muted">{isAr ? "المستفيد (عمّان)" : "Beneficiary (Amman)"}</div>
-                      <strong>Hasan Khaled Hasan Saleh</strong>
+                      <div>
+                        <div className="ck-muted">{isAr ? "اسم المستفيد (عمّان)" : "Beneficiary (Amman)"}</div>
+                        <strong>Hasan Khaled Hasan Saleh</strong>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy("name", "Hasan Khaled Hasan Saleh")}
+                        className="ck-copy-btn"
+                      >
+                        {copiedKey === "name" ? (isAr ? "تم النسخ ✓" : "Copied ✓") : isAr ? "نسخ" : "Copy"}
+                      </button>
                     </div>
                   </div>
 
                   <div>
-                    <label className="ck-muted" htmlFor="ckReceiptInput">
+                    <div className="ck-muted">
                       {isAr
                         ? "رفع صورة أو ملف إيصال التحويل (PNG, JPG, WEBP, PDF · حد 5MB)"
                         : "Upload transfer receipt (PNG, JPG, WEBP, PDF · Max 5MB)"}
+                    </div>
+                    <label htmlFor="ckReceiptInput" className="ck-file-label">
+                      <span>
+                        {receiptName || (isAr ? "لم يتم اختيار ملف بعد" : "No file chosen yet")}
+                      </span>
+                      <span className="ck-file-btn-badge">
+                        {isAr ? "اختر ملف الإيصال" : "Choose Receipt File"}
+                      </span>
                     </label>
                     <input
                       id="ckReceiptInput"
                       type="file"
                       accept="image/png,image/jpeg,image/webp,application/pdf"
                       onChange={handleReceiptChange}
-                      className="ck-file-input"
+                      className="ck-file-hidden"
                     />
                     {receiptStatus ? <p className="ck-discount">{receiptStatus}</p> : null}
                   </div>

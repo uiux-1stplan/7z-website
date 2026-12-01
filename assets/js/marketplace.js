@@ -1091,7 +1091,10 @@
     if (!labelEl || !currentModalProduct) return;
     if (currentModalProduct.isInquiry) {
       labelEl.textContent = dict("pm_submit_inquiry");
-    } else if (activePayMethod === "whop") {
+    } else {
+      labelEl.textContent = currentLang === "ar" ? "متابعة إلى صفحة الدفع الآمن" : "Continue to Secure Checkout";
+    }
+  } else if (activePayMethod === "whop") {
       labelEl.textContent = dict("pm_submit_whop");
     } else {
       labelEl.textContent = dict("pm_submit_cliq");
@@ -1172,7 +1175,7 @@
 
     const paymentMethodSection = document.getElementById("pmPaymentSection");
     if (paymentMethodSection) {
-      paymentMethodSection.classList.toggle("hidden", currentModalProduct.isInquiry);
+      paymentMethodSection.classList.add("hidden");
     }
 
     setPayMethod("cliq");
@@ -1436,7 +1439,14 @@
           })
         );
       } catch {}
-      window.location.href = `/checkout?product=${encodeURIComponent(currentModalProduct.id)}`;
+      const isDarkNow = document.documentElement.classList.contains("dark");
+        const targetLang = currentLang === "en" ? "en" : "ar";
+        const targetTheme = isDarkNow ? "dark" : "light";
+        try {
+          const prev = JSON.parse(sessionStorage.getItem("7z_checkout_session") || "{}");
+          sessionStorage.setItem("7z_checkout_session", JSON.stringify({ ...prev, lang: targetLang, theme: targetTheme }));
+        } catch {}
+        window.location.href = `/checkout?product=${encodeURIComponent(currentModalProduct.id)}&lang=${targetLang}&theme=${targetTheme}`;
       return;
     }
 

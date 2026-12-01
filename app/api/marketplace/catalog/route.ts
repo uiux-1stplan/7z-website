@@ -207,6 +207,7 @@ export async function POST(req: NextRequest) {
     const email = String(body?.email || "").trim().toLowerCase();
     const phone = String(body?.phone || "").trim();
     const country = String(body?.country || "").trim();
+    const theme = String(body?.theme || "dark").toLowerCase() === "light" ? "light" : "dark";
 
     if (!productId || !email || !fullName) {
       return NextResponse.json(
@@ -321,6 +322,16 @@ export async function POST(req: NextRequest) {
           visibility: "quick_link",
         },
         redirect_url: "https://nexus.7z-magic.com/checkout/success",
+        checkout_styling:
+          theme === "light"
+            ? {
+                background_color: "#ffffff",
+                button_color: "#2563eb",
+              }
+            : {
+                background_color: "#090d16",
+                button_color: "#2563eb",
+              },
         metadata: {
           order_id: orderId,
           product_id: productId,
