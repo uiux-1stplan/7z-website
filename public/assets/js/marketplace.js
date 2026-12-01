@@ -1496,20 +1496,29 @@
 
         if (loadingEl) loadingEl.classList.add("hidden");
         if (containerEl) {
-          const embedDiv = document.createElement("div");
-          if (sessionData.planId) embedDiv.setAttribute("data-whop-checkout-plan-id", sessionData.planId);
-          embedDiv.setAttribute("data-whop-checkout-session", sessionData.sessionId);
-          if (email) embedDiv.setAttribute("data-whop-checkout-prefill-email", email);
-          if (fullName) embedDiv.setAttribute("data-whop-checkout-prefill-name", fullName);
-          embedDiv.setAttribute("data-whop-checkout-theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
-          containerEl.appendChild(embedDiv);
-          const oldScript = document.getElementById("whop-checkout-embed-script");
-          if (oldScript) oldScript.remove();
-          const s = document.createElement("script");
-          s.id = "whop-checkout-embed-script";
-          s.src = "https://js.whop.com/static/checkout/loader.js";
-          s.async = true;
-          document.head.appendChild(s);
+          if (sessionData.purchaseUrl) {
+            const iframe = document.createElement("iframe");
+            iframe.src = sessionData.purchaseUrl;
+            iframe.title = "Whop Secure Checkout";
+            iframe.className = "w-full min-h-[540px] rounded-xl border-0 bg-white dark:bg-slate-900";
+            iframe.setAttribute("allow", "payment *; clipboard-write *");
+            containerEl.appendChild(iframe);
+          } else {
+            const embedDiv = document.createElement("div");
+            if (sessionData.planId) embedDiv.setAttribute("data-whop-checkout-plan-id", sessionData.planId);
+            embedDiv.setAttribute("data-whop-checkout-session", sessionData.sessionId);
+            if (email) embedDiv.setAttribute("data-whop-checkout-prefill-email", email);
+            if (fullName) embedDiv.setAttribute("data-whop-checkout-prefill-name", fullName);
+            embedDiv.setAttribute("data-whop-checkout-theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+            containerEl.appendChild(embedDiv);
+            const oldScript = document.getElementById("whop-checkout-embed-script");
+            if (oldScript) oldScript.remove();
+            const s = document.createElement("script");
+            s.id = "whop-checkout-embed-script";
+            s.src = "https://js.whop.com/static/checkout/loader.js";
+            s.async = true;
+            document.head.appendChild(s);
+          }
         }
         return;
       }
