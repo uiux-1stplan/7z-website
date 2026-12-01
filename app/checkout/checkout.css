@@ -1,0 +1,336 @@
+:root {
+  --ck-bg: #f8fafc;
+  --ck-surface: #ffffff;
+  --ck-surface-2: #f1f5f9;
+  --ck-border: #e2e8f0;
+  --ck-text: #0f172a;
+  --ck-muted: #64748b;
+  --ck-accent: #2563eb;
+  --ck-accent-hover: #1d4ed8;
+  --ck-accent-soft: rgba(37, 99, 235, 0.1);
+  --ck-success: #10b981;
+  --ck-danger: #ef4444;
+}
+
+html.dark,
+[data-theme="dark"] {
+  --ck-bg: #090a0c;
+  --ck-surface: #0f172a;
+  --ck-surface-2: #1e293b;
+  --ck-border: rgba(148, 163, 184, 0.18);
+  --ck-text: #f8fafc;
+  --ck-muted: #94a3b8;
+  --ck-accent: #2563eb;
+  --ck-accent-hover: #3b82f6;
+  --ck-accent-soft: rgba(56, 189, 248, 0.14);
+}
+
+.ck-page {
+  min-height: 100vh;
+  background: var(--ck-bg);
+  color: var(--ck-text);
+  font-family: "Cairo", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.ck-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--ck-surface);
+  border-bottom: 1px solid var(--ck-border);
+  backdrop-filter: blur(12px);
+}
+
+.ck-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ck-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ck-text);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.ck-logo-img {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
+.ck-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ck-btn-pill {
+  padding: 7px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--ck-border);
+  background: var(--ck-surface-2);
+  color: var(--ck-text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ck-btn-pill:hover {
+  border-color: var(--ck-accent);
+}
+
+.ck-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.ck-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .ck-grid {
+    grid-template-columns: 380px 1fr;
+  }
+}
+
+.ck-card {
+  background: var(--ck-surface);
+  border: 1px solid var(--ck-border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.ck-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  margin: 0 0 6px;
+}
+
+.ck-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 0 16px;
+  line-height: 1.4;
+}
+
+.ck-divider {
+  height: 1px;
+  background: var(--ck-border);
+  margin: 16px 0;
+}
+
+.ck-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.ck-muted {
+  color: var(--ck-muted);
+}
+
+.ck-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+.ck-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid var(--ck-border);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.ck-total-val {
+  color: #38bdf8;
+  font-size: 20px;
+}
+
+.ck-discount {
+  color: var(--ck-success);
+  font-weight: 700;
+}
+
+.ck-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 640px) {
+  .ck-tabs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ck-tab {
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--ck-border);
+  background: var(--ck-surface-2);
+  color: var(--ck-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.ck-tab-active {
+  background: var(--ck-accent);
+  border-color: var(--ck-accent);
+  color: #ffffff;
+}
+
+.ck-iframe-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 700px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--ck-surface-2);
+  border: 1px solid var(--ck-border);
+}
+
+.whop-iframe {
+  width: 100%;
+  height: 700px;
+  border: 0;
+  border-radius: 16px;
+  display: block;
+  background: #ffffff;
+}
+
+.ck-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--ck-surface-2);
+  color: var(--ck-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ck-spinner {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  border: 3px solid var(--ck-accent-soft);
+  border-top-color: var(--ck-accent);
+  animation: ckSpin 0.8s linear infinite;
+}
+
+@keyframes ckSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ck-local-box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ck-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.ck-info-item {
+  background: var(--ck-surface-2);
+  border: 1px solid var(--ck-border);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 13px;
+}
+
+.ck-file-input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px dashed var(--ck-accent);
+  background: var(--ck-surface-2);
+  color: var(--ck-text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ck-btn-primary {
+  width: 100%;
+  padding: 14px 24px;
+  border-radius: 9999px;
+  border: 0;
+  background: var(--ck-accent);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.ck-btn-primary:hover {
+  background: var(--ck-accent-hover);
+}
+
+.ck-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ck-error {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #f87171;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ck-note {
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--ck-accent-soft);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ck-text);
+}

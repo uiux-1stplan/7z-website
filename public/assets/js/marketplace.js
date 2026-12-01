@@ -1466,47 +1466,30 @@
         waConfirmEl.href = `https://wa.me/${OFFICIAL_WA_NUMBER}?text=${encodeURIComponent(waText)}`;
       }
 
-      if (activePayMethod === "whop" && !isInquiry) {
-        const sessionRes = await fetch("/api/marketplace/catalog", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            productId: currentModalProduct.id,
-            promoCode: (typeof activePromoCode !== "undefined" ? activePromoCode : document.getElementById("pmPromoInput")?.value?.trim() || ""),
-            fullName,
-            email,
-            phone: (typeof whatsapp !== "undefined" ? whatsapp : ""),
-            country: (typeof countryCity !== "undefined" ? countryCity : ""),
-          }),
-        });
-        const sessionData = await sessionRes.json();
-        if (!sessionRes.ok || !sessionData?.ok || !sessionData?.purchaseUrl) {
-          throw new Error(sessionData?.error || "Failed to initialize Whop checkout");
-        }
-
+      if (!isInquiry) {
+        const promoVal = (typeof activePromoCode !== "undefined" ? activePromoCode : document.getElementById("pmPromoInput")?.value?.trim() || "");
+        const baseUsd = Number(currentModalProduct.priceUsd || 0);
+        const discountPct = Number(typeof activePromoPercent !== "undefined" ? activePromoPercent : 0);
+        const discountUsd = discountPct > 0 ? Math.round(((baseUsd * discountPct) / 100) * 100) / 100 : 0;
+        const netUsd = Math.max(0, Math.round((baseUsd - discountUsd) * 100) / 100);
         try {
           sessionStorage.setItem(
             "7z_checkout_session",
             JSON.stringify({
-              orderId: sessionData.orderId,
               productId: currentModalProduct.id,
               productTitle: currentModalProduct.title,
               fullName,
               email,
               phone: (typeof whatsapp !== "undefined" ? whatsapp : ""),
               country: (typeof countryCity !== "undefined" ? countryCity : ""),
-              baseUsd: Number(currentModalProduct.priceUsd || sessionData.netUsd || 0),
-              discountUsd: Number(sessionData.discountUsd || 0),
-              netUsd: Number(sessionData.netUsd || 0),
-              appliedPromoCode: sessionData.appliedPromoCode || (typeof activePromoCode !== "undefined" ? activePromoCode : "") || "",
-              paymentMethod: "whop",
-              purchaseUrl: sessionData.purchaseUrl,
-              sessionId: sessionData.sessionId,
+              baseUsd,
+              discountUsd,
+              netUsd,
+              appliedPromoCode: promoVal,
             })
           );
         } catch {}
-
-        window.location.href = `/checkout?order=${encodeURIComponent(sessionData.orderId)}`;
+        window.location.href = `/checkout?product=${encodeURIComponent(currentModalProduct.id)}`;
         return;
       }
 

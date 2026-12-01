@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 interface CheckoutSessionData {
-  orderId: string;
+  orderId?: string;
   productId: string;
   productTitle: string;
   fullName: string;
@@ -15,7 +15,6 @@ interface CheckoutSessionData {
   discountUsd: number;
   netUsd: number;
   appliedPromoCode?: string;
-  paymentMethod: "whop" | "cliq" | "wu";
   purchaseUrl?: string;
   sessionId?: string;
 }
@@ -24,27 +23,79 @@ export default function CheckoutPage() {
   const [lang, setLang] = useState<"ar" | "en">("ar");
   const [dark, setDark] = useState<boolean>(true);
   const [session, setSession] = useState<CheckoutSessionData | null>(null);
-  const [iframeLoaded, setIframeLoaded] = useState<boolean>(false);
   const [loaded, setLoaded] = useState<boolean>(false);
+  const [activeTab, setActiveTab] = useState<"whop" | "local">("whop");
+  const [iframeLoaded, setIframeLoaded] = useState<boolean>(false);
+  const [whopError, setWhopError] = useState<string>("");
+  const [receiptUrl, setReceiptUrl] = useState<string>("");
+  const [receiptStatus, setReceiptStatus] = useState<string>("");
+  const [submittingLocal, setSubmittingLocal] = useState<boolean>(false);
+  const [localError, setLocalError] = useState<string>("");
+  const whopInitRef = useRef<boolean>(false);
 
   useEffect(() => {
     try {
       const savedLang = localStorage.getItem("7z_lang");
       if (savedLang === "en" || savedLang === "ar") setLang(savedLang);
-      const isDark = document.documentElement.classList.contains("dark") || localStorage.getItem("7z_theme") !== "light";
+      const isDark =
+        document.documentElement.classList.contains("dark") ||
+        localStorage.getItem("7z_theme") !== "light";
       setDark(isDark);
       document.documentElement.classList.toggle("dark", isDark);
 
       const raw = sessionStorage.getItem("7z_checkout_session");
       if (raw) {
-        setSession(JSON.parse(raw));
+        const parsed: CheckoutSessionData = JSON.parse(raw);
+        setSession(parsed);
       }
     } catch {
-      // ignore storage errors
+      // ignore
     } finally {
       setLoaded(true);
     }
   }, []);
+
+  useEffect(() => {
+    if (!session || activeTab !== "whop") return;
+    if (session.purchaseUrl || whopInitRef.current) return;
+    whopInitRef.current = true;
+
+    (async () => {
+      try {
+        const res = await fetch("/api/marketplace/catalog", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            productId: session.productId,
+            promoCode: session.appliedPromoCode || "",
+            fullName: session.fullName,
+            email: session.email,
+            phone: session.phone || "",
+            country: session.country || "",
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data?.ok || !data?.purchaseUrl) {
+          throw new Error(data?.error || "Failed to initialize Whop checkout");
+        }
+        const updated: CheckoutSessionData = {
+          ...session,
+          orderId: data.orderId,
+          purchaseUrl: data.purchaseUrl,
+          sessionId: data.sessionId,
+          netUsd: Number(data.netUsd ?? session.netUsd),
+          discountUsd: Number(data.discountUsd ?? session.discountUsd),
+          appliedPromoCode: data.appliedPromoCode || session.appliedPromoCode || "",
+        };
+        setSession(updated);
+        try {
+          sessionStorage.setItem("7z_checkout_session", JSON.stringify(updated));
+        } catch {}
+      } catch (err: unknown) {
+        setWhopError(err instanceof Error ? err.message : "Whop initialization failed");
+      }
+    })();
+  }, [session, activeTab]);
 
   const isAr = lang === "ar";
 
@@ -65,166 +116,251 @@ export default function CheckoutPage() {
     } catch {}
   };
 
-  return (
-    <div
-      dir={isAr ? "rtl" : "ltr"}
-      className="min-h-screen bg-[#F8F9FA] dark:bg-[#090A0C] text-slate-900 dark:text-slate-100 transition-colors duration-300"
-    >
-      {/* Top Bar */}
-      <header className="border-b border-slate-200 dark:border-slate-800/80 bg-white/80 dark:bg-[#090A0C]/80 backdrop-blur-md sticky top-0 z-30">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <Link href="/" className="inline-flex items-center gap-2 font-bold text-sm tracking-tight">
-              <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#2563EB] text-white font-black text-xs">
-                7Z
-              </span>
-              <span>7Z NEXUS</span>
-            </Link>
-            <span className="text-slate-300 dark:text-slate-700">|</span>
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              {isAr ? "إتمام الدفع الآمن" : "Secure Checkout"}
-            </span>
-          </div>
+  const handleReceiptChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setReceiptStatus(isAr ? "جاري رفع الإيصال..." : "Uploading receipt...");
+    setLocalError("");
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      const res = await fetch("/api/academy/upload-receipt", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.url) {
+        throw new Error(data?.error || "Upload failed");
+      }
+      setReceiptUrl(data.url);
+      setReceiptStatus(isAr ? "✓ تم رفع الإيصال بنجاح" : "✓ Receipt uploaded");
+    } catch (err: unknown) {
+      setReceiptStatus("");
+      setLocalError(err instanceof Error ? err.message : "Failed to upload receipt");
+    }
+  };
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={toggleLang}
-              className="px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-[#2563EB] transition"
-            >
+  const handleLocalSubmit = async () => {
+    if (!session) return;
+    setSubmittingLocal(true);
+    setLocalError("");
+    try {
+      const res = await fetch("/api/academy/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          courseId: session.productId,
+          fullName: session.fullName,
+          email: session.email,
+          whatsapp: session.phone || "",
+          countryCity: session.country || "",
+          couponCode: session.appliedPromoCode || "",
+          paymentProvider: "CliQ / Western Union",
+          receiptUrl: receiptUrl || "",
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.ok) {
+        throw new Error(data?.error || "Registration failed");
+      }
+      const ref = data.reference || session.orderId || `7Z-${Date.now()}`;
+      window.location.href = `/checkout/success?order=${encodeURIComponent(ref)}&method=local`;
+    } catch (err: unknown) {
+      setLocalError(err instanceof Error ? err.message : "Failed to submit transfer");
+    } finally {
+      setSubmittingLocal(false);
+    }
+  };
+
+  return (
+    <div dir={isAr ? "rtl" : "ltr"} className="ck-page">
+      <header className="ck-header">
+        <div className="ck-header-inner">
+          <Link href="/" className="ck-brand">
+            <img
+              src={dark ? "/assets/brand/nexus-on-dark.png" : "/assets/brand/nexus-on-light.png"}
+              alt="7Z Nexus"
+              className="ck-logo-img"
+            />
+            <span>{isAr ? "إتمام الدفع الآمن" : "Secure Checkout"}</span>
+          </Link>
+
+          <div className="ck-header-actions">
+            <button type="button" onClick={toggleLang} className="ck-btn-pill">
               {isAr ? "EN" : "AR"}
             </button>
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-[#2563EB] transition"
-            >
+            <button type="button" onClick={toggleTheme} className="ck-btn-pill">
               {dark ? (isAr ? "نهاري" : "Light") : isAr ? "ليلي" : "Dark"}
             </button>
-            <Link
-              href="/"
-              className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
-            >
+            <Link href="/" className="ck-btn-pill">
               {isAr ? "العودة للمتجر" : "Back to Store"}
             </Link>
           </div>
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <main className="ck-main">
         {!loaded ? (
-          <div className="py-20 text-center text-sm text-slate-500 dark:text-slate-400">
-            {isAr ? "جاري تحميل بيانات الطلب..." : "Loading checkout session..."}
+          <div className="ck-card">
+            <p className="ck-muted">{isAr ? "جاري تحميل بيانات الطلب..." : "Loading checkout session..."}</p>
           </div>
         ) : !session ? (
-          <div className="max-w-lg mx-auto rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-8 text-center space-y-4">
-            <h1 className="text-lg font-bold">
-              {isAr ? "لا توجد جلسة دفع نشطة" : "No Active Checkout Session"}
-            </h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+          <div className="ck-card">
+            <h1 className="ck-title">{isAr ? "لا توجد جلسة دفع نشطة" : "No Active Checkout Session"}</h1>
+            <p className="ck-muted">
               {isAr
                 ? "يرجى اختيار المنتج وإدخال بياناتك من المتجر للمتابعة إلى صفحة الدفع."
                 : "Please select a product and enter your registration details from the marketplace."}
             </p>
-            <Link
-              href="/"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold transition"
-            >
+            <div className="ck-divider" />
+            <Link href="/" className="ck-btn-primary">
               {isAr ? "الانتقال إلى المتجر" : "Go to Marketplace"}
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left / Top Column: Order Summary */}
-            <section className="lg:col-span-4 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-6 space-y-5 shadow-sm">
-              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
-                <div>
-                  <p className="text-[11px] uppercase tracking-wider text-[#2563EB] dark:text-[#38BDF8] font-bold">
-                    {isAr ? "ملخص الطلب" : "Order Summary"}
-                  </p>
-                  <h1 className="text-base font-bold mt-1">{session.productTitle}</h1>
+          <div className="ck-grid">
+            {/* Order Summary Card */}
+            <section className="ck-card">
+              <p className="ck-kicker">{isAr ? "ملخص الطلب" : "Order Summary"}</p>
+              <h1 className="ck-title">{session.productTitle}</h1>
+
+              <div className="ck-divider" />
+
+              {session.orderId ? (
+                <div className="ck-row">
+                  <span className="ck-muted">{isAr ? "رقم المرجع" : "Order Ref"}</span>
+                  <span className="ck-mono">{session.orderId}</span>
                 </div>
+              ) : null}
+              <div className="ck-row">
+                <span className="ck-muted">{isAr ? "الاسم" : "Customer"}</span>
+                <span>{session.fullName}</span>
+              </div>
+              <div className="ck-row">
+                <span className="ck-muted">{isAr ? "البريد الإلكتروني" : "Email"}</span>
+                <span className="ck-mono">{session.email}</span>
               </div>
 
-              <div className="space-y-2.5 text-xs">
-                <div className="flex justify-between gap-2">
-                  <span className="text-slate-500 dark:text-slate-400">{isAr ? "رقم المرجع" : "Order Ref"}</span>
-                  <span className="font-mono font-semibold">{session.orderId}</span>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-slate-500 dark:text-slate-400">{isAr ? "الاسم" : "Customer"}</span>
-                  <span className="font-semibold">{session.fullName}</span>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-slate-500 dark:text-slate-400">{isAr ? "البريد الإلكتروني" : "Email"}</span>
-                  <span className="font-semibold truncate max-w-[190px]">{session.email}</span>
-                </div>
-              </div>
+              <div className="ck-divider" />
 
-              <div className="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-2 text-xs">
-                <div className="flex justify-between">
-                  <span className="text-slate-500 dark:text-slate-400">{isAr ? "السعر الأساسي" : "Base Price"}</span>
-                  <span>${Number(session.baseUsd || session.netUsd).toFixed(2)} USD</span>
-                </div>
-                {session.appliedPromoCode ? (
-                  <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-semibold">
-                    <span>
-                      {isAr ? `كود الخصم (${session.appliedPromoCode})` : `Promo (${session.appliedPromoCode})`}
-                    </span>
-                    <span>-${Number(session.discountUsd || 0).toFixed(2)} USD</span>
-                  </div>
-                ) : null}
-                <div className="flex justify-between items-center border-t border-slate-100 dark:border-slate-800 pt-3 text-sm font-extrabold">
-                  <span>{isAr ? "الإجمالي المستحق" : "Total Due"}</span>
-                  <span className="text-[#2563EB] dark:text-[#38BDF8] text-lg">
-                    ${Number(session.netUsd).toFixed(2)} USD
+              <div className="ck-row">
+                <span className="ck-muted">{isAr ? "السعر الأساسي" : "Base Price"}</span>
+                <span>${Number(session.baseUsd || session.netUsd).toFixed(2)} USD</span>
+              </div>
+              {session.appliedPromoCode ? (
+                <div className="ck-row ck-discount">
+                  <span>
+                    {isAr ? `كود الخصم (${session.appliedPromoCode})` : `Promo (${session.appliedPromoCode})`}
                   </span>
+                  <span>-${Number(session.discountUsd || 0).toFixed(2)} USD</span>
                 </div>
+              ) : null}
+
+              <div className="ck-total-row">
+                <span>{isAr ? "الإجمالي المستحق" : "Total Due"}</span>
+                <span className="ck-total-val">${Number(session.netUsd).toFixed(2)} USD</span>
               </div>
 
-              <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-3.5 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+              <div className="ck-divider" />
+              <div className="ck-note">
                 {isAr
                   ? "تتم معالجة الدفع بشكل مشفر ومباشر داخل منصة 7Z Nexus. فور إتمام الدفع يصلك تأكيد الوصول على بريدك الإلكتروني."
                   : "Your payment is processed securely inside 7Z Nexus. Instant access details are sent to your email upon completion."}
               </div>
             </section>
 
-            {/* Right / Main Column: Spacious Payment Container */}
-            <section className="lg:col-span-8 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 sm:p-6 shadow-sm">
-              {session.paymentMethod === "whop" && session.purchaseUrl ? (
-                <div className="relative min-h-[650px] w-full">
-                  {!iframeLoaded && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-dashed border-slate-200 dark:border-slate-800">
-                      <div className="w-8 h-8 rounded-full border-2 border-[#2563EB] border-t-transparent animate-spin" />
-                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                        {isAr ? "جاري تحميل بوابة الدفع المؤمّنة..." : "Loading secure payment form..."}
-                      </p>
-                    </div>
-                  )}
-                  <iframe
-                    src={session.purchaseUrl}
-                    title="Whop Secure Checkout"
-                    onLoad={() => setIframeLoaded(true)}
-                    className="w-full min-h-[650px] rounded-2xl border-0 bg-white dark:bg-slate-900"
-                    allow="payment *; clipboard-write *"
-                  />
-                </div>
+            {/* Payment Method Tabs & Container */}
+            <section className="ck-card">
+              <div className="ck-tabs">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("whop")}
+                  className={`ck-tab ${activeTab === "whop" ? "ck-tab-active" : ""}`}
+                >
+                  {isAr ? "البطاقة / Apple Pay / Google Pay (Whop)" : "Card / Apple Pay / Google Pay (Whop)"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("local")}
+                  className={`ck-tab ${activeTab === "local" ? "ck-tab-active" : ""}`}
+                >
+                  {isAr ? "تحويل محلي (CliQ / Western Union)" : "Local Transfer (CliQ / Western Union)"}
+                </button>
+              </div>
+
+              {activeTab === "whop" ? (
+                whopError ? (
+                  <div className="ck-error">{whopError}</div>
+                ) : (
+                  <div className="ck-iframe-wrap">
+                    {(!iframeLoaded || !session.purchaseUrl) && (
+                      <div className="ck-loading">
+                        <div className="ck-spinner" />
+                        <span>
+                          {isAr ? "جاري تجهيز بوابة الدفع المؤمّنة..." : "Loading secure payment form..."}
+                        </span>
+                      </div>
+                    )}
+                    {session.purchaseUrl ? (
+                      <iframe
+                        src={session.purchaseUrl}
+                        title="Whop Secure Checkout"
+                        onLoad={() => setIframeLoaded(true)}
+                        className="whop-iframe"
+                        allow="payment *; clipboard-write *"
+                      />
+                    ) : null}
+                  </div>
+                )
               ) : (
-                <div className="p-4 sm:p-6 space-y-5">
-                  <h2 className="text-base font-bold">
-                    {isAr ? "تعليمات التحويل المحلي (CliQ / Western Union)" : "Local Transfer Instructions"}
-                  </h2>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {isAr
-                      ? "تم تسجيل طلبك بنجاح. يرجى إتمام التحويل بالمبلغ الموضح في ملخص الطلب ثم المتابعة لتأكيد الطلب."
-                      : "Your order is registered. Please complete the transfer for the amount shown in the summary and proceed to confirmation."}
-                  </p>
-                  <Link
-                    href={`/checkout/success?order=${encodeURIComponent(session.orderId)}`}
-                    className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold transition"
+                <div className="ck-local-box">
+                  <div className="ck-info-grid">
+                    <div className="ck-info-item">
+                      <div className="ck-muted">CliQ Alias (Arab Bank)</div>
+                      <strong className="ck-mono">SANZI</strong>
+                    </div>
+                    <div className="ck-info-item">
+                      <div className="ck-muted">CliQ &amp; Western Union Phone</div>
+                      <strong className="ck-mono" dir="ltr">+962797020089</strong>
+                    </div>
+                    <div className="ck-info-item">
+                      <div className="ck-muted">{isAr ? "المستفيد (عمّان)" : "Beneficiary (Amman)"}</div>
+                      <strong>Hasan Khaled Hasan Saleh</strong>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="ck-muted" htmlFor="ckReceiptInput">
+                      {isAr
+                        ? "رفع صورة أو ملف إيصال التحويل (PNG, JPG, WEBP, PDF · حد 5MB)"
+                        : "Upload transfer receipt (PNG, JPG, WEBP, PDF · Max 5MB)"}
+                    </label>
+                    <input
+                      id="ckReceiptInput"
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,application/pdf"
+                      onChange={handleReceiptChange}
+                      className="ck-file-input"
+                    />
+                    {receiptStatus ? <p className="ck-discount">{receiptStatus}</p> : null}
+                  </div>
+
+                  {localError ? <div className="ck-error">{localError}</div> : null}
+
+                  <button
+                    type="button"
+                    disabled={submittingLocal}
+                    onClick={handleLocalSubmit}
+                    className="ck-btn-primary"
                   >
-                    {isAr ? "تم التحويل — المتابعة للتأكيد" : "Transfer Completed — Continue"}
-                  </Link>
+                    {submittingLocal
+                      ? isAr
+                        ? "جاري تأكيد الطلب..."
+                        : "Submitting..."
+                      : isAr
+                      ? "تأكيد التحويل وإرسال الطلب"
+                      : "Confirm Transfer & Submit Order"}
+                  </button>
                 </div>
               )}
             </section>
