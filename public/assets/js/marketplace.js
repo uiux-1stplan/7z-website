@@ -628,8 +628,12 @@
     if (!currentModalProduct) return;
     const baseUsd = Number(currentModalProduct.priceUsd || 0);
     const discUsd =
-      baseUsd > 0 && appliedPromo.discountPercent > 0
-        ? Math.round(((baseUsd * appliedPromo.discountPercent) / 100) * 100) / 100
+      baseUsd > 0
+        ? appliedPromo.discountType === "fixed" && appliedPromo.fixedAmountUsd > 0
+          ? Math.round(Math.min(baseUsd, appliedPromo.fixedAmountUsd) * 100) / 100
+          : appliedPromo.discountPercent > 0
+            ? Math.round(((baseUsd * appliedPromo.discountPercent) / 100) * 100) / 100
+            : 0
         : 0;
     const netUsd = Math.round(Math.max(0, baseUsd - discUsd) * 100) / 100;
     appliedPromo.discountUsd = discUsd;
@@ -661,7 +665,10 @@
     if (discRow && discValEl) {
       if (discUsd > 0) {
         discRow.classList.remove("hidden");
-        discValEl.textContent = `-$${discUsd.toFixed(2)} USD (${appliedPromo.discountPercent}%)`;
+        discValEl.textContent =
+          appliedPromo.discountType === "fixed"
+            ? `-$${discUsd.toFixed(2)} USD`
+            : `-$${discUsd.toFixed(2)} USD (${appliedPromo.discountPercent}%)`;
       } else {
         discRow.classList.add("hidden");
       }
@@ -1279,7 +1286,9 @@
         appliedPromo = {
           code: data.code || code,
           discountPercent: Number(data.discountPercent || 0),
-          discountUsd: Number(data.discountUsd || 0)
+          discountUsd: Number(data.discountUsd || 0),
+          discountType: data.discountType || "percentage",
+          fixedAmountUsd: Number(data.discountUsd || 0)
         };
         if (feedback) {
           const isFixed = data.discountType === "fixed";
