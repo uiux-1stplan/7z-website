@@ -32,7 +32,7 @@ import {
   sendLeadMagnetEmail,
   sendWaitlistEmails,
   trigger20RegistrationExcelReport
-} from "./academy-engine.mjs";
+} from "./_academy-engine.mjs";
 
 const rootDir = process.env.VERCEL ? "/tmp/7z-academy" : resolve(fileURLToPath(new URL("..", import.meta.url)));
 const receiptsDir = join(rootDir, "media", "uploads", "receipts");

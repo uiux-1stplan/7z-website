@@ -21,7 +21,7 @@ import {
   generateStudentSession,
   verifyStudentSession,
   sendEmail
-} from "./academy-engine.mjs";
+} from "./_academy-engine.mjs";
 import { buildStudentPasswordResetHtml } from "./_email-templates.mjs";
 import crypto from "node:crypto";
 
@@ -50,7 +50,7 @@ export default async function handler(req, res) {
   // CORS configuration
   const origin = req.headers.origin || "";
   const ALLOWED_ORIGINS = new Set([
-    "https://7z-magic.com",
+    "https://7z-magic.com", "https://nexus.7z-magic.com",
     "https://www.7z-magic.com",
     "https://majara.7z-magic.com",
     "http://localhost:3000",

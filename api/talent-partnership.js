@@ -2,7 +2,7 @@ import { sendZohoMail, sqlClient } from "./course-registration.js";
 
 const RECIPIENT = "creative@7z-magic.com";
 const ALLOWED_ORIGINS = new Set([
-  "https://7z-magic.com",
+  "https://7z-magic.com", "https://nexus.7z-magic.com",
   "https://www.7z-magic.com",
   "http://localhost:4173",
   "http://localhost:3000",

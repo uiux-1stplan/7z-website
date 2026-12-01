@@ -6,7 +6,7 @@ const COURSES = Object.freeze({ "cinematic-film": { name: "7Z AI Cinematic Filmm
 const DEFAULT_COURSE = "cinematic-film";
 const ACADEMY_CAPACITY = 100;
 const RECIPIENT = "creative@7z-magic.com";
-const ALLOWED_ORIGINS = new Set(["https://7z-magic.com", "https://www.7z-magic.com"]);
+const ALLOWED_ORIGINS = new Set(["https://7z-magic.com", "https://nexus.7z-magic.com", "https://www.7z-magic.com"]);
 
 export function sqlClient() {
   const connection = process.env.DATABASE_URL || process.env.POSTGRES_URL;
