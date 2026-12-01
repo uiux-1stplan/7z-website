@@ -1475,7 +1475,7 @@
             promoCode: (typeof activePromoCode !== "undefined" ? activePromoCode : document.getElementById("pmPromoInput")?.value?.trim() || ""),
             fullName,
             email,
-            phone,
+            phone: (typeof whatsapp !== "undefined" ? whatsapp : ""),
             country,
           }),
         });
@@ -1493,7 +1493,7 @@
               productTitle: currentModalProduct.title,
               fullName,
               email,
-              phone,
+              phone: (typeof whatsapp !== "undefined" ? whatsapp : ""),
               country,
               baseUsd: Number(currentModalProduct.priceUsd || sessionData.netUsd || 0),
               discountUsd: Number(sessionData.discountUsd || 0),
