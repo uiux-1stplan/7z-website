@@ -169,13 +169,14 @@ export async function GET() {
   try {
     const sql = getDb();
     const products = await sql`
-      SELECT id, COALESCE(title_en, title_ar, id) AS title, title_en, title_ar, category, price_usd, whop_url, is_active
+      SELECT *
       FROM marketplace_products
       WHERE is_active = true
       ORDER BY id ASC
     `;
+    const normalized = products.map((p: any) => ({ ...p, title: p.title || p.title_en || p.name || p.title_ar || p.id }));
     return NextResponse.json(
-      { ok: true, products },
+      { ok: true, products: normalized },
       {
         headers: {
           "Cache-Control": "no-store, max-age=0",
@@ -216,7 +217,7 @@ export async function POST(req: NextRequest) {
 
     const sql = getDb();
     const productRows = await sql`
-      SELECT id, COALESCE(title_en, title_ar, id) AS title, category, price_usd, whop_url
+      SELECT *
       FROM marketplace_products
       WHERE id = ${productId} AND is_active = true
       LIMIT 1
@@ -227,6 +228,7 @@ export async function POST(req: NextRequest) {
     }
 
     const product = productRows[0];
+    const productTitle = String(productTitle || productTitle_en || product.name || productTitle_ar || product.id);
     const baseUsd = Number(product.price_usd || 0);
     let netUsd = baseUsd;
     let discountUsd = 0;
@@ -286,7 +288,7 @@ export async function POST(req: NextRequest) {
         coupon_code, affiliate_name
       )
       VALUES (
-        ${orderId}, ${fullName}, ${email}, ${phone}, ${country}, ${productId}, ${product.title},
+        ${orderId}, ${fullName}, ${email}, ${phone}, ${country}, ${productId}, ${productTitle},
         'Whop', 'PENDING', 'pending', ${baseUsd}, ${netUsd},
         ${appliedPromoCode}, ${affiliateName}
       )
@@ -314,7 +316,7 @@ export async function POST(req: NextRequest) {
           initial_price: netUsd,
           plan_type: "one_time",
           currency: "usd",
-          title: product.title,
+          title: productTitle,
         },
         metadata: {
           order_id: orderId,

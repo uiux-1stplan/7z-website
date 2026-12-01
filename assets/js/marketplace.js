@@ -1482,7 +1482,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             productId: currentModalProduct.id,
-            promoCode: appliedPromoCode || "",
+            promoCode: (typeof appliedPromo !== "undefined" && appliedPromo && appliedPromo.code) ? appliedPromo.code : "",
             fullName,
             email,
             phone,
@@ -1498,7 +1498,7 @@
           await new Promise((resolve, reject) => {
             const s = document.createElement("script");
             s.id = "whop-checkout-embed-script";
-            s.src = "https://cdn.whop.com/checkout/embed.js";
+            s.src = "https://js.whop.com/static/checkout/loader.js";
             s.async = true;
             s.onload = resolve;
             s.onerror = reject;
