@@ -1476,7 +1476,7 @@
             fullName,
             email,
             phone: (typeof whatsapp !== "undefined" ? whatsapp : ""),
-            country,
+            country: (typeof countryCity !== "undefined" ? countryCity : ""),
           }),
         });
         const sessionData = await sessionRes.json();
@@ -1494,7 +1494,7 @@
               fullName,
               email,
               phone: (typeof whatsapp !== "undefined" ? whatsapp : ""),
-              country,
+              country: (typeof countryCity !== "undefined" ? countryCity : ""),
               baseUsd: Number(currentModalProduct.priceUsd || sessionData.netUsd || 0),
               discountUsd: Number(sessionData.discountUsd || 0),
               netUsd: Number(sessionData.netUsd || 0),
