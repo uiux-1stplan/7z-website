@@ -29,10 +29,10 @@
 .nexus-emblem--header, .nexus-emblem--header img { height: 46px; }
 .nexus-emblem--header img { filter: drop-shadow(0 4px 12px rgba(37, 99, 235, 0.28)); }
 
-.nexus-emblem--hero { height: 168px; margin: 0 auto 24px; animation: nexusFloat 5s ease-in-out infinite; }
+.nexus-emblem--hero { display: flex !important; width: fit-content !important; height: 168px; margin: 0 auto 24px; animation: nexusFloat 5s ease-in-out infinite; }
 .nexus-emblem--hero img { height: 168px; filter: drop-shadow(0 16px 36px rgba(37, 99, 235, 0.38)); }
 
-.nexus-emblem--portal { height: 132px; margin: 0 auto 18px; animation: nexusFloat 5.5s ease-in-out infinite; }
+.nexus-emblem--portal { display: flex !important; width: fit-content !important; height: 132px; margin: 0 auto 18px; animation: nexusFloat 5.5s ease-in-out infinite; }
 .nexus-emblem--portal img { height: 132px; filter: drop-shadow(0 14px 32px rgba(37, 99, 235, 0.35)); }
 
 @keyframes nexusFloat {
