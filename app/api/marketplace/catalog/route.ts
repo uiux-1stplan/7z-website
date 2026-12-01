@@ -169,7 +169,7 @@ export async function GET() {
   try {
     const sql = getDb();
     const products = await sql`
-      SELECT id, title, category, price_usd, whop_url, is_active
+      SELECT id, COALESCE(title_en, title_ar, id) AS title, title_en, title_ar, category, price_usd, whop_url, is_active
       FROM marketplace_products
       WHERE is_active = true
       ORDER BY id ASC
@@ -216,7 +216,7 @@ export async function POST(req: NextRequest) {
 
     const sql = getDb();
     const productRows = await sql`
-      SELECT id, title, category, price_usd, whop_url
+      SELECT id, COALESCE(title_en, title_ar, id) AS title, category, price_usd, whop_url
       FROM marketplace_products
       WHERE id = ${productId} AND is_active = true
       LIMIT 1
@@ -235,7 +235,7 @@ export async function POST(req: NextRequest) {
 
     if (promoCode) {
       const promoRows = await sql`
-        SELECT c.code, c.discount_percent, c.status, c.max_redemptions, c.expires_at,
+        SELECT c.code, c.discount_percent, c.discount_amount, c.discount_type, c.status, c.max_redemptions, c.expires_at,
                COALESCE(NULLIF(a.name, ''), c.affiliate_name, '') AS affiliate_name
         FROM course_discount_codes c
         LEFT JOIN course_admin_affiliates a ON a.id = c.affiliate_id
@@ -259,8 +259,15 @@ export async function POST(req: NextRequest) {
         }
 
         if (isActive && notExpired && underLimit) {
+          const dtype = String(promo.discount_type || "percentage").toLowerCase();
           const pct = Number(promo.discount_percent || 0);
-          if (pct > 0) {
+          const fixedAmt = Number(promo.discount_amount || 0);
+          if (dtype === "fixed" && fixedAmt > 0) {
+            discountUsd = roundUsd(Math.min(baseUsd - 0.5, fixedAmt));
+            netUsd = roundUsd(Math.max(0.5, baseUsd - discountUsd));
+            appliedPromoCode = promo.code.toUpperCase();
+            affiliateName = promo.affiliate_name || "";
+          } else if (pct > 0) {
             discountUsd = roundUsd((baseUsd * pct) / 100);
             netUsd = roundUsd(Math.max(0.5, baseUsd - discountUsd));
             appliedPromoCode = promo.code.toUpperCase();

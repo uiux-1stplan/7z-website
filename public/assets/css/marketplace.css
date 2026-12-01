@@ -908,3 +908,26 @@ html:not(.dark) .shimmer-toast-close {
   color: #EF4444;
   transform: rotate(90deg);
 }
+
+
+/* Sleek Dark/Tech-Blue Modal Scrollbar */
+#productModal ::-webkit-scrollbar,
+#productModal::-webkit-scrollbar,
+.modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+#productModal ::-webkit-scrollbar-track,
+#productModal::-webkit-scrollbar-track,
+.modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+#productModal ::-webkit-scrollbar-thumb,
+#productModal::-webkit-scrollbar-thumb,
+.modal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.35);
+  border-radius: 999px;
+}
+#productModal, #productModal > div {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.35) transparent;
+}
