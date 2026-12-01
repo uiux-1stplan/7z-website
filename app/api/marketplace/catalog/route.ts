@@ -318,6 +318,7 @@ export async function POST(req: NextRequest) {
           billing_type: "one_time",
           initial_price: netUsd,
           currency: "usd",
+          visibility: "quick_link",
         },
         metadata: {
           order_id: orderId,
