@@ -216,10 +216,20 @@ export default function LeadsPage() {
                       <button
                         onClick={() => handleDelete(l.id, "lead")}
                         className="btn btn-danger btn-sm"
-                        title="Delete with deleted_registrations backup"
+                        title={pendingDelete === `lead:${l.id}` ? "Click again to confirm delete" : "Delete with deleted_registrations backup"}
                       >
                         <Trash2 size={13} />
+                        {pendingDelete === `lead:${l.id}` && <span>Confirm?</span>}
                       </button>
+                      {pendingDelete === `lead:${l.id}` && (
+                        <button
+                          type="button"
+                          onClick={() => setPendingDelete(null)}
+                          className="btn btn-secondary btn-sm"
+                        >
+                          <span>Cancel</span>
+                        </button>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -247,10 +257,20 @@ export default function LeadsPage() {
                       <button
                         onClick={() => handleDelete(w.id, "waitlist")}
                         className="btn btn-danger btn-sm"
-                        title="Delete with deleted_registrations backup"
+                        title={pendingDelete === `waitlist:${w.id}` ? "Click again to confirm delete" : "Delete with deleted_registrations backup"}
                       >
                         <Trash2 size={13} />
+                        {pendingDelete === `waitlist:${w.id}` && <span>Confirm?</span>}
                       </button>
+                      {pendingDelete === `waitlist:${w.id}` && (
+                        <button
+                          type="button"
+                          onClick={() => setPendingDelete(null)}
+                          className="btn btn-secondary btn-sm"
+                        >
+                          <span>Cancel</span>
+                        </button>
+                      )}
                     </td>
                   </tr>
                 ))}

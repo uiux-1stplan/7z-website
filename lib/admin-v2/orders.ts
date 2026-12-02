@@ -217,29 +217,31 @@ export async function DELETE(req: Request) {
     }
 
     const { searchParams } = new URL(req.url);
-    const id = searchParams.get("id");
+    let id = searchParams.get("id");
+    if (!id) {
+      try {
+        const body = await req.json();
+        if (body && body.id !== undefined) id = String(body.id);
+      } catch {
+        // ignore empty body
+      }
+    }
     if (!id) {
       return NextResponse.json({ ok: false, error: "Missing order id." }, { status: 400 });
     }
 
     const sql = getDb();
-    const rows = await sql`
-      SELECT id, registration_id, full_name, email, status
-      FROM course_registrations
-      WHERE id::text = ${id} OR registration_id::text = ${id}
-      LIMIT 1;
+    const deleted = await sql`
+      DELETE FROM course_registrations
+      WHERE id::text = ${id}
+      RETURNING id, full_name, email;
     `;
 
-    if (rows.length === 0) {
+    if (deleted.length === 0) {
       return NextResponse.json({ ok: false, error: "Order not found." }, { status: 404 });
     }
 
-    const target = rows[0];
-    await sql`
-      DELETE FROM course_registrations
-      WHERE id = ${target.id};
-    `;
-
+    const target = deleted[0];
     await logAdminAction({
       actor_id: admin.email,
       action: "DELETE_ORDER",
