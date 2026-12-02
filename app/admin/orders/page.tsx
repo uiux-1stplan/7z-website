@@ -308,6 +308,15 @@ export default function OrdersPage() {
                           <Trash2 size={13} />
                           <span>{pendingDeleteId === ord.id ? "Confirm?" : "Delete"}</span>
                         </button>
+                        {pendingDeleteId === ord.id && (
+                          <button
+                            type="button"
+                            onClick={() => setPendingDeleteId(null)}
+                            className="btn btn-secondary btn-sm"
+                          >
+                            <span>Cancel</span>
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>
