@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" href="/assets/brand/7Z-LogoT(3).png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800;900&family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=optional" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/marketplace.css?v=20261202-fomo1">
   <script type="application/ld+json">
 {
@@ -62,7 +62,7 @@
       <!-- 1. Left Column: Brand Group -->
       <div class="luxury-brand-group">
         <a href="/marketplace/" class="inline-flex items-center" aria-label="7Z Studio">
-          <span class="nexus-emblem nexus-emblem--header"><img src="/assets/brand/nexus-on-dark.png?v=20261201-v7" alt="7Z Nexus" class="nexus-img-on-dark"><img src="/assets/brand/nexus-on-light.png?v=20261201-v7" alt="7Z Nexus" class="nexus-img-on-light"></span>
+          <span class="nexus-emblem nexus-emblem--header"><img src="/assets/brand/nexus-on-dark.png?v=20261201-v7" alt="7Z Nexus" width="240" height="64" class="nexus-img-on-dark"><img src="/assets/brand/nexus-on-light.png?v=20261201-v7" alt="7Z Nexus" width="240" height="64" class="nexus-img-on-light"></span>
         </a>
         <span class="luxury-divider" aria-hidden="true"></span>
         <a href="/" class="luxury-back-link">7z-magic.com ↗</a>
@@ -167,8 +167,8 @@
         preload="auto"
         class="w-full h-full object-cover block dark:hidden scale-105"
       >
-        <source src="/marketplace/assets/light_hero_video_loop.mp4" type="video/mp4">
-        <img src="/marketplace/assets/light_hero_spatial.jpg" alt="7Z Light Cinema Loop" class="w-full h-full object-cover">
+        <source data-src="/marketplace/assets/light_hero_video_loop.mp4" type="video/mp4">
+        <img loading="lazy" decoding="async" src="/marketplace/assets/light_hero_spatial.webp" alt="7Z Light Cinema Loop" class="w-full h-full object-cover">
       </video>
 
       <!-- Dark Mode Background Video Loop -->
@@ -181,8 +181,8 @@
         preload="auto"
         class="w-full h-full object-cover hidden dark:block scale-105"
       >
-        <source src="/marketplace/assets/dark_hero_video_loop.mp4" type="video/mp4">
-        <img src="/marketplace/assets/dark_hero_spatial.jpg" alt="7Z Dark Cinema Loop" class="w-full h-full object-cover">
+        <source data-src="/marketplace/assets/dark_hero_video_loop.mp4" type="video/mp4">
+        <img loading="lazy" decoding="async" src="/marketplace/assets/dark_hero_spatial.webp" alt="7Z Dark Cinema Loop" class="w-full h-full object-cover">
       </video>
 
       <!-- Light Mode Overlay: Single calibrated soft white gradient (Light 3D Video Clearly Visible) -->
@@ -195,7 +195,7 @@
     <!-- 2. Hero Content (Headline, Kinetic 3D Word, Subtitle, CTAs) -->
     <div class="max-w-5xl mx-auto text-center space-y-5 sm:space-y-6 relative z-10 py-6">
       
-      <div class="nexus-emblem nexus-emblem--hero"><img src="/assets/brand/nexus-on-dark.png?v=20261201-v7" alt="7Z Nexus" class="nexus-img-on-dark"><img src="/assets/brand/nexus-on-light.png?v=20261201-v7" alt="7Z Nexus" class="nexus-img-on-light"></div>
+      <div class="nexus-emblem nexus-emblem--hero"><img src="/assets/brand/nexus-on-dark.png?v=20261201-v7" alt="7Z Nexus" width="240" height="64" class="nexus-img-on-dark"><img src="/assets/brand/nexus-on-light.png?v=20261201-v7" alt="7Z Nexus" width="240" height="64" class="nexus-img-on-light"></div>
 
       <!-- Eyebrow Pill Badge -->
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/70 dark:bg-black/60 border border-black/10 dark:border-white/15 text-xs font-semibold text-slate-800 dark:text-slate-200 backdrop-blur-md shadow-sm">
@@ -292,8 +292,8 @@
           <div class="relative rounded-3xl p-2 bg-gradient-to-b from-black/5 via-black/10 to-transparent dark:from-white/10 dark:via-white/5 dark:to-transparent border border-black/10 dark:border-white/10 shadow-apple-light dark:shadow-apple-dark">
             
             <div class="rounded-2xl overflow-hidden aspect-[16/9] bg-black relative group shadow-inner">
-              <img src="/marketplace/assets/light_hero_spatial.jpg" alt="7Z Spatial Architecture" class="w-full h-full object-cover block dark:hidden transition-transform duration-700 group-hover:scale-105">
-              <img src="/marketplace/assets/dark_hero_spatial.jpg" alt="7Z Spatial Architecture Dark" class="w-full h-full object-cover hidden dark:block transition-transform duration-700 group-hover:scale-105">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/light_hero_spatial.webp" alt="7Z Spatial Architecture" class="w-full h-full object-cover block dark:hidden transition-transform duration-700 group-hover:scale-105">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/dark_hero_spatial.webp" alt="7Z Spatial Architecture Dark" class="w-full h-full object-cover hidden dark:block transition-transform duration-700 group-hover:scale-105">
               
               <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 pointer-events-none"></div>
 
@@ -561,13 +561,13 @@
   </div>
 </div>
               <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-slate-100 dark:bg-slate-900 border border-black/10 dark:border-white/10 relative shadow-md">
-                <img 
-                  src="/marketplace/assets/light_architect_ai.jpg" 
+                <img loading="lazy" decoding="async" 
+                  src="/marketplace/assets/light_architect_ai.webp" 
                   alt="Smart Architect AI Assistant Light" 
                   class="w-full h-full object-cover block dark:hidden group-hover:scale-105 transition duration-500"
                 >
-                <img 
-                  src="/marketplace/assets/dark_architect_ai.jpg" 
+                <img loading="lazy" decoding="async" 
+                  src="/marketplace/assets/dark_architect_ai.webp" 
                   alt="Smart Architect AI Assistant Dark" 
                   class="w-full h-full object-cover hidden dark:block group-hover:scale-105 transition duration-500"
                 >
@@ -638,8 +638,8 @@
   </div>
 </div>
             <div class="aspect-video rounded-2xl overflow-hidden mb-4 border border-black/10 dark:border-white/10 relative bg-slate-100 dark:bg-slate-900">
-              <img src="/marketplace/assets/light_editor_ai.jpg" alt="Video Editor AI Light" class="w-full h-full object-cover block dark:hidden">
-              <img src="/marketplace/assets/dark_editor_ai.jpg" alt="Video Editor AI Dark" class="w-full h-full object-cover hidden dark:block">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/light_editor_ai.webp" alt="Video Editor AI Light" class="w-full h-full object-cover block dark:hidden">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/dark_editor_ai.webp" alt="Video Editor AI Dark" class="w-full h-full object-cover hidden dark:block">
               <div class="absolute bottom-2 left-2 right-2 flex flex-wrap gap-1">
                 <span class="text-[10px] bg-black/70 backdrop-blur-md px-2 py-0.5 rounded text-white">Premiere & DaVinci</span>
               </div>
@@ -680,8 +680,8 @@
             </div>
 
             <div class="aspect-video rounded-2xl overflow-hidden mb-4 border border-black/10 dark:border-white/10 relative bg-slate-100 dark:bg-slate-900">
-              <img src="/marketplace/assets/light_shorts_ai.jpg" alt="YouTube to Shorts AI Light" class="w-full h-full object-cover block dark:hidden">
-              <img src="/marketplace/assets/dark_shorts_ai.jpg" alt="YouTube to Shorts AI Dark" class="w-full h-full object-cover hidden dark:block">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/light_shorts_ai.webp" alt="YouTube to Shorts AI Light" class="w-full h-full object-cover block dark:hidden">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/dark_shorts_ai.webp" alt="YouTube to Shorts AI Dark" class="w-full h-full object-cover hidden dark:block">
               <div class="absolute bottom-2 left-2 right-2 flex flex-wrap gap-1">
                 <span class="text-[10px] bg-black/70 backdrop-blur-md px-2 py-0.5 rounded text-white">Auto 9:16 Reframe</span>
               </div>
@@ -716,8 +716,8 @@
             </div>
 
             <div class="aspect-video rounded-2xl overflow-hidden mb-4 border border-black/10 dark:border-white/10 relative bg-slate-100 dark:bg-slate-900">
-              <img src="/marketplace/assets/light_proposal_ai.jpg" alt="Proposal AI Light" class="w-full h-full object-cover block dark:hidden">
-              <img src="/marketplace/assets/dark_proposal_ai.jpg" alt="Proposal AI Dark" class="w-full h-full object-cover hidden dark:block">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/light_proposal_ai.webp" alt="Proposal AI Light" class="w-full h-full object-cover block dark:hidden">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/dark_proposal_ai.webp" alt="Proposal AI Dark" class="w-full h-full object-cover hidden dark:block">
             </div>
 
             <h3 class="text-base sm:text-lg font-bold text-slate-950 dark:text-white mb-1.5" data-i18n="p5_title">
@@ -749,8 +749,8 @@
             </div>
 
             <div class="aspect-video rounded-2xl overflow-hidden mb-4 border border-black/10 dark:border-white/10 relative bg-slate-100 dark:bg-slate-900">
-              <img src="/marketplace/assets/light_finance_ai.jpg" alt="Finance AI Light" class="w-full h-full object-cover block dark:hidden">
-              <img src="/marketplace/assets/dark_finance_ai.jpg" alt="Finance AI Dark" class="w-full h-full object-cover hidden dark:block">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/light_finance_ai.webp" alt="Finance AI Light" class="w-full h-full object-cover block dark:hidden">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/dark_finance_ai.webp" alt="Finance AI Dark" class="w-full h-full object-cover hidden dark:block">
             </div>
 
             <h3 class="text-base sm:text-lg font-bold text-slate-950 dark:text-white mb-1.5" data-i18n="p6_title">
@@ -782,8 +782,8 @@
             </div>
 
             <div class="aspect-video rounded-2xl overflow-hidden mb-4 border border-black/10 dark:border-white/10 relative bg-slate-100 dark:bg-slate-900">
-              <img src="/marketplace/assets/light_course_eng.jpg" alt="AI for Architects Light" class="w-full h-full object-cover block dark:hidden">
-              <img src="/marketplace/assets/dark_course_eng.jpg" alt="AI for Architects Dark" class="w-full h-full object-cover hidden dark:block">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/light_course_eng.webp" alt="AI for Architects Light" class="w-full h-full object-cover block dark:hidden">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/dark_course_eng.webp" alt="AI for Architects Dark" class="w-full h-full object-cover hidden dark:block">
             </div>
 
             <h3 class="text-base sm:text-lg font-bold text-slate-950 dark:text-white mb-1.5" data-i18n="p7_title">
@@ -815,8 +815,8 @@
             </div>
 
             <div class="aspect-video rounded-2xl overflow-hidden mb-4 border border-black/10 dark:border-white/10 relative bg-slate-100 dark:bg-slate-900">
-              <img src="/marketplace/assets/light_course_cinema.jpg" alt="AI Cinema Masterclass Light" class="w-full h-full object-cover block dark:hidden">
-              <img src="/marketplace/assets/dark_course_cinema.jpg" alt="AI Cinema Masterclass Dark" class="w-full h-full object-cover hidden dark:block">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/light_course_cinema.webp" alt="AI Cinema Masterclass Light" class="w-full h-full object-cover block dark:hidden">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/dark_course_cinema.webp" alt="AI Cinema Masterclass Dark" class="w-full h-full object-cover hidden dark:block">
             </div>
 
             <h3 class="text-base sm:text-lg font-bold text-slate-950 dark:text-white mb-1.5" data-i18n="p8_title">
@@ -848,8 +848,8 @@
             </div>
 
             <div class="aspect-video rounded-2xl overflow-hidden mb-4 border border-black/10 dark:border-white/10 relative bg-slate-100 dark:bg-slate-900">
-              <img src="/marketplace/assets/light_course_content.jpg" alt="Content Creation Light" class="w-full h-full object-cover block dark:hidden">
-              <img src="/marketplace/assets/dark_course_content.jpg" alt="Content Creation Dark" class="w-full h-full object-cover hidden dark:block">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/light_course_content.webp" alt="Content Creation Light" class="w-full h-full object-cover block dark:hidden">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/dark_course_content.webp" alt="Content Creation Dark" class="w-full h-full object-cover hidden dark:block">
             </div>
 
             <h3 class="text-base sm:text-lg font-bold text-slate-950 dark:text-white mb-1.5" data-i18n="p9_title">
@@ -881,8 +881,8 @@
             </div>
 
             <div class="aspect-video rounded-2xl overflow-hidden mb-4 border border-black/10 dark:border-white/10 relative bg-slate-100 dark:bg-slate-900">
-              <img src="/marketplace/assets/light_course_web.jpg" alt="Web Platforms Light" class="w-full h-full object-cover block dark:hidden">
-              <img src="/marketplace/assets/dark_course_web.jpg" alt="Web Platforms Dark" class="w-full h-full object-cover hidden dark:block">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/light_course_web.webp" alt="Web Platforms Light" class="w-full h-full object-cover block dark:hidden">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/dark_course_web.webp" alt="Web Platforms Dark" class="w-full h-full object-cover hidden dark:block">
             </div>
 
             <h3 class="text-base sm:text-lg font-bold text-slate-950 dark:text-white mb-1.5" data-i18n="p10_title">
@@ -918,8 +918,8 @@
             </div>
 
             <div class="aspect-video rounded-2xl overflow-hidden mb-4 border border-black/10 dark:border-white/10 relative bg-slate-100 dark:bg-slate-900 group">
-              <img src="/marketplace/assets/light_course_foundations.jpg" alt="AI Foundations Light" class="w-full h-full object-cover block dark:hidden transition-transform duration-500 group-hover:scale-105">
-              <img src="/marketplace/assets/dark_course_foundations.jpg" alt="AI Foundations Dark" class="w-full h-full object-cover hidden dark:block transition-transform duration-500 group-hover:scale-105">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/light_course_foundations.webp" alt="AI Foundations Light" class="w-full h-full object-cover block dark:hidden transition-transform duration-500 group-hover:scale-105">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/dark_course_foundations.webp" alt="AI Foundations Dark" class="w-full h-full object-cover hidden dark:block transition-transform duration-500 group-hover:scale-105">
               <div class="absolute bottom-2 left-2 right-2 flex flex-wrap gap-1">
                 <span class="text-[10px] bg-slate-950/90 text-slate-200 border border-slate-700 px-2 py-0.5 rounded font-mono">FULL 1080P MASTERCLASS</span>
                 <span class="text-[10px] bg-emerald-950/90 text-emerald-200 border border-emerald-700 px-2 py-0.5 rounded font-mono">72% OFF LAUNCH</span>
@@ -959,8 +959,8 @@
             </div>
 
             <div class="aspect-video rounded-2xl overflow-hidden mb-4 border border-black/10 dark:border-white/10 relative bg-slate-100 dark:bg-slate-900">
-              <img src="/marketplace/assets/light_whop_books.jpg" alt="Whop Handbooks Light" class="w-full h-full object-cover block dark:hidden">
-              <img src="/marketplace/assets/dark_whop_books.jpg" alt="Whop Handbooks Dark" class="w-full h-full object-cover hidden dark:block">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/light_whop_books.webp" alt="Whop Handbooks Light" class="w-full h-full object-cover block dark:hidden">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/dark_whop_books.webp" alt="Whop Handbooks Dark" class="w-full h-full object-cover hidden dark:block">
             </div>
 
             <h3 class="text-base sm:text-lg font-bold text-slate-950 dark:text-white mb-1.5" data-i18n="p12_title">
@@ -992,8 +992,8 @@
             </div>
 
             <div class="aspect-video rounded-2xl overflow-hidden mb-4 border border-black/10 dark:border-white/10 relative bg-slate-100 dark:bg-slate-900">
-              <img src="/marketplace/assets/light_skill_packs.jpg" alt="Autonomous Skill Packs Light" class="w-full h-full object-cover block dark:hidden">
-              <img src="/marketplace/assets/dark_skill_packs.jpg" alt="Autonomous Skill Packs Dark" class="w-full h-full object-cover hidden dark:block">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/light_skill_packs.webp" alt="Autonomous Skill Packs Light" class="w-full h-full object-cover block dark:hidden">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/dark_skill_packs.webp" alt="Autonomous Skill Packs Dark" class="w-full h-full object-cover hidden dark:block">
             </div>
 
             <h3 class="text-base sm:text-lg font-bold text-slate-950 dark:text-white mb-1.5" data-i18n="p13_title">
@@ -1026,8 +1026,8 @@
             </div>
 
             <div class="aspect-video rounded-2xl overflow-hidden mb-4 border border-black/10 dark:border-white/10 relative bg-slate-100 dark:bg-slate-900 group">
-              <img src="/marketplace/assets/light_camera_ai.jpg" alt="Smart Camera Surveillance AI" class="w-full h-full object-cover block dark:hidden transition-transform duration-500 group-hover:scale-105">
-              <img src="/marketplace/assets/dark_camera_ai.jpg" alt="Smart Camera Surveillance AI" class="w-full h-full object-cover hidden dark:block transition-transform duration-500 group-hover:scale-105">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/light_camera_ai.webp" alt="Smart Camera Surveillance AI" class="w-full h-full object-cover block dark:hidden transition-transform duration-500 group-hover:scale-105">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/dark_camera_ai.webp" alt="Smart Camera Surveillance AI" class="w-full h-full object-cover hidden dark:block transition-transform duration-500 group-hover:scale-105">
               <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none"></div>
               <div class="absolute bottom-2 left-2 flex flex-wrap gap-1">
                 <span class="text-[10px] bg-black/80 text-red-300 border border-red-700/50 px-2 py-0.5 rounded font-mono">● REC · LIVE</span>
@@ -1072,8 +1072,8 @@
             </div>
 
             <div class="aspect-video rounded-2xl overflow-hidden mb-4 border border-black/10 dark:border-white/10 relative bg-slate-100 dark:bg-slate-900 group">
-              <img src="/marketplace/assets/light_youtube_agent.jpg" alt="YouTube Autonomous AI Agent Light" class="w-full h-full object-cover block dark:hidden transition-transform duration-500 group-hover:scale-105">
-              <img src="/marketplace/assets/dark_youtube_agent.jpg" alt="YouTube Autonomous AI Agent Dark" class="w-full h-full object-cover hidden dark:block transition-transform duration-500 group-hover:scale-105">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/light_youtube_agent.webp" alt="YouTube Autonomous AI Agent Light" class="w-full h-full object-cover block dark:hidden transition-transform duration-500 group-hover:scale-105">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/dark_youtube_agent.webp" alt="YouTube Autonomous AI Agent Dark" class="w-full h-full object-cover hidden dark:block transition-transform duration-500 group-hover:scale-105">
               <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none"></div>
               <div class="absolute bottom-2 left-2 flex flex-wrap gap-1">
                 <span class="text-[10px] bg-black/80 text-red-300 border border-red-700/50 px-2 py-0.5 rounded font-mono">▶ YouTube</span>
@@ -1123,8 +1123,8 @@
             </div>
 
             <div class="aspect-video rounded-2xl overflow-hidden mb-4 border border-violet-500/20 relative bg-slate-100 dark:bg-slate-900 group">
-              <img src="/marketplace/assets/light_facebook_monetized.jpg" alt="Facebook Monetized Accounts Light" class="w-full h-full object-cover block dark:hidden transition-transform duration-500 group-hover:scale-105">
-              <img src="/marketplace/assets/dark_facebook_monetized.jpg" alt="Facebook Monetized Accounts Dark" class="w-full h-full object-cover hidden dark:block transition-transform duration-500 group-hover:scale-105">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/light_facebook_monetized.webp" alt="Facebook Monetized Accounts Light" class="w-full h-full object-cover block dark:hidden transition-transform duration-500 group-hover:scale-105">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/dark_facebook_monetized.webp" alt="Facebook Monetized Accounts Dark" class="w-full h-full object-cover hidden dark:block transition-transform duration-500 group-hover:scale-105">
               <div class="absolute inset-0 bg-gradient-to-t from-violet-900/40 to-transparent pointer-events-none"></div>
               <div class="absolute bottom-2 left-2 flex flex-wrap gap-1">
                 <span class="text-[10px] bg-[#1877F2]/90 text-white border border-[#1877F2] px-2 py-0.5 rounded font-mono font-bold">f Facebook</span>
@@ -1163,8 +1163,8 @@
             </div>
 
             <div class="aspect-video rounded-2xl overflow-hidden mb-4 border border-violet-500/20 relative bg-slate-100 dark:bg-slate-900 group">
-              <img src="/marketplace/assets/light_youtube_monetized.jpg" alt="YouTube Monetized Channels Light" class="w-full h-full object-cover block dark:hidden transition-transform duration-500 group-hover:scale-105">
-              <img src="/marketplace/assets/dark_youtube_monetized.jpg" alt="YouTube Monetized Channels Dark" class="w-full h-full object-cover hidden dark:block transition-transform duration-500 group-hover:scale-105">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/light_youtube_monetized.webp" alt="YouTube Monetized Channels Light" class="w-full h-full object-cover block dark:hidden transition-transform duration-500 group-hover:scale-105">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/dark_youtube_monetized.webp" alt="YouTube Monetized Channels Dark" class="w-full h-full object-cover hidden dark:block transition-transform duration-500 group-hover:scale-105">
               <div class="absolute inset-0 bg-gradient-to-t from-red-900/40 to-transparent pointer-events-none"></div>
               <div class="absolute bottom-2 left-2 flex flex-wrap gap-1">
                 <span class="text-[10px] bg-[#FF0000]/90 text-white border border-red-700 px-2 py-0.5 rounded font-mono font-bold">▶ YouTube</span>
@@ -1203,8 +1203,8 @@
             </div>
 
             <div class="aspect-video rounded-2xl overflow-hidden mb-4 border border-violet-500/20 relative bg-slate-100 dark:bg-slate-900 group">
-              <img src="/marketplace/assets/light_tiktok_monetized.jpg" alt="TikTok Monetized Accounts Light" class="w-full h-full object-cover block dark:hidden transition-transform duration-500 group-hover:scale-105">
-              <img src="/marketplace/assets/dark_tiktok_monetized.jpg" alt="TikTok Monetized Accounts Dark" class="w-full h-full object-cover hidden dark:block transition-transform duration-500 group-hover:scale-105">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/light_tiktok_monetized.webp" alt="TikTok Monetized Accounts Light" class="w-full h-full object-cover block dark:hidden transition-transform duration-500 group-hover:scale-105">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/dark_tiktok_monetized.webp" alt="TikTok Monetized Accounts Dark" class="w-full h-full object-cover hidden dark:block transition-transform duration-500 group-hover:scale-105">
               <div class="absolute inset-0 bg-gradient-to-t from-pink-900/40 to-transparent pointer-events-none"></div>
               <div class="absolute bottom-2 left-2 flex flex-wrap gap-1">
                 <span class="text-[10px] bg-black text-white border border-pink-700/50 px-2 py-0.5 rounded font-mono font-bold">♪ TikTok</span>
@@ -1341,8 +1341,8 @@
             </div>
 
             <div class="aspect-video rounded-2xl overflow-hidden mb-4 border border-emerald-500/30 relative bg-slate-100 dark:bg-slate-900">
-              <img src="/marketplace/assets/light_prompt_vault.jpg" alt="Prompt Vault Light" class="w-full h-full object-cover block dark:hidden transition-transform duration-500 group-hover:scale-105">
-              <img src="/marketplace/assets/dark_prompt_vault.jpg" alt="Prompt Vault Dark" class="w-full h-full object-cover hidden dark:block transition-transform duration-500 group-hover:scale-105">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/light_prompt_vault.webp" alt="Prompt Vault Light" class="w-full h-full object-cover block dark:hidden transition-transform duration-500 group-hover:scale-105">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/dark_prompt_vault.webp" alt="Prompt Vault Dark" class="w-full h-full object-cover hidden dark:block transition-transform duration-500 group-hover:scale-105">
               <div class="absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap gap-1">
                 <span class="text-[10px] bg-emerald-950/90 text-emerald-200 border border-emerald-700 px-2 py-0.5 rounded font-mono">Midjourney & GPT-4o</span>
                 <span class="text-[10px] bg-emerald-950/90 text-emerald-200 border border-emerald-700 px-2 py-0.5 rounded font-mono">750 Pages</span>
@@ -1380,8 +1380,8 @@
             </div>
 
             <div class="aspect-video rounded-2xl overflow-hidden mb-4 border border-emerald-500/30 relative bg-slate-100 dark:bg-slate-900">
-              <img src="/marketplace/assets/light_pdf_guide.jpg" alt="7Z AI Video Guide Cover Light" class="w-full h-full object-cover block dark:hidden transition-transform duration-500 group-hover:scale-105">
-              <img src="/marketplace/assets/dark_pdf_guide.jpg" alt="7Z AI Video Guide Cover Dark" class="w-full h-full object-cover hidden dark:block transition-transform duration-500 group-hover:scale-105">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/light_pdf_guide.webp" alt="7Z AI Video Guide Cover Light" class="w-full h-full object-cover block dark:hidden transition-transform duration-500 group-hover:scale-105">
+              <img loading="lazy" decoding="async" src="/marketplace/assets/dark_pdf_guide.webp" alt="7Z AI Video Guide Cover Dark" class="w-full h-full object-cover hidden dark:block transition-transform duration-500 group-hover:scale-105">
               <div class="absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap gap-1">
                 <span class="text-[10px] bg-emerald-950/90 text-emerald-200 border border-emerald-700 px-2 py-0.5 rounded font-mono">7ZOS · S01/S02/S03</span>
                 <span class="text-[10px] bg-emerald-950/90 text-emerald-200 border border-emerald-700 px-2 py-0.5 rounded font-mono">CapCut Assembly</span>
@@ -1429,8 +1429,8 @@
           class="profile-liquid-btn relative w-full flex items-center justify-between gap-3 sm:gap-4 px-3 sm:px-3.5 py-2.5 sm:py-3 rounded-full border border-sky-400/40 dark:border-white/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-azure text-left"
         >
           <!-- Exact-fit 7Z Artwork Behind Glass (Dual Light & Dark) -->
-          <img src="/marketplace/assets/company_profile_pill_bg_light.jpg" alt="" aria-hidden="true" class="profile-liquid-bg block dark:hidden">
-          <img src="/marketplace/assets/company_profile_pill_bg.jpg" alt="" aria-hidden="true" class="profile-liquid-bg hidden dark:block">
+          <img loading="lazy" decoding="async" src="/marketplace/assets/company_profile_pill_bg_light.webp" alt="" aria-hidden="true" class="profile-liquid-bg block dark:hidden">
+          <img loading="lazy" decoding="async" src="/marketplace/assets/company_profile_pill_bg.webp" alt="" aria-hidden="true" class="profile-liquid-bg hidden dark:block">
           
           <!-- Liquid Glass Lens Overlay -->
           <span class="profile-liquid-lens" aria-hidden="true"></span>
