@@ -81,7 +81,10 @@ export async function GET(req: Request) {
 export async function DELETE(req: Request) {
   try {
     const admin = await verifyAdminSession(req);
-    const actorId = admin?.email || "admin@7z-magic.com";
+    if (!admin) {
+      return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
+    }
+    const actorId = admin.email;
 
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id");

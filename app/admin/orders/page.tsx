@@ -10,7 +10,8 @@ import {
   RefreshCw,
   ExternalLink,
   ShieldCheck,
-  AlertCircle
+  AlertCircle,
+  Trash2
 } from "lucide-react";
 
 interface Order {
@@ -59,6 +60,33 @@ export default function OrdersPage() {
   useEffect(() => {
     fetchOrders();
   }, []);
+
+  const [pendingDeleteId, setPendingDeleteId] = useState<number | null>(null);
+
+  const handleDeleteOrder = async (orderId: number) => {
+    if (pendingDeleteId !== orderId) {
+      setPendingDeleteId(orderId);
+      return;
+    }
+    setPendingDeleteId(null);
+    setActionLoading(orderId);
+    try {
+      const res = await fetch(`/api/admin-v2/orders?id=${orderId}`, {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (data.ok) {
+        setOrders((prev) => prev.filter((o) => o.id !== orderId));
+        setToast({ type: "success", msg: `Order #${orderId} deleted.` });
+      } else {
+        setToast({ type: "error", msg: data.error || "Failed to delete order." });
+      }
+    } catch (err: any) {
+      setToast({ type: "error", msg: err?.message || "Failed to delete order." });
+    } finally {
+      setActionLoading(null);
+    }
+  };
 
   const handleAction = async (orderId: number, action: "approve" | "reject") => {
     if (!confirm(`Are you sure you want to ${action.toUpperCase()} order #${orderId}?`)) return;
@@ -269,6 +297,16 @@ export default function OrdersPage() {
                             <span>Reject</span>
                           </button>
                         )}
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteOrder(ord.id)}
+                          disabled={actionLoading === ord.id}
+                          className="btn btn-danger btn-sm"
+                          title={pendingDeleteId === ord.id ? "Click again to confirm delete" : "Delete Order"}
+                        >
+                          <Trash2 size={13} />
+                          <span>{pendingDeleteId === ord.id ? "Confirm?" : "Delete"}</span>
+                        </button>
                       </div>
                     </td>
                   </tr>

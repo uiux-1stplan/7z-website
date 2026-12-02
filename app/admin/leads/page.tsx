@@ -67,8 +67,15 @@ export default function LeadsPage() {
     fetchLeads();
   }, []);
 
+  const [pendingDelete, setPendingDelete] = useState<string | null>(null);
+
   const handleDelete = async (id: number, type: "lead" | "waitlist") => {
-    if (!confirm(`Delete this entry? It will be backed up in deleted_registrations.`)) return;
+    const key = `${type}:${id}`;
+    if (pendingDelete !== key) {
+      setPendingDelete(key);
+      return;
+    }
+    setPendingDelete(null);
 
     try {
       const res = await fetch(`/api/admin-v2/leads?id=${id}&type=${type}`, {

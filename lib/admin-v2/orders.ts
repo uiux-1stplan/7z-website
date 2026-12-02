@@ -208,3 +208,49 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: err.message }, { status: 400 });
   }
 }
+
+export async function DELETE(req: Request) {
+  try {
+    const admin = await verifyAdminSession(req);
+    if (!admin) {
+      return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
+    }
+
+    const { searchParams } = new URL(req.url);
+    const id = searchParams.get("id");
+    if (!id) {
+      return NextResponse.json({ ok: false, error: "Missing order id." }, { status: 400 });
+    }
+
+    const sql = getDb();
+    const rows = await sql`
+      SELECT id, registration_id, full_name, email, status
+      FROM course_registrations
+      WHERE id::text = ${id} OR registration_id::text = ${id}
+      LIMIT 1;
+    `;
+
+    if (rows.length === 0) {
+      return NextResponse.json({ ok: false, error: "Order not found." }, { status: 404 });
+    }
+
+    const target = rows[0];
+    await sql`
+      DELETE FROM course_registrations
+      WHERE id = ${target.id};
+    `;
+
+    await logAdminAction({
+      actor_id: admin.email,
+      action: "DELETE_ORDER",
+      target_table: "course_registrations",
+      target_id: String(target.id),
+      before_json: target,
+    });
+
+    return NextResponse.json({ ok: true, deletedId: target.id });
+  } catch (err) {
+    console.error("[admin-v2 orders DELETE error]:", err);
+    return NextResponse.json({ ok: false, error: "Failed to delete order." }, { status: 500 });
+  }
+}
