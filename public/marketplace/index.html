@@ -495,7 +495,7 @@
             
             <div class="md:col-span-6 space-y-4">
               <div class="flex items-center gap-2">
-                <span class="px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-600 dark:text-sky-400 text-xs font-bold flex items-center gap-1.5">
+                <span class="px-3 py-1 rounded-full bg-azure/10 border border-azure/30 text-sky-600 dark:text-sky-400 text-xs font-bold flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
                   <span data-i18n="badge_waitlist">Coming Soon · VIP Early Access</span>
                 </span>
@@ -532,6 +532,34 @@
 
             <!-- Dual-mode image switcher -->
             <div class="md:col-span-6">
+              <div class="launch-countdown-box fomo-countdown" data-countdown-target="2027-01-01T00:00:00+03:00">
+  <div class="fomo-header">
+    <span class="fomo-live-dot"></span>
+    <div class="fomo-headline" data-i18n="countdown_headline">عرض الإطلاق المبكر ينتهي في 1-1-2027</div>
+  </div>
+  <div class="fomo-grid">
+    <div class="fomo-tile">
+      <div class="cd-days fomo-num">--</div>
+      <div class="fomo-lbl" data-i18n="cd_days">يوم</div>
+    </div>
+    <div class="fomo-tile">
+      <div class="cd-hours fomo-num">--</div>
+      <div class="fomo-lbl" data-i18n="cd_hours">ساعة</div>
+    </div>
+    <div class="fomo-tile">
+      <div class="cd-mins fomo-num">--</div>
+      <div class="fomo-lbl" data-i18n="cd_mins">دقيقة</div>
+    </div>
+    <div class="fomo-tile-secs">
+      <div class="cd-secs fomo-num">--</div>
+      <div class="fomo-lbl" data-i18n="cd_secs">ثانية</div>
+    </div>
+  </div>
+  <div class="fomo-bar-wrap">
+    <div class="fomo-bar-track"><div class="fomo-bar-fill"></div></div>
+    <div class="fomo-alert-txt" data-i18n="fomo_alert">تنبيه: مقاعد الخصم الإضافي (10% سنوي / 30% شهري) تنفد سريعاً!</div>
+  </div>
+</div>
               <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-slate-100 dark:bg-slate-900 border border-black/10 dark:border-white/10 relative shadow-md">
                 <img 
                   src="/marketplace/assets/light_architect_ai.jpg" 
@@ -545,7 +573,7 @@
                 >
                 <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-xl text-white border border-white/10">
                   <span data-i18n="p1_status_tag">Architectural Intelligence</span>
-                  <span class="text-sky-400 font-bold" data-i18n="p1_discount_tag">50% Off Early Bird</span>
+                  <span class="text-sky-400 font-bold" data-i18n="p1_discount_tag">خصم إضافي 10% سنوي / 30% شهري</span>
                 </div>
               </div>
             </div>
@@ -556,10 +584,10 @@
           <div class="mt-6 pt-5 border-t border-black/5 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
             <div>
               <span class="text-[11px] text-slate-500 dark:text-slate-400 block" data-i18n="early_access_sub">Expected Launch Pricing</span>
-              <div class="flex items-center gap-2">
-                <span class="text-xs line-through text-slate-400" data-currency-original="199">$199</span>
-                <span class="text-base font-black text-emerald-600 dark:text-emerald-400"><span data-currency-price="99">$99</span> / month</span>
-                <span class="text-[11px] text-sky-500 font-medium" data-i18n="lifetime_perk">(Lifetime 50% for VIPs)</span>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span class="text-base font-black text-sky-400"><span data-currency-price="99">$99</span> <span data-i18n="per_month">/ شهر</span></span>
+                <span class="text-sm font-black text-emerald-500 dark:text-emerald-400"><span data-currency-price="500">$500</span> <span data-i18n="per_year">/ سنة</span></span>
+                <span class="text-[11px] text-sky-400 font-medium" data-i18n="early_bird_bonus">(خصم إضافي 10% سنوي / 30% شهري للحجز المبكر)</span>
               </div>
             </div>
 
@@ -575,12 +603,40 @@
         <div class="product-item bento-card rounded-3xl bg-white dark:bg-surface-dark border border-black/10 dark:border-white/10 p-5 sm:p-6 flex flex-col justify-between shadow-apple-light dark:shadow-apple-dark" data-category="agents" data-tags="editor video premiere davinci مونتير فيديو بريمير دافينشي youtube tiktok محتوى">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                <span data-i18n="badge_available">Available Now</span>
+              <span class="px-3 py-1 rounded-full bg-azure/10 border border-azure/30 text-azure text-xs font-bold flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-azure"></span>
+                <span data-i18n="badge_soon_vip">قريباً الإطلاق · حجز مبكر VIP</span>
               </span>
             </div>
 
+            <div class="launch-countdown-box fomo-countdown" data-countdown-target="2027-01-01T00:00:00+03:00">
+  <div class="fomo-header">
+    <span class="fomo-live-dot"></span>
+    <div class="fomo-headline" data-i18n="countdown_headline">عرض الإطلاق المبكر ينتهي في 1-1-2027</div>
+  </div>
+  <div class="fomo-grid">
+    <div class="fomo-tile">
+      <div class="cd-days fomo-num">--</div>
+      <div class="fomo-lbl" data-i18n="cd_days">يوم</div>
+    </div>
+    <div class="fomo-tile">
+      <div class="cd-hours fomo-num">--</div>
+      <div class="fomo-lbl" data-i18n="cd_hours">ساعة</div>
+    </div>
+    <div class="fomo-tile">
+      <div class="cd-mins fomo-num">--</div>
+      <div class="fomo-lbl" data-i18n="cd_mins">دقيقة</div>
+    </div>
+    <div class="fomo-tile-secs">
+      <div class="cd-secs fomo-num">--</div>
+      <div class="fomo-lbl" data-i18n="cd_secs">ثانية</div>
+    </div>
+  </div>
+  <div class="fomo-bar-wrap">
+    <div class="fomo-bar-track"><div class="fomo-bar-fill"></div></div>
+    <div class="fomo-alert-txt" data-i18n="fomo_alert">تنبيه: مقاعد الخصم الإضافي (10% سنوي / 30% شهري) تنفد سريعاً!</div>
+  </div>
+</div>
             <div class="aspect-video rounded-2xl overflow-hidden mb-4 border border-black/10 dark:border-white/10 relative bg-slate-100 dark:bg-slate-900">
               <img src="/marketplace/assets/light_editor_ai.jpg" alt="Video Editor AI Light" class="w-full h-full object-cover block dark:hidden">
               <img src="/marketplace/assets/dark_editor_ai.jpg" alt="Video Editor AI Dark" class="w-full h-full object-cover hidden dark:block">
@@ -597,13 +653,18 @@
             </p>
           </div>
 
-          <div class="pt-4 border-t border-black/5 dark:border-white/10 flex items-center justify-between mt-2">
+          <div class="pt-4 border-t border-black/5 dark:border-white/10 flex flex-col gap-3 mt-2">
             <div>
-              <span class="text-[11px] text-slate-500 dark:text-slate-400 block" data-i18n="plan_monthly">Monthly Subscription</span>
-              <span class="text-sm font-black text-slate-950 dark:text-white"><span data-currency-price="49">$49</span> / mo</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 block" data-i18n="early_access_sub">عرض الإطلاق المبكر</span>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span class="text-sm font-black text-sky-400"><span data-currency-price="49">$49</span> <span data-i18n="per_month">/ شهر</span></span>
+                <span class="text-sm font-black text-emerald-500 dark:text-emerald-400"><span data-currency-price="132">$132</span> <span data-i18n="per_year">/ سنة</span></span>
+              </div>
+              <span class="text-[10px] text-sky-400 font-medium block mt-0.5" data-i18n="early_bird_bonus">خصم إضافي 10% سنوي / 30% شهري للحجز المبكر</span>
             </div>
-            <button data-open-product="agent-editor" data-product-title="Smart Video Editor AI Assistant" data-product-price="49" class="px-4 py-2 rounded-full bg-black/5 dark:bg-white/10 hover:bg-azure hover:text-white dark:hover:bg-azure text-slate-900 dark:text-white font-bold text-xs transition">
-              <span data-i18n="btn_demo">Try Live Demo</span> <span class="inline-block transform rtl:rotate-180">&rarr;</span>
+            <button data-open-waitlist="agent-editor" data-waitlist-title="المونتير الذكي لصناع المحتوى (Video Editor AI)" class="w-full px-4 py-2.5 rounded-full bg-azure hover:bg-azure-dark text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2">
+              <span data-i18n="btn_early_reserve">حجز مبكر قبل الإطلاق</span>
+              <span class="inline-block transform rtl:rotate-180">&rarr;</span>
             </button>
           </div>
         </div>
