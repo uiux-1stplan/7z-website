@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private-access/
+Disallow: /api/
+Disallow: /view/
+Disallow: /student-access/
+Disallow: /checkout/
+Disallow: /course-registration/
+Disallow: /marketplace/*/registration/
+Disallow: /marketplace/*/payment/
+
+Sitemap: https://nexus.7z-magic.com/sitemap.xml
