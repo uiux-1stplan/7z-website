@@ -1065,3 +1065,7 @@ html:not(.dark) .shimmer-toast-close {
   color: #f87171;
   text-align: center;
 }
+
+/* CLS prevention: reserve emblem space without fixed blanket heights */
+.nexus-emblem--header { min-height: 36px; display: inline-flex; align-items: center; }
+.nexus-emblem--hero { min-height: 64px; display: flex; align-items: center; justify-content: center; }
