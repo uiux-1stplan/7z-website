@@ -65,11 +65,9 @@ function AdminLayoutInner({
         method: "POST",
         credentials: "include",
       }).catch(() => {});
-      await signOut({ redirectUrl: "/admin/sign-in" });
-    } catch {
-      window.location.assign("/admin/sign-in");
+      await signOut({ redirectUrl: "/admin/sign-in" }).catch(() => {});
     } finally {
-      setSigningOut(false);
+      window.location.assign("/admin/sign-in");
     }
   };
   const [theme, setTheme] = useState<"dark" | "light">("dark");
@@ -189,19 +187,7 @@ function AdminLayoutInner({
                 title="Sign Out"
                 onClick={handleSignOut}
                 disabled={signingOut}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "4px",
-                  padding: "4px 8px",
-                  borderRadius: "6px",
-                  border: "1px solid var(--admin-border)",
-                  backgroundColor: "transparent",
-                  color: "var(--admin-text-muted)",
-                  cursor: signingOut ? "wait" : "pointer",
-                  fontSize: "11px",
-                  fontWeight: 600
-                }}
+                className="admin-signout-btn"
               >
                 <LogOut size={13} />
                 <span>{signingOut ? "Signing Out..." : "Sign Out"}</span>
