@@ -20,7 +20,7 @@ import {
   Lock,
   LogOut
 } from "lucide-react";
-import { ClerkProvider, UserButton, SignOutButton, useUser } from "@clerk/nextjs";
+import { ClerkProvider, UserButton, useClerk, useUser } from "@clerk/nextjs";
 
 const NAV_ITEMS = [
   { href: "/admin", label: "01. Overview", icon: LayoutDashboard },
@@ -54,6 +54,24 @@ function AdminLayoutInner({
 }) {
   const pathname = usePathname();
   const { user, isLoaded } = useUser();
+  const { signOut } = useClerk();
+  const [signingOut, setSigningOut] = useState(false);
+
+  const handleSignOut = async () => {
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      await fetch("/api/private-auth/admin-logout", {
+        method: "POST",
+        credentials: "include",
+      }).catch(() => {});
+      await signOut({ redirectUrl: "/admin/sign-in" });
+    } catch {
+      window.location.assign("/admin/sign-in");
+    } finally {
+      setSigningOut(false);
+    }
+  };
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [mounted, setMounted] = useState(false);
 
@@ -165,29 +183,29 @@ function AdminLayoutInner({
                   {String((user?.publicMetadata as Record<string, unknown> | undefined)?.role || "SUPER ADMIN")}
                 </span>
               </div>
-              <UserButton afterSignOutUrl="/" />
-              <SignOutButton redirectUrl="/">
-                <button
-                  type="button"
-                  title="Sign Out"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "4px",
-                    padding: "4px 8px",
-                    borderRadius: "6px",
-                    border: "1px solid var(--admin-border)",
-                    backgroundColor: "transparent",
-                    color: "var(--admin-text-muted)",
-                    cursor: "pointer",
-                    fontSize: "11px",
-                    fontWeight: 600
-                  }}
-                >
-                  <LogOut size={13} />
-                  <span>Sign Out</span>
-                </button>
-              </SignOutButton>
+              <UserButton afterSignOutUrl="/admin/sign-in" />
+              <button
+                type="button"
+                title="Sign Out"
+                onClick={handleSignOut}
+                disabled={signingOut}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "4px",
+                  padding: "4px 8px",
+                  borderRadius: "6px",
+                  border: "1px solid var(--admin-border)",
+                  backgroundColor: "transparent",
+                  color: "var(--admin-text-muted)",
+                  cursor: signingOut ? "wait" : "pointer",
+                  fontSize: "11px",
+                  fontWeight: 600
+                }}
+              >
+                <LogOut size={13} />
+                <span>{signingOut ? "Signing Out..." : "Sign Out"}</span>
+              </button>
             </div>
           </div>
         </header>
