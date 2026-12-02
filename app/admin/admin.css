@@ -570,11 +570,19 @@ body.admin-body {
 .admin-signin-shell {
   min-height: 100vh;
   background-color: #090A0C;
+  background-image: radial-gradient(circle at 50% 22%, rgba(37, 99, 235, 0.16), transparent 58%);
   color: #F8FAFC;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
+}
+
+.admin-signin-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 4px;
 }
 
 .admin-signin-card {
