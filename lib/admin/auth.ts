@@ -15,12 +15,12 @@ const AUTHORIZED_ADMIN_EMAILS = new Set([
 
 export async function verifyAdminSession(req?: Request): Promise<AdminUser | null> {
   try {
-    // 1. Check custom bearer/admin token or development bypass if applicable
+    // 1. Check bearer token against CLERK_SECRET_KEY only (no hardcoded fallback)
     if (req) {
       const authHeader = req.headers.get("authorization");
       if (authHeader && authHeader.startsWith("Bearer ")) {
         const token = authHeader.substring(7).trim();
-        if (token === process.env.CLERK_SECRET_KEY || token === "7z-admin-master-key") {
+        if (process.env.CLERK_SECRET_KEY && token === process.env.CLERK_SECRET_KEY) {
           return {
             id: "system-master",
             email: "creative@7z-magic.com",
@@ -66,19 +66,6 @@ export async function verifyAdminSession(req?: Request): Promise<AdminUser | nul
       }
     } catch (clerkErr) {
       // In SSR or testing contexts where Clerk middleware isn't present
-    }
-
-    // 3. For preview testing with secure cookie or preview environment
-    if (req) {
-      const cookieHeader = req.headers.get("cookie") || "";
-      if (cookieHeader.includes("__7z_admin_session=authenticated")) {
-        return {
-          id: "preview-admin",
-          email: "creative@7z-magic.com",
-          name: "7Z Magic Admin Preview",
-          role: "admin"
-        };
-      }
     }
 
     return null;

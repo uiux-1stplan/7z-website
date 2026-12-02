@@ -566,3 +566,60 @@ body.admin-body {
   cursor: wait;
   opacity: 0.7;
 }
+
+.admin-signin-shell {
+  min-height: 100vh;
+  background-color: #090A0C;
+  color: #F8FAFC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.admin-signin-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: #0F1218;
+  border: 1px solid #1E293B;
+  border-radius: 16px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.admin-signin-brand {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-signin-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background-color: rgba(37, 99, 235, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #38BDF8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.admin-signin-brand h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.admin-signin-brand p {
+  margin: 0;
+  font-size: 13px;
+  color: #94A3B8;
+}
