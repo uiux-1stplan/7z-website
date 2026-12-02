@@ -1,3 +1,12 @@
+@font-face { font-family: 'Lama Sans'; src: url('/assets/fonts/lama-sans/LamaSans-Light.ttf') format('truetype'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lama Sans'; src: url('/assets/fonts/lama-sans/LamaSans-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lama Sans'; src: url('/assets/fonts/lama-sans/LamaSans-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lama Sans'; src: url('/assets/fonts/lama-sans/LamaSans-SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lama Sans'; src: url('/assets/fonts/lama-sans/LamaSans-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lama Sans'; src: url('/assets/fonts/lama-sans/LamaSans-ExtraBold.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lama Sans'; src: url('/assets/fonts/lama-sans/LamaSans-Black.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: swap; }
+html, body, h1, h2, h3, h4, h5, h6, button, input, select, textarea, [dir="rtl"], [dir="ltr"] { font-family: 'Lama Sans', sans-serif !important; }
+.fomo-num, code, pre, .font-mono { font-family: 'JetBrains Mono', monospace !important; }
 html, body {
   overflow-x: hidden;
   max-width: 100%;
@@ -1065,3 +1074,7 @@ html:not(.dark) .shimmer-toast-close {
   color: #f87171;
   text-align: center;
 }
+
+/* CLS prevention: reserve emblem space without fixed blanket heights */
+.nexus-emblem--header { min-height: 36px; display: inline-flex; align-items: center; }
+.nexus-emblem--hero { min-height: 64px; display: flex; align-items: center; justify-content: center; }
