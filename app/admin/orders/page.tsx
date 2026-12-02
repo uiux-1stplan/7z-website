@@ -75,11 +75,12 @@ export default function OrdersPage() {
         method: "DELETE",
       });
       const data = await res.json();
-      if (data.ok) {
+      if (res.ok && data.ok) {
         setOrders((prev) => prev.filter((o) => o.id !== orderId));
         setToast({ type: "success", msg: `Order #${orderId} deleted.` });
+        await fetchOrders();
       } else {
-        setToast({ type: "error", msg: data.error || "Failed to delete order." });
+        setToast({ type: "error", msg: data.error || `Failed to delete order (HTTP ${res.status}).` });
       }
     } catch (err: any) {
       setToast({ type: "error", msg: err?.message || "Failed to delete order." });
