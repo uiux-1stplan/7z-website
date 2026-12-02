@@ -636,3 +636,9 @@ body.admin-body {
 .admin-signin-shell .cl-dividerRow {
   display: none;
 }
+
+.admin-signin-shell .cl-footerAction,
+.admin-signin-shell .cl-footerActionLink,
+.admin-signin-shell [data-localization-key^="signIn.start.action"] {
+  display: none !important;
+}
