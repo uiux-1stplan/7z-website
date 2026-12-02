@@ -106,7 +106,45 @@ html[data-z7-core] .ws-browser__viewport {
   border:1px solid rgba(255,255,255,.10); border-top:0; border-radius:0 0 18px 18px;
   background:#020408; box-shadow:inset 0 0 20px rgba(0,0,0,.7);
 }
-html[data-z7-core] .ws-browser__viewport video,html[data-z7-core] .ws-phone__viewport video { width:100%; height:100%; object-fit:cover; object-position:top center; background:#020408; }
+html[data-z7-core] .ws-browser__viewport video,html[data-z7-core] .ws-phone__viewport video { width:100%; height:100%; object-fit:contain; object-position:center center; background:#020408; transition:opacity .2s ease; }
+html[data-z7-core] .ws-browser__viewport.is-loading video,html[data-z7-core] .ws-phone__viewport.is-loading video { opacity:0; }
+html[data-z7-core] .ws-playback-btn { appearance:none; border:1px solid rgba(255,255,255,.16); background:rgba(12,17,25,.78); color:inherit; border-radius:999px; padding:.45rem .9rem; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; transition:border-color .2s ease, background-color .2s ease; }
+html[data-z7-core] .ws-playback-btn:hover, html[data-z7-core] .ws-playback-btn:focus-visible { border-color:#2E7FD1; background:rgba(46,127,209,.18); outline:none; }
+html[data-z7-core] .ws-project { transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1); }
+html[data-z7-core] .ws-project[data-ws-active="false"] { opacity:.46; transform:translateY(16px) scale(.988); }
+html[data-z7-core] .ws-project[data-ws-active="true"] { opacity:1; transform:translateY(0) scale(1); }
+@media (prefers-reduced-motion: reduce) {
+  html[data-z7-core] .ws-project { transition:none; }
+  html[data-z7-core] .ws-project[data-ws-active="false"] { opacity:1; transform:none; }
+}
+html[data-z7-core] .ws-reel__chapters { display:flex; flex-wrap:wrap; gap:.65rem; margin-bottom:1.5rem; }
+html[data-z7-core] .ws-reel__chapters [data-reel-chapter] { appearance:none; border:1px solid rgba(255,255,255,.14); background:rgba(12,17,25,.65); color:inherit; border-radius:999px; padding:.5rem 1.05rem; font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; display:inline-flex; align-items:center; gap:.45rem; transition:border-color .25s ease, background-color .25s ease, transform .2s ease; }
+html[data-z7-core] .ws-reel__chapters [data-reel-chapter] span { opacity:.6; font-family:monospace; }
+html[data-z7-core] .ws-reel__chapters [data-reel-chapter][aria-selected="true"] { border-color:#2E7FD1; background:rgba(46,127,209,.22); }
+html[data-z7-core] .ws-reel__chapters [data-reel-chapter]:focus-visible { outline:2px solid #2E7FD1; outline-offset:2px; }
+html[data-z7-core] .ws-reel .ws-stage { transition: opacity .32s ease, transform .32s ease, background .55s ease, border-color .55s ease, box-shadow .55s ease; }
+html[data-z7-core] .ws-reel.is-switching .ws-stage { opacity:.25; transform:translateY(6px); }
+html[data-z7-core] .ws-reel[data-active-chapter="ercan"] .ws-stage {
+  background: radial-gradient(circle at 50% 45%, rgba(196,164,120,.16), rgba(10,12,16,.94) 72%);
+  border-color: rgba(196,164,120,.28);
+  box-shadow: 0 24px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(196,164,120,.14);
+}
+html[data-z7-core] .ws-reel[data-active-chapter="elcon"] .ws-stage {
+  background: radial-gradient(circle at 50% 45%, rgba(46,127,209,.20), rgba(8,12,18,.94) 72%);
+  border-color: rgba(46,127,209,.32);
+  box-shadow: 0 24px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(107,168,229,.16);
+}
+html[data-z7-core] .ws-reel[data-active-chapter="scmc"] .ws-stage {
+  background: radial-gradient(circle at 50% 45%, rgba(45,168,156,.18), rgba(8,14,16,.94) 72%);
+  border-color: rgba(45,168,156,.30);
+  box-shadow: 0 24px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(45,168,156,.15);
+}
+@media (max-width: 1024px) {
+  html[data-z7-core] .ws-reel [data-web-view="duo"] { display:none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-z7-core] .ws-reel .ws-stage { transition:none; }
+}
 html[data-z7-core] .ws-device-caption { display:block; margin-top:10px; color:rgba(243,247,255,.78); font-size:7px; letter-spacing:.15em; text-align:right; text-shadow:0 1px 8px rgba(0,0,0,.42); }
 
 /* Obsidian Phone Mockup */
