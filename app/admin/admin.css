@@ -631,3 +631,8 @@ body.admin-body {
   font-size: 13px;
   color: #94A3B8;
 }
+
+.admin-signin-shell .cl-socialButtonsRoot,
+.admin-signin-shell .cl-dividerRow {
+  display: none;
+}

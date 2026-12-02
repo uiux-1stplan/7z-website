@@ -37,8 +37,9 @@ export default function AdminSignInPage() {
                 card: "shadow-none border-0 bg-transparent p-0",
                 headerTitle: "hidden",
                 headerSubtitle: "hidden",
-                socialButtonsBlockButton:
-                  "bg-[#111827] border border-white/10 text-white hover:bg-[#1e293b]",
+                socialButtonsRoot: "hidden",
+                socialButtonsBlockButton: "hidden",
+                dividerRow: "hidden",
                 formButtonPrimary:
                   "bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold",
                 footerAction: "hidden",
