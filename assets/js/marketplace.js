@@ -741,6 +741,9 @@
     currentLang = lang === "en" ? "en" : "ar";
     document.documentElement.lang = currentLang;
     document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+    document.title = currentLang === "ar"
+      ? "أكاديمية ومتجر 7Z NEXUS | أنظمة ووكلاء الذكاء الاصطناعي"
+      : "7Z NEXUS | AI Systems, Agents & Academy";
     if (persist) {
       try {
         localStorage.setItem("z7-lang", currentLang);

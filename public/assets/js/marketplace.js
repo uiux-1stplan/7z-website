@@ -741,6 +741,9 @@
     currentLang = lang === "en" ? "en" : "ar";
     document.documentElement.lang = currentLang;
     document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+    document.title = currentLang === "ar"
+      ? "أكاديمية ومتجر 7Z NEXUS | أنظمة ووكلاء الذكاء الاصطناعي"
+      : "7Z NEXUS | AI Systems, Agents & Academy";
     if (persist) {
       try {
         localStorage.setItem("z7-lang", currentLang);
@@ -2042,4 +2045,28 @@
     setInterval(tick, 1000);
   }
   initLaunchCountdowns();
+})();
+
+// Deferred Hero Video Loader (respects prefers-reduced-motion and active theme)
+(function initDeferredHeroVideo() {
+  function loadActiveHeroVideo() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const isDark = document.documentElement.classList.contains('dark');
+    const targetTheme = isDark ? 'dark' : 'light';
+    const video = document.querySelector(`video[data-hero-video="${targetTheme}"]`);
+    if (!video) return;
+    const source = video.querySelector('source[data-src]');
+    if (source && !source.getAttribute('src')) {
+      source.setAttribute('src', source.getAttribute('data-src'));
+      video.load();
+    }
+    video.play().catch(() => {});
+  }
+  if (document.readyState === 'complete') {
+    setTimeout(loadActiveHeroVideo, 150);
+  } else {
+    window.addEventListener('load', () => setTimeout(loadActiveHeroVideo, 150), { once: true });
+  }
+  const observer = new MutationObserver(() => loadActiveHeroVideo());
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 })();
