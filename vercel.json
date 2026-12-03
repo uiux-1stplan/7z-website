@@ -8,6 +8,28 @@
       "has": [
         {
           "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "https://nexus.7z-magic.com/",
+      "permanent": true
+    },
+    {
+      "source": "/marketplace/",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "https://nexus.7z-magic.com/",
+      "permanent": true
+    },
+    {
+      "source": "/marketplace",
+      "has": [
+        {
+          "type": "host",
           "value": "7z-magic.com"
         }
       ],
@@ -589,26 +611,6 @@
     },
     {
       "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/marketplace/index.html"
-    },
-    {
-      "source": "/marketplace",
-      "has": [
-        {
-          "type": "host",
-          "value": "nexus.7z-magic.com"
-        }
-      ],
-      "destination": "/marketplace/index.html"
-    },
-    {
-      "source": "/marketplace/",
       "has": [
         {
           "type": "host",
