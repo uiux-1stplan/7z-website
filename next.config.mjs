@@ -95,6 +95,36 @@ const nextConfig = {
         has: [{ type: "host", value: "nexus.7z-magic.com" }],
         destination: "/marketplace/cinematic-filmmaking-with-ai/:path*",
       },
+      {
+        source: "/content-creation-monetization",
+        has: [{ type: "host", value: "nexus.7z-magic.com" }],
+        destination: "/marketplace/content-creation-monetization/index.html",
+      },
+      {
+        source: "/content-creation-monetization/:path*",
+        has: [{ type: "host", value: "nexus.7z-magic.com" }],
+        destination: "/marketplace/content-creation-monetization/:path*",
+      },
+      {
+        source: "/ai-web-platforms",
+        has: [{ type: "host", value: "nexus.7z-magic.com" }],
+        destination: "/marketplace/ai-web-platforms/index.html",
+      },
+      {
+        source: "/ai-web-platforms/:path*",
+        has: [{ type: "host", value: "nexus.7z-magic.com" }],
+        destination: "/marketplace/ai-web-platforms/:path*",
+      },
+      {
+        source: "/ai-foundations-bundle",
+        has: [{ type: "host", value: "nexus.7z-magic.com" }],
+        destination: "/marketplace/ai-foundations-bundle/index.html",
+      },
+      {
+        source: "/ai-foundations-bundle/:path*",
+        has: [{ type: "host", value: "nexus.7z-magic.com" }],
+        destination: "/marketplace/ai-foundations-bundle/:path*",
+      },
       // b) https://nexus.7z-magic.com/student-access -> Student Academy Portal
       {
         source: "/student-access",

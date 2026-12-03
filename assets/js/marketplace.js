@@ -61,17 +61,20 @@
     "course-content": {
       id: "course-content",
       priceUsd: 129,
+      detailUrl: "/content-creation-monetization",
       whopUrl: WHOP_URLS.storeMain
     },
     "course-web": {
       id: "course-web",
       priceUsd: 159,
+      detailUrl: "/ai-web-platforms",
       whopUrl: WHOP_URLS.storeMain
     },
     "course-foundations": {
       id: "course-foundations",
       priceUsd: 35,
       bundleManualDelivery: true,
+      detailUrl: "/ai-foundations-bundle",
       whopUrl: WHOP_URLS.storeMain
     },
     "agent-editor": {
@@ -485,7 +488,7 @@
       vip_seats: "مقاعد محدودة للمسجلين",
       btn_waitlist_action: "احجز مقعدك بالخصم ←",
       course_fee: "رسوم التسجيل والاستثمار",
-      btn_details_enroll: "التسجيل والدفع الآن ←",
+      btn_details_enroll: "التسجيل والدفع الآن",
       btn_full_syllabus: "المنهج الكامل",
       bundle_all: "الحزمة المتكاملة",
       btn_whop_buy: "شراء فوري من منصة Whop ←",

@@ -688,6 +688,96 @@
       "destination": "/marketplace/cinematic-filmmaking-with-ai/:path*"
     },
     {
+      "source": "/content-creation-monetization",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/content-creation-monetization/index.html"
+    },
+    {
+      "source": "/content-creation-monetization/",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/content-creation-monetization/index.html"
+    },
+    {
+      "source": "/content-creation-monetization/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/content-creation-monetization/:path*"
+    },
+    {
+      "source": "/ai-web-platforms",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/ai-web-platforms/index.html"
+    },
+    {
+      "source": "/ai-web-platforms/",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/ai-web-platforms/index.html"
+    },
+    {
+      "source": "/ai-web-platforms/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/ai-web-platforms/:path*"
+    },
+    {
+      "source": "/ai-foundations-bundle",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/ai-foundations-bundle/index.html"
+    },
+    {
+      "source": "/ai-foundations-bundle/",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/ai-foundations-bundle/index.html"
+    },
+    {
+      "source": "/ai-foundations-bundle/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/ai-foundations-bundle/:path*"
+    },
+    {
       "source": "/student-access",
       "has": [
         {
