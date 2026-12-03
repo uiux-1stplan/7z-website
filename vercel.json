@@ -635,7 +635,7 @@
           "value": "nexus.7z-magic.com"
         }
       ],
-      "destination": "/marketplace/ai-for-engineers/index.html"
+      "destination": "/marketplace/ai-for-engineers"
     },
     {
       "source": "/ai-for-engineers/",
@@ -645,7 +645,7 @@
           "value": "nexus.7z-magic.com"
         }
       ],
-      "destination": "/marketplace/ai-for-engineers/index.html"
+      "destination": "/marketplace/ai-for-engineers"
     },
     {
       "source": "/ai-for-engineers/:path*",
@@ -665,7 +665,7 @@
           "value": "nexus.7z-magic.com"
         }
       ],
-      "destination": "/marketplace/cinematic-filmmaking-with-ai/index.html"
+      "destination": "/marketplace/cinematic-filmmaking-with-ai"
     },
     {
       "source": "/cinematic-filmmaking-with-ai/",
@@ -675,7 +675,7 @@
           "value": "nexus.7z-magic.com"
         }
       ],
-      "destination": "/marketplace/cinematic-filmmaking-with-ai/index.html"
+      "destination": "/marketplace/cinematic-filmmaking-with-ai"
     },
     {
       "source": "/cinematic-filmmaking-with-ai/:path*",
@@ -695,7 +695,7 @@
           "value": "nexus.7z-magic.com"
         }
       ],
-      "destination": "/marketplace/content-creation-monetization/index.html"
+      "destination": "/marketplace/content-creation-monetization"
     },
     {
       "source": "/content-creation-monetization/",
@@ -705,7 +705,7 @@
           "value": "nexus.7z-magic.com"
         }
       ],
-      "destination": "/marketplace/content-creation-monetization/index.html"
+      "destination": "/marketplace/content-creation-monetization"
     },
     {
       "source": "/content-creation-monetization/:path*",
@@ -725,7 +725,7 @@
           "value": "nexus.7z-magic.com"
         }
       ],
-      "destination": "/marketplace/ai-web-platforms/index.html"
+      "destination": "/marketplace/ai-web-platforms"
     },
     {
       "source": "/ai-web-platforms/",
@@ -735,7 +735,7 @@
           "value": "nexus.7z-magic.com"
         }
       ],
-      "destination": "/marketplace/ai-web-platforms/index.html"
+      "destination": "/marketplace/ai-web-platforms"
     },
     {
       "source": "/ai-web-platforms/:path*",
@@ -755,7 +755,7 @@
           "value": "nexus.7z-magic.com"
         }
       ],
-      "destination": "/marketplace/ai-foundations-bundle/index.html"
+      "destination": "/marketplace/ai-foundations-bundle"
     },
     {
       "source": "/ai-foundations-bundle/",
@@ -765,7 +765,7 @@
           "value": "nexus.7z-magic.com"
         }
       ],
-      "destination": "/marketplace/ai-foundations-bundle/index.html"
+      "destination": "/marketplace/ai-foundations-bundle"
     },
     {
       "source": "/ai-foundations-bundle/:path*",

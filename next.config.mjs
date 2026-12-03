@@ -78,7 +78,7 @@ const nextConfig = {
       {
         source: "/ai-for-engineers",
         has: [{ type: "host", value: "nexus.7z-magic.com" }],
-        destination: "/marketplace/ai-for-engineers/index.html",
+        destination: "/marketplace/ai-for-engineers",
       },
       {
         source: "/ai-for-engineers/:path*",
@@ -88,7 +88,7 @@ const nextConfig = {
       {
         source: "/cinematic-filmmaking-with-ai",
         has: [{ type: "host", value: "nexus.7z-magic.com" }],
-        destination: "/marketplace/cinematic-filmmaking-with-ai/index.html",
+        destination: "/marketplace/cinematic-filmmaking-with-ai",
       },
       {
         source: "/cinematic-filmmaking-with-ai/:path*",
@@ -98,7 +98,7 @@ const nextConfig = {
       {
         source: "/content-creation-monetization",
         has: [{ type: "host", value: "nexus.7z-magic.com" }],
-        destination: "/marketplace/content-creation-monetization/index.html",
+        destination: "/marketplace/content-creation-monetization",
       },
       {
         source: "/content-creation-monetization/:path*",
@@ -108,7 +108,7 @@ const nextConfig = {
       {
         source: "/ai-web-platforms",
         has: [{ type: "host", value: "nexus.7z-magic.com" }],
-        destination: "/marketplace/ai-web-platforms/index.html",
+        destination: "/marketplace/ai-web-platforms",
       },
       {
         source: "/ai-web-platforms/:path*",
@@ -118,7 +118,7 @@ const nextConfig = {
       {
         source: "/ai-foundations-bundle",
         has: [{ type: "host", value: "nexus.7z-magic.com" }],
-        destination: "/marketplace/ai-foundations-bundle/index.html",
+        destination: "/marketplace/ai-foundations-bundle",
       },
       {
         source: "/ai-foundations-bundle/:path*",
