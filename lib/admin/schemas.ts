@@ -57,6 +57,8 @@ export const LessonSchema = z.object({
   lessonOrder: z.coerce.number().int().min(1).default(1),
   titleAr: z.string().min(1),
   titleEn: z.string().min(1),
+  descriptionEn: z.string().optional().default(""),
+  descriptionAr: z.string().optional().default(""),
   summary: z.string().optional().default(""),
   sourceType: z.enum(["youtube", "gdrive"]),
   sourceId: z.string().min(1),

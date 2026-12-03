@@ -137,6 +137,8 @@ export async function POST(req: Request) {
           lesson_order = ${validated.lessonOrder},
           title_ar = ${validated.titleAr},
           title_en = ${validated.titleEn},
+          description_en = ${validated.descriptionEn},
+          description_ar = ${validated.descriptionAr},
           summary = ${validated.summary},
           source_type = ${validated.sourceType},
           source_id = ${validated.sourceId},
@@ -161,11 +163,11 @@ export async function POST(req: Request) {
       const res = await sql`
         INSERT INTO academy_lessons (
           course_id, module_order, module_title, lesson_order,
-          title_ar, title_en, summary, source_type, source_id,
+          title_ar, title_en, description_en, description_ar, summary, source_type, source_id,
           duration_label, resources_json, captions_json, is_free_preview
         ) VALUES (
           ${validated.courseId}, ${validated.moduleOrder}, ${validated.moduleTitle}, ${validated.lessonOrder},
-          ${validated.titleAr}, ${validated.titleEn}, ${validated.summary}, ${validated.sourceType}, ${validated.sourceId},
+          ${validated.titleAr}, ${validated.titleEn}, ${validated.descriptionEn}, ${validated.descriptionAr}, ${validated.summary}, ${validated.sourceType}, ${validated.sourceId},
           ${validated.durationLabel}, ${JSON.stringify(validated.resourcesJson)}::jsonb, ${JSON.stringify(validated.captionsJson)}::jsonb, ${validated.isFreePreview}
         )
         RETURNING id;

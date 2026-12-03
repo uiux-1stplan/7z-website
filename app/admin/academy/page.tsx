@@ -49,6 +49,8 @@ interface Lesson {
   lesson_order: number;
   title_en: string;
   title_ar: string;
+  description_en?: string;
+  description_ar?: string;
   summary: string;
   source_type: "youtube" | "gdrive";
   source_id: string;
@@ -89,6 +91,8 @@ export default function AcademyBuilderPage() {
     lessonOrder: number;
     titleEn: string;
     titleAr: string;
+    descriptionEn: string;
+    descriptionAr: string;
     summary: string;
     sourceType: "youtube" | "gdrive";
     sourceId: string;
@@ -168,6 +172,8 @@ export default function AcademyBuilderPage() {
             lessonOrder: Number(editingLesson.lessonOrder),
             titleEn: editingLesson.titleEn,
             titleAr: editingLesson.titleAr,
+            descriptionEn: editingLesson.descriptionEn,
+            descriptionAr: editingLesson.descriptionAr,
             summary: editingLesson.summary,
             sourceType: editingLesson.sourceType,
             sourceId,
@@ -443,6 +449,8 @@ export default function AcademyBuilderPage() {
                         lessonOrder: mod.lessons.length + 1,
                         titleEn: "",
                         titleAr: "",
+                        descriptionEn: "",
+                        descriptionAr: "",
                         summary: "",
                         sourceType: "youtube",
                         sourceId: "",
@@ -482,6 +490,11 @@ export default function AcademyBuilderPage() {
                             <div style={{ fontSize: "11px", color: "var(--admin-text-dim)" }} dir="rtl">
                               {lsn.title_ar}
                             </div>
+                            {(lsn.description_en || lsn.description_ar) && (
+                              <div style={{ fontSize: "11px", color: "var(--tech-cyan)", marginTop: "3px" }}>
+                                Caption: {(lsn.description_en || lsn.description_ar || "").slice(0, 60)}
+                              </div>
+                            )}
                           </td>
                           <td>
                             <span className="badge badge-tech-blue">
@@ -519,6 +532,8 @@ export default function AcademyBuilderPage() {
                                     lessonOrder: lsn.lesson_order,
                                     titleEn: lsn.title_en,
                                     titleAr: lsn.title_ar,
+                                    descriptionEn: lsn.description_en || "",
+                                    descriptionAr: lsn.description_ar || "",
                                     summary: lsn.summary || "",
                                     sourceType: lsn.source_type,
                                     sourceId: lsn.source_id,
@@ -812,6 +827,31 @@ export default function AcademyBuilderPage() {
                     </button>
                   </div>
                 ))}
+              </div>
+
+              {/* Bilingual Lesson Caption / Description */}
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginTop: "14px" }}>
+                <div className="form-group">
+                  <label className="form-label">LESSON CAPTION / DESCRIPTION (ENGLISH)</label>
+                  <textarea
+                    className="form-input"
+                    rows={3}
+                    value={editingLesson.descriptionEn}
+                    onChange={(e) => setEditingLesson({ ...editingLesson, descriptionEn: e.target.value })}
+                    placeholder="Optional lesson caption or summary in English..."
+                  />
+                </div>
+                <div className="form-group">
+                  <label className="form-label">LESSON CAPTION / DESCRIPTION (ARABIC)</label>
+                  <textarea
+                    className="form-input"
+                    rows={3}
+                    dir="rtl"
+                    value={editingLesson.descriptionAr}
+                    onChange={(e) => setEditingLesson({ ...editingLesson, descriptionAr: e.target.value })}
+                    placeholder="وصف أو تعليق اختياري للدرس بالعربية..."
+                  />
+                </div>
               </div>
 
               {/* Free Preview Toggle */}

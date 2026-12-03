@@ -558,10 +558,13 @@
       completeBtn.textContent = isCompleted ? t("lesson_completed_badge") : t("mark_completed");
     }
 
-    // Lesson Notes & Summary
+    // Lesson Notes & Summary (prefer bilingual description_ar / description_en, fallback to summary)
     const notesEl = $("#classroom-notes-pane");
     if (notesEl) {
-      notesEl.textContent = lesson.summary || (isAr ? "لا توجد ملاحظات إضافية لهذا الدرس." : "No additional notes for this lesson.");
+      const caption = isAr
+        ? (lesson.description_ar || lesson.description_en || lesson.summary)
+        : (lesson.description_en || lesson.description_ar || lesson.summary);
+      notesEl.textContent = caption || (isAr ? "لا توجد ملاحظات إضافية لهذا الدرس." : "No additional notes for this lesson.");
     }
 
     // Setup CC Tracks Menu
