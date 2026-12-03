@@ -65,6 +65,7 @@ export default function AcademyBuilderPage() {
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [selectedCourseId, setSelectedCourseId] = useState<string>("");
   const [loading, setLoading] = useState(true);
+  const [confirmDeleteCourseId, setConfirmDeleteCourseId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; msg: string } | null>(null);
 
   // Course Modal State (Create / Edit / Archive)
@@ -239,9 +240,8 @@ export default function AcademyBuilderPage() {
     }
   };
 
-  const handleDeleteCourse = async (id: string, title: string) => {
-    if (!confirm(`Are you sure you want to delete course '${title}'? This action is protected and cannot be undone.`)) return;
-
+  const handleDeleteCourse = async (id: string) => {
+    setConfirmDeleteCourseId(null);
     try {
       const res = await fetch(`/api/admin-v2/academy?courseId=${encodeURIComponent(id)}`, {
         method: "DELETE"
@@ -413,13 +413,32 @@ export default function AcademyBuilderPage() {
               <Edit2 size={13} />
               <span>Edit Course</span>
             </button>
-            <button
-              onClick={() => handleDeleteCourse(currentCourse.id, currentCourse.title_en)}
-              className="btn btn-danger btn-sm"
-              title="Delete Course (Blocked if student enrollments exist)"
-            >
-              <Trash2 size={13} />
-            </button>
+            {confirmDeleteCourseId === currentCourse.id ? (
+              <div style={{ display: "inline-flex", gap: "6px" }}>
+                <button
+                  onClick={() => handleDeleteCourse(currentCourse.id)}
+                  className="btn btn-danger btn-sm"
+                  title="Confirm Delete Course"
+                >
+                  Confirm?
+                </button>
+                <button
+                  onClick={() => setConfirmDeleteCourseId(null)}
+                  className="btn btn-secondary btn-sm"
+                  title="Cancel Delete"
+                >
+                  Cancel
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={() => setConfirmDeleteCourseId(currentCourse.id)}
+                className="btn btn-danger btn-sm"
+                title="Delete Course (Blocked if student enrollments exist)"
+              >
+                <Trash2 size={13} />
+              </button>
+            )}
           </div>
         )}
       </div>
