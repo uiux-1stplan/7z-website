@@ -394,17 +394,32 @@ export async function POST(req: Request) {
     // --- ACTION 5: GRANT / UPDATE FILE PERMISSION ---
     if (action === "grant-file") {
       const validated = ClientFilePermissionSchema.parse(body.data);
+      const [grantor] = await sql`
+        SELECT clerk_user_id
+        FROM portal_users
+        WHERE clerk_user_id = ${admin!.id} OR LOWER(email) = ${admin!.email.toLowerCase()}
+        LIMIT 1;
+      `;
+      const grantedBy = grantor?.clerk_user_id || null;
       await sql`
         INSERT INTO portal_client_file_permissions (
           client_key, file_id, can_view, can_download, granted_by, created_at, updated_at
         ) VALUES (
-          ${validated.clientKey}, ${validated.fileId}, ${validated.canView}, ${validated.canDownload}, ${actorId}, NOW(), NOW()
+          ${validated.clientKey}, ${validated.fileId}, ${validated.canView}, ${validated.canDownload}, ${grantedBy}, NOW(), NOW()
         )
         ON CONFLICT (client_key, file_id) DO UPDATE 
           SET can_view = EXCLUDED.can_view, can_download = EXCLUDED.can_download, updated_at = NOW();
       `;
 
-      return NextResponse.json({ ok: true, message: "File permission updated." });
+      await logAdminAction({
+        actor_id: actorId,
+        action: "GRANT_PORTAL_FILE_ACCESS",
+        target_table: "portal_client_file_permissions",
+        target_id: `${validated.clientKey}:${validated.fileId}`,
+        after_json: { clientKey: validated.clientKey, fileId: validated.fileId, canView: validated.canView, canDownload: validated.canDownload }
+      });
+
+      return NextResponse.json({ ok: true, message: "File access granted to client." });
     }
 
     // --- ACTION 6: REVOKE FILE PERMISSION ---
@@ -418,6 +433,14 @@ export async function POST(req: Request) {
         DELETE FROM portal_client_file_permissions
         WHERE client_key = ${clientKey} AND file_id = ${fileId};
       `;
+
+      await logAdminAction({
+        actor_id: actorId,
+        action: "REVOKE_PORTAL_FILE_ACCESS",
+        target_table: "portal_client_file_permissions",
+        target_id: `${clientKey}:${fileId}`,
+        before_json: { clientKey, fileId }
+      });
 
       return NextResponse.json({ ok: true, message: "File access revoked from client." });
     }

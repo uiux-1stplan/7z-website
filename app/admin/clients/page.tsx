@@ -112,6 +112,8 @@ export default function ClientsPage() {
   const [editClientForm, setEditClientForm] = useState({ displayName: "", company: "", password: "", status: "active" });
 
   const [permissionsModalClient, setPermissionsModalClient] = useState<PortalClient | null>(null);
+  const [permissionPending, setPermissionPending] = useState<Map<string, "grant" | "revoke">>(new Map());
+  const [permissionFeedback, setPermissionFeedback] = useState<{ type: "success" | "error"; msg: string } | null>(null);
 
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
   const [uploadForm, setUploadForm] = useState({ file: null as File | null, description: "", clientKey: "" });
@@ -369,33 +371,59 @@ export default function ClientsPage() {
   };
 
   const handleTogglePermission = async (clientKey: string, fileId: string, currentGranted: boolean) => {
+    const accessKey = `${clientKey}:${fileId}`;
+    if (permissionPending.has(accessKey)) return;
+
+    const previousPermissions = permissions;
+    setPermissionPending((current) => new Map(current).set(accessKey, currentGranted ? "revoke" : "grant"));
+    setPermissionFeedback(null);
+    setPermissions((current) => {
+      const withoutTarget = current.filter((permission) => !(permission.client_key === clientKey && permission.file_id === fileId));
+      return currentGranted
+        ? withoutTarget
+        : [...withoutTarget, { client_key: clientKey, file_id: fileId, can_view: true, can_download: true, created_at: new Date().toISOString() }];
+    });
+
     try {
       if (currentGranted) {
-        // Revoke
         const res = await fetch("/api/admin-v2/clients", {
           method: "POST",
+          credentials: "include",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             action: "revoke-file",
             data: { clientKey, fileId }
           })
         });
-        await readApiResponse(res);
+        const data = await readApiResponse<{ ok: boolean; message?: string; error?: string }>(res);
+        if (!data.ok) throw new Error(data.error || "Could not revoke file access.");
+        setPermissionFeedback({ type: "success", msg: data.message || "File access revoked." });
       } else {
-        // Grant
         const res = await fetch("/api/admin-v2/clients", {
           method: "POST",
+          credentials: "include",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             action: "grant-file",
             data: { clientKey, fileId, canView: true, canDownload: true }
           })
         });
-        await readApiResponse(res);
+        const data = await readApiResponse<{ ok: boolean; message?: string; error?: string }>(res);
+        if (!data.ok) throw new Error(data.error || "Could not grant file access.");
+        setPermissionFeedback({ type: "success", msg: data.message || "File access granted." });
       }
       await fetchAllData();
     } catch (err: any) {
-      console.error(err);
+      setPermissions(previousPermissions);
+      const message = err instanceof Error ? err.message : "Could not update file access.";
+      setPermissionFeedback({ type: "error", msg: message });
+      setFeedback({ type: "error", msg: message });
+    } finally {
+      setPermissionPending((current) => {
+        const next = new Map(current);
+        next.delete(accessKey);
+        return next;
+      });
     }
   };
 
@@ -615,7 +643,7 @@ export default function ClientsPage() {
               <tbody>
                 {clients.map((c) => {
                   const clientSessions = sessions.find((s) => s.client_key === c.client_key);
-                  const clientPerms = permissions.filter((p) => p.client_key === c.client_key);
+                  const clientPerms = permissions.filter((p) => p.client_key === c.client_key && p.can_view);
                   return (
                     <tr key={c.client_key}>
                       <td>
@@ -1067,8 +1095,10 @@ export default function ClientsPage() {
               ) : (
                 files.map((f) => {
                   const hasAccess = permissions.some(
-                    (p) => p.client_key === permissionsModalClient.client_key && p.file_id === f.id
+                    (p) => p.client_key === permissionsModalClient.client_key && p.file_id === f.id && p.can_view
                   );
+                  const accessKey = `${permissionsModalClient.client_key}:${f.id}`;
+                  const permissionAction = permissionPending.get(accessKey);
                   return (
                     <div
                       key={f.id}
@@ -1092,15 +1122,28 @@ export default function ClientsPage() {
                         type="button"
                         onClick={() => handleTogglePermission(permissionsModalClient.client_key, f.id, hasAccess)}
                         className={`btn btn-sm ${hasAccess ? "btn-primary" : "btn-secondary"}`}
+                        disabled={Boolean(permissionAction)}
+                        aria-pressed={hasAccess}
+                        aria-label={permissionAction ? (permissionAction === "revoke" ? "Revoking file access" : "Granting file access") : (hasAccess ? "Revoke Access — currently Granted" : "Grant Access")}
                         style={{ fontSize: "11px", padding: "4px 10px" }}
                       >
-                        {hasAccess ? "Granted ✓" : "Grant Access"}
+                        {permissionAction ? (permissionAction === "revoke" ? "Revoking…" : "Granting…") : (hasAccess ? "Revoke Access" : "Grant Access")}
                       </button>
                     </div>
                   );
                 })
               )}
             </div>
+
+            {permissionFeedback && (
+              <div
+                role={permissionFeedback.type === "error" ? "alert" : "status"}
+                className={`vault-access-feedback vault-access-feedback-${permissionFeedback.type}`}
+              >
+                {permissionFeedback.type === "error" ? <AlertCircle size={15} /> : <CheckCircle size={15} />}
+                <span>{permissionFeedback.msg}</span>
+              </div>
+            )}
 
             <div className="modal-footer" style={{ marginTop: "16px" }}>
               <button type="button" onClick={() => setPermissionsModalClient(null)} className="btn btn-primary btn-sm">

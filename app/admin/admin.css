@@ -418,6 +418,26 @@ body.admin-body {
   border-radius: 6px;
 }
 
+.vault-access-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.vault-access-feedback-success {
+  color: var(--status-success);
+  background: var(--status-success-bg);
+}
+
+.vault-access-feedback-error {
+  color: var(--status-danger);
+  background: var(--status-danger-bg);
+}
+
 /* Forms */
 .form-group {
   margin-bottom: 20px;
