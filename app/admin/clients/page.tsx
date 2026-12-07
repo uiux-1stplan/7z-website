@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { upload } from "@vercel/blob/client";
 import {
   Briefcase,
   Plus,
@@ -78,6 +79,21 @@ interface ClientProject {
   notes?: string;
 }
 
+async function readApiResponse<T = any>(res: Response): Promise<T> {
+  const text = await res.text();
+  let data: T;
+  try {
+    data = (text ? JSON.parse(text) : {}) as T;
+  } catch {
+    const isHtml = /^\s*(<!doctype html|<html)/i.test(text);
+    throw new Error(isHtml || !text ? `Server returned a non-JSON response (${res.status}).` : text.slice(0, 240));
+  }
+  if (!res.ok) {
+    throw new Error((data as any)?.error || (data as any)?.message || `Request failed (${res.status}).`);
+  }
+  return data;
+}
+
 export default function ClientsPage() {
   const [activeTab, setActiveTab] = useState<"accounts" | "vault" | "initiatives">("accounts");
   const [clients, setClients] = useState<PortalClient[]>([]);
@@ -98,8 +114,9 @@ export default function ClientsPage() {
   const [permissionsModalClient, setPermissionsModalClient] = useState<PortalClient | null>(null);
 
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
-  const [uploadForm, setUploadForm] = useState({ originalName: "", fileBase64: "", contentType: "application/pdf", description: "", clientKey: "" });
+  const [uploadForm, setUploadForm] = useState({ file: null as File | null, description: "", clientKey: "" });
   const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
 
   const [editingProject, setEditingProject] = useState<Partial<ClientProject> | null>(null);
 
@@ -107,7 +124,7 @@ export default function ClientsPage() {
     setLoading(true);
     try {
       const res = await fetch("/api/admin-v2/clients");
-      const data = await res.json();
+      const data = await readApiResponse(res);
       if (data.ok) {
         setClients(data.clients || []);
         setFiles(data.files || []);
@@ -152,7 +169,7 @@ export default function ClientsPage() {
           }
         })
       });
-      const data = await res.json();
+      const data = await readApiResponse(res);
       if (data.ok) {
         setFeedback({ type: "success", msg: data.message });
         setCreateClientOpen(false);
@@ -185,7 +202,7 @@ export default function ClientsPage() {
           }
         })
       });
-      const data = await res.json();
+      const data = await readApiResponse(res);
       if (data.ok) {
         setFeedback({ type: "success", msg: data.message });
         setEditingClient(null);
@@ -217,7 +234,7 @@ export default function ClientsPage() {
           }
         })
       });
-      const data = await res.json();
+      const data = await readApiResponse(res);
       if (data.ok) {
         setFeedback({ type: "success", msg: data.message });
         await fetchAllData();
@@ -241,7 +258,7 @@ export default function ClientsPage() {
           clientKey
         })
       });
-      const data = await res.json();
+      const data = await readApiResponse(res);
       if (data.ok) {
         setFeedback({ type: "success", msg: data.message });
         await fetchAllData();
@@ -260,7 +277,7 @@ export default function ClientsPage() {
       const res = await fetch(`/api/admin-v2/clients?clientKey=${encodeURIComponent(clientKey)}`, {
         method: "DELETE"
       });
-      const data = await res.json();
+      const data = await readApiResponse(res);
       if (data.ok) {
         setFeedback({ type: "success", msg: data.message });
         await fetchAllData();
@@ -276,57 +293,40 @@ export default function ClientsPage() {
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = reader.result as string;
-      const base64 = result.split(",")[1];
-      setUploadForm({
-        ...uploadForm,
-        originalName: file.name,
-        contentType: file.type || "application/octet-stream",
-        fileBase64: base64
-      });
-    };
-    reader.readAsDataURL(file);
+    setUploadForm((current) => ({ ...current, file }));
   };
 
   const handleUploadDeliverable = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!uploadForm.fileBase64) {
+    if (!uploadForm.file) {
       setFeedback({ type: "error", msg: "Please select a file to upload." });
       return;
     }
 
     setUploading(true);
+    setUploadProgress(0);
     try {
-      const res = await fetch("/api/admin-v2/clients", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "upload-file",
-          data: {
-            originalName: uploadForm.originalName,
-            fileBase64: uploadForm.fileBase64,
-            contentType: uploadForm.contentType,
-            description: uploadForm.description,
-            clientKey: uploadForm.clientKey || null
-          }
-        })
+      const file = uploadForm.file;
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      await upload(`portal/${Date.now()}-${safeName}`, file, {
+        access: "private",
+        handleUploadUrl: "/api/admin-v2/clients",
+        clientPayload: JSON.stringify({
+          originalName: file.name,
+          title: uploadForm.description,
+          clientKey: uploadForm.clientKey
+        }),
+        onUploadProgress: ({ percentage }) => setUploadProgress(Math.round(percentage))
       });
-      const data = await res.json();
-      if (data.ok) {
-        setFeedback({ type: "success", msg: data.message });
-        setUploadModalOpen(false);
-        setUploadForm({ originalName: "", fileBase64: "", contentType: "application/pdf", description: "", clientKey: "" });
-        await fetchAllData();
-      } else {
-        setFeedback({ type: "error", msg: data.error });
-      }
+      setFeedback({ type: "success", msg: `File '${file.name}' uploaded to vault successfully.` });
+      setUploadModalOpen(false);
+      setUploadForm({ file: null, description: "", clientKey: "" });
+      await fetchAllData();
     } catch (err: any) {
       setFeedback({ type: "error", msg: err.message });
     } finally {
       setUploading(false);
+      setUploadProgress(0);
     }
   };
 
@@ -337,7 +337,7 @@ export default function ClientsPage() {
       const res = await fetch(`/api/admin-v2/clients?fileId=${encodeURIComponent(fileId)}`, {
         method: "DELETE"
       });
-      const data = await res.json();
+      const data = await readApiResponse(res);
       if (data.ok) {
         setFeedback({ type: "success", msg: data.message });
         await fetchAllData();
@@ -353,7 +353,7 @@ export default function ClientsPage() {
     try {
       if (currentGranted) {
         // Revoke
-        await fetch("/api/admin-v2/clients", {
+        const res = await fetch("/api/admin-v2/clients", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -361,9 +361,10 @@ export default function ClientsPage() {
             data: { clientKey, fileId }
           })
         });
+        await readApiResponse(res);
       } else {
         // Grant
-        await fetch("/api/admin-v2/clients", {
+        const res = await fetch("/api/admin-v2/clients", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -371,6 +372,7 @@ export default function ClientsPage() {
             data: { clientKey, fileId, canView: true, canDownload: true }
           })
         });
+        await readApiResponse(res);
       }
       await fetchAllData();
     } catch (err: any) {
@@ -389,7 +391,7 @@ export default function ClientsPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "project", data: editingProject })
       });
-      const data = await res.json();
+      const data = await readApiResponse(res);
       if (data.ok) {
         setFeedback({ type: "success", msg: data.message });
         setEditingProject(null);
@@ -409,7 +411,7 @@ export default function ClientsPage() {
       const res = await fetch(`/api/admin-v2/clients?projectId=${encodeURIComponent(id)}`, {
         method: "DELETE"
       });
-      const data = await res.json();
+      const data = await readApiResponse(res);
       if (data.ok) {
         setFeedback({ type: "success", msg: data.message });
         await fetchAllData();
@@ -976,6 +978,9 @@ export default function ClientsPage() {
                   onChange={handleFileSelect}
                   required
                 />
+                {uploadForm.file && <small>{uploadForm.file.name} · {formatSize(uploadForm.file.size)}</small>}
+                {uploading && <progress className="upload-progress" max={100} value={uploadProgress}>{uploadProgress}%</progress>}
+                {uploading && <small>{uploadProgress}% uploaded</small>}
               </div>
 
               <div className="form-group">

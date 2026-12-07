@@ -5,11 +5,11 @@ import { logAdminAction } from "@/lib/admin/audit";
 import {
   ClientProjectSchema,
   ClientAccountSchema,
-  ClientFilePermissionSchema,
-  ClientFileUploadSchema
+  ClientFilePermissionSchema
 } from "@/lib/admin/schemas";
 import { hashPortalPassword, normalizeClientId } from "@/lib/portal-client-auth.mjs";
-import { put, del } from "@vercel/blob";
+import { del, head } from "@vercel/blob";
+import { handleUpload } from "@vercel/blob/client";
 import crypto from "node:crypto";
 
 export const dynamic = "force-dynamic";
@@ -32,7 +32,7 @@ export async function GET(req: Request) {
 
     // 2. Real Private Access vault deliverables in @vercel/blob
     const files = await sql`
-      SELECT id, blob_pathname, original_name, content_type, size_bytes, description, is_active, created_at
+      SELECT id, blob_pathname, blob_url, title, original_name, content_type, size_bytes, description, is_active, created_at
       FROM portal_files
       ORDER BY created_at DESC;
     `;
@@ -72,9 +72,86 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
-    const admin = await verifyAdminSession(req);
-    const actorId = admin?.email || "admin@7z-magic.com";
-    const body = await req.json();
+    const requestBody = await req.clone().json().catch(() => null);
+    const isBlobCallback = requestBody?.type === "blob.upload-completed";
+    const admin = isBlobCallback ? null : await verifyAdminSession(req);
+    if (!isBlobCallback && !admin) {
+      return NextResponse.json({ ok: false, error: "Unauthorized." }, { status: 401 });
+    }
+    const actorId = admin?.email || "";
+
+    // Vercel Blob's browser upload handshake shares this existing route.
+    if (requestBody?.type === "blob.generate-client-token") {
+      const token = process.env.BLOB_READ_WRITE_TOKEN;
+      if (!token) {
+        return NextResponse.json({ ok: false, error: "BLOB_READ_WRITE_TOKEN not configured." }, { status: 500 });
+      }
+
+      const response = await handleUpload({
+        body: requestBody,
+        request: req,
+        onBeforeGenerateToken: async (pathname, clientPayload) => {
+          if (!pathname.startsWith("portal/") || pathname.includes("..") || pathname.includes("\\")) {
+            throw new Error("Invalid private file pathname.");
+          }
+          const metadata = JSON.parse(clientPayload || "{}");
+          if (typeof metadata.originalName !== "string" || !metadata.originalName.trim()) {
+            throw new Error("A file name is required.");
+          }
+          return {
+            addRandomSuffix: true,
+            maximumSizeInBytes: 5 * 1024 * 1024 * 1024,
+            callbackUrl: new URL(req.url).origin + "/api/admin-v2/clients",
+            tokenPayload: JSON.stringify({
+              originalName: metadata.originalName.slice(0, 500),
+              title: typeof metadata.title === "string" ? metadata.title.slice(0, 1000) : "",
+              clientKey: typeof metadata.clientKey === "string" ? metadata.clientKey : "",
+              actorId
+            })
+          };
+        },
+        onUploadCompleted: async ({ blob, tokenPayload }) => {
+          const metadata = JSON.parse(tokenPayload || "{}");
+          const blobMetadata = await head(blob.pathname, { token: process.env.BLOB_READ_WRITE_TOKEN });
+          const sql = getDb();
+          const [newFile] = await sql`
+            INSERT INTO portal_files (
+              blob_pathname, blob_url, title, original_name, content_type, size_bytes, description, uploaded_by, is_active
+            ) VALUES (
+              ${blob.pathname}, ${blob.url}, ${metadata.title || metadata.originalName}, ${metadata.originalName},
+              ${blob.contentType || "application/octet-stream"}, ${blobMetadata.size}, ${metadata.title || null}, ${metadata.actorId}, TRUE
+            )
+            RETURNING id, blob_pathname, original_name, content_type, size_bytes, description, is_active, created_at;
+          `;
+
+          if (metadata.clientKey) {
+            await sql`
+              INSERT INTO portal_client_file_permissions (
+                client_key, file_id, can_view, can_download, granted_by, created_at, updated_at
+              ) VALUES (
+                ${metadata.clientKey}, ${newFile.id}, TRUE, TRUE, ${metadata.actorId}, NOW(), NOW()
+              )
+              ON CONFLICT (client_key, file_id) DO UPDATE
+                SET can_view = TRUE, can_download = TRUE, updated_at = NOW();
+            `;
+          }
+
+          await logAdminAction({
+            actor_id: metadata.actorId,
+            action: "UPLOAD_PORTAL_FILE",
+            target_table: "portal_files",
+            target_id: newFile.id,
+            after_json: { originalName: metadata.originalName, title: metadata.title, clientKey: metadata.clientKey || null, url: blob.url, pathname: blob.pathname, size: blobMetadata.size, contentType: blob.contentType }
+          });
+        }
+      });
+      return NextResponse.json(response);
+    }
+
+    const body = requestBody;
+    if (!body || typeof body !== "object") {
+      return NextResponse.json({ ok: false, error: "Invalid JSON request." }, { status: 400 });
+    }
     const action = body.action || "project";
     const sql = getDb();
 
@@ -201,63 +278,6 @@ export async function POST(req: Request) {
       return NextResponse.json({
         ok: true,
         message: "All active sessions for this client have been revoked immediately."
-      });
-    }
-
-    // --- ACTION 4: UPLOAD DELIVERABLE FILE TO @VERCEL/BLOB ---
-    if (action === "upload-file") {
-      const validated = ClientFileUploadSchema.parse(body.data);
-      const token = process.env.BLOB_READ_WRITE_TOKEN;
-      if (!token) {
-        return NextResponse.json({ ok: false, error: "BLOB_READ_WRITE_TOKEN not configured." }, { status: 500 });
-      }
-
-      const buffer = Buffer.from(validated.fileBase64, "base64");
-      const safeName = validated.originalName.replace(/[^a-zA-Z0-9._-]/g, "_");
-      const pathname = `portal/${Date.now()}-${safeName}`;
-
-      const blob = await put(pathname, buffer, {
-        access: "public",
-        contentType: validated.contentType,
-        addRandomSuffix: true,
-        token
-      });
-
-      const [newFile] = await sql`
-        INSERT INTO portal_files (
-          blob_pathname, original_name, content_type, size_bytes, description, uploaded_by, is_active
-        ) VALUES (
-          ${blob.pathname}, ${validated.originalName}, ${validated.contentType},
-          ${buffer.length}, ${validated.description || null}, ${actorId}, TRUE
-        )
-        RETURNING id, blob_pathname, original_name, content_type, size_bytes, description, is_active, created_at;
-      `;
-
-      // If clientKey specified, assign immediately
-      if (validated.clientKey) {
-        await sql`
-          INSERT INTO portal_client_file_permissions (
-            client_key, file_id, can_view, can_download, granted_by, created_at, updated_at
-          ) VALUES (
-            ${validated.clientKey}, ${newFile.id}, TRUE, TRUE, ${actorId}, NOW(), NOW()
-          )
-          ON CONFLICT (client_key, file_id) DO UPDATE 
-            SET can_view = TRUE, can_download = TRUE, updated_at = NOW();
-        `;
-      }
-
-      await logAdminAction({
-        actor_id: actorId,
-        action: "UPLOAD_PORTAL_FILE",
-        target_table: "portal_files",
-        target_id: newFile.id,
-        after_json: { originalName: validated.originalName, clientKey: validated.clientKey }
-      });
-
-      return NextResponse.json({
-        ok: true,
-        message: `File '${validated.originalName}' uploaded to vault successfully.`,
-        file: newFile
       });
     }
 

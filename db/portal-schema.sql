@@ -25,6 +25,8 @@ CREATE TABLE IF NOT EXISTS portal_files (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
     blob_pathname TEXT NOT NULL UNIQUE,
+    blob_url TEXT,
+    title TEXT,
     original_name TEXT NOT NULL,
     content_type TEXT,
     size_bytes BIGINT NOT NULL DEFAULT 0,
@@ -39,6 +41,9 @@ CREATE TABLE IF NOT EXISTS portal_files (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE portal_files ADD COLUMN IF NOT EXISTS blob_url TEXT;
+ALTER TABLE portal_files ADD COLUMN IF NOT EXISTS title TEXT;
 
 CREATE INDEX IF NOT EXISTS portal_files_created_at_idx
 ON portal_files (created_at DESC);
