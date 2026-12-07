@@ -8,16 +8,129 @@ import {
   ClientFilePermissionSchema
 } from "@/lib/admin/schemas";
 import { hashPortalPassword, normalizeClientId } from "@/lib/portal-client-auth.mjs";
-import { del, head } from "@vercel/blob";
+import { del, head, list } from "@vercel/blob";
 import { handleUpload } from "@vercel/blob/client";
 import crypto from "node:crypto";
 
 export const dynamic = "force-dynamic";
 
+async function saveUploadedDeliverable(input: {
+  pathname: string;
+  url: string;
+  filename: string;
+  title?: string;
+  clientKey?: string | null;
+  actorId: string;
+  actorEmail: string;
+}) {
+  if (!input.pathname.startsWith("portal/") || input.pathname.includes("..") || input.pathname.includes("\\")) {
+    throw new Error("Invalid private file pathname.");
+  }
+  if (!input.filename.trim() || input.filename.length > 500) {
+    throw new Error("Invalid deliverable filename.");
+  }
+
+  const blob = await head(input.pathname, { token: process.env.BLOB_READ_WRITE_TOKEN });
+  if (blob.url !== input.url || !blob.url.includes(".private.blob.vercel-storage.com")) {
+    throw new Error("Uploaded Blob URL did not match the stored file.");
+  }
+
+  const sql = getDb();
+  const [portalUser] = await sql`SELECT clerk_user_id FROM portal_users WHERE clerk_user_id = ${input.actorId} LIMIT 1;`;
+  const portalUserId = portalUser?.clerk_user_id || null;
+  const [file] = await sql`
+    INSERT INTO portal_files (
+      blob_pathname, blob_url, title, original_name, content_type, size_bytes, description, uploaded_by, is_active
+    ) VALUES (
+      ${blob.pathname}, ${blob.url}, ${input.title?.trim() || input.filename}, ${input.filename},
+      ${blob.contentType || "application/octet-stream"}, ${blob.size}, ${input.title?.trim() || null}, ${portalUserId}, TRUE
+    )
+    ON CONFLICT (blob_pathname) DO UPDATE SET
+      blob_url = EXCLUDED.blob_url,
+      title = EXCLUDED.title,
+      original_name = EXCLUDED.original_name,
+      content_type = EXCLUDED.content_type,
+      size_bytes = EXCLUDED.size_bytes,
+      description = EXCLUDED.description,
+      is_active = TRUE,
+      updated_at = NOW()
+    RETURNING id, blob_pathname, blob_url, title, original_name, content_type, size_bytes, description, is_active, created_at;
+  `;
+
+  if (input.clientKey) {
+    await sql`
+      INSERT INTO portal_client_file_permissions (
+        client_key, file_id, can_view, can_download, granted_by, created_at, updated_at
+      ) VALUES (
+        ${input.clientKey}, ${file.id}, TRUE, TRUE, ${portalUserId}, NOW(), NOW()
+      )
+      ON CONFLICT (client_key, file_id) DO UPDATE
+        SET can_view = TRUE, can_download = TRUE, updated_at = NOW();
+    `;
+  }
+
+  await logAdminAction({
+    actor_id: input.actorEmail,
+    action: "UPLOAD_PORTAL_FILE",
+    target_table: "portal_files",
+    target_id: file.id,
+    after_json: { originalName: input.filename, title: input.title || null, clientKey: input.clientKey || null, url: blob.url, pathname: blob.pathname, size: blob.size, contentType: blob.contentType }
+  });
+
+  return file;
+}
+
+async function syncUnregisteredPortalBlobs(actorId: string, actorEmail: string) {
+  const sql = getDb();
+  const storedRows = await sql`SELECT blob_pathname FROM portal_files;`;
+  const storedPaths = new Set(storedRows.map((row: { blob_pathname: string }) => row.blob_pathname));
+  let cursor: string | undefined;
+
+  do {
+    const page = await list({ prefix: "portal/", token: process.env.BLOB_READ_WRITE_TOKEN, ...(cursor ? { cursor } : {}) });
+    for (const listedBlob of page.blobs) {
+      if (storedPaths.has(listedBlob.pathname)) continue;
+      const blob = await head(listedBlob.pathname, { token: process.env.BLOB_READ_WRITE_TOKEN });
+      if (!blob.url.includes(".private.blob.vercel-storage.com")) continue;
+
+      const basename = listedBlob.pathname.split("/").pop() || "deliverable";
+      const originalName = basename
+        .replace(/^\d+-/, "")
+        .replace(/-[A-Za-z0-9]{20,}(?=\.[^.]+$)/, "")
+        .replaceAll("_", " ");
+      const [portalUser] = await sql`SELECT clerk_user_id FROM portal_users WHERE clerk_user_id = ${actorId} LIMIT 1;`;
+      const [file] = await sql`
+        INSERT INTO portal_files (
+          blob_pathname, blob_url, title, original_name, content_type, size_bytes, uploaded_by, is_active
+        ) VALUES (
+          ${blob.pathname}, ${blob.url}, ${originalName}, ${originalName}, ${blob.contentType}, ${blob.size}, ${portalUser?.clerk_user_id || null}, TRUE
+        )
+        ON CONFLICT (blob_pathname) DO NOTHING
+        RETURNING id;
+      `;
+      storedPaths.add(blob.pathname);
+      if (file) {
+        await logAdminAction({
+          actor_id: actorEmail,
+          action: "SYNC_PORTAL_FILE_FROM_BLOB",
+          target_table: "portal_files",
+          target_id: file.id,
+          after_json: { originalName, pathname: blob.pathname, size: blob.size, contentType: blob.contentType }
+        });
+      }
+    }
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+}
+
 export async function GET(req: Request) {
   try {
-    await verifyAdminSession(req);
+    const admin = await verifyAdminSession(req);
+    if (!admin) {
+      return NextResponse.json({ ok: false, error: "Unauthorized." }, { status: 401 });
+    }
     const sql = getDb();
+    await syncUnregisteredPortalBlobs(admin.id, admin.email);
 
     // 1. Real Private Access client accounts
     const clients = await sql`
@@ -79,6 +192,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: false, error: "Unauthorized." }, { status: 401 });
     }
     const actorId = admin?.email || "";
+    const actorUserId = admin?.id || "";
 
     // Vercel Blob's browser upload handshake shares this existing route.
     if (requestBody?.type === "blob.generate-client-token") {
@@ -106,42 +220,21 @@ export async function POST(req: Request) {
               originalName: metadata.originalName.slice(0, 500),
               title: typeof metadata.title === "string" ? metadata.title.slice(0, 1000) : "",
               clientKey: typeof metadata.clientKey === "string" ? metadata.clientKey : "",
-              actorId
+              actorId: actorUserId,
+              actorEmail: admin!.email
             })
           };
         },
         onUploadCompleted: async ({ blob, tokenPayload }) => {
           const metadata = JSON.parse(tokenPayload || "{}");
-          const blobMetadata = await head(blob.pathname, { token: process.env.BLOB_READ_WRITE_TOKEN });
-          const sql = getDb();
-          const [newFile] = await sql`
-            INSERT INTO portal_files (
-              blob_pathname, blob_url, title, original_name, content_type, size_bytes, description, uploaded_by, is_active
-            ) VALUES (
-              ${blob.pathname}, ${blob.url}, ${metadata.title || metadata.originalName}, ${metadata.originalName},
-              ${blob.contentType || "application/octet-stream"}, ${blobMetadata.size}, ${metadata.title || null}, ${metadata.actorId}, TRUE
-            )
-            RETURNING id, blob_pathname, original_name, content_type, size_bytes, description, is_active, created_at;
-          `;
-
-          if (metadata.clientKey) {
-            await sql`
-              INSERT INTO portal_client_file_permissions (
-                client_key, file_id, can_view, can_download, granted_by, created_at, updated_at
-              ) VALUES (
-                ${metadata.clientKey}, ${newFile.id}, TRUE, TRUE, ${metadata.actorId}, NOW(), NOW()
-              )
-              ON CONFLICT (client_key, file_id) DO UPDATE
-                SET can_view = TRUE, can_download = TRUE, updated_at = NOW();
-            `;
-          }
-
-          await logAdminAction({
-            actor_id: metadata.actorId,
-            action: "UPLOAD_PORTAL_FILE",
-            target_table: "portal_files",
-            target_id: newFile.id,
-            after_json: { originalName: metadata.originalName, title: metadata.title, clientKey: metadata.clientKey || null, url: blob.url, pathname: blob.pathname, size: blobMetadata.size, contentType: blob.contentType }
+          await saveUploadedDeliverable({
+            pathname: blob.pathname,
+            url: blob.url,
+            filename: metadata.originalName,
+            title: metadata.title,
+            clientKey: metadata.clientKey || null,
+            actorId: metadata.actorId,
+            actorEmail: metadata.actorEmail || ""
           });
         }
       });
@@ -154,6 +247,23 @@ export async function POST(req: Request) {
     }
     const action = body.action || "project";
     const sql = getDb();
+
+    if (action === "finalize_upload") {
+      const { url, pathname, filename, title, clientKey } = body;
+      if (typeof url !== "string" || typeof pathname !== "string" || typeof filename !== "string") {
+        return NextResponse.json({ ok: false, error: "Missing uploaded file metadata." }, { status: 400 });
+      }
+      const file = await saveUploadedDeliverable({
+        url,
+        pathname,
+        filename,
+        title: typeof title === "string" ? title : "",
+        clientKey: typeof clientKey === "string" && clientKey ? clientKey : null,
+        actorId: admin!.id,
+        actorEmail: admin!.email
+      });
+      return NextResponse.json({ ok: true, file });
+    }
 
     // --- ACTION 1: CREATE CLIENT ACCOUNT ---
     if (action === "create-client") {

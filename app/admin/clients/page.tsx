@@ -308,7 +308,7 @@ export default function ClientsPage() {
     try {
       const file = uploadForm.file;
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      await upload(`portal/${Date.now()}-${safeName}`, file, {
+      const blob = await upload(`portal/${Date.now()}-${safeName}`, file, {
         access: "private",
         handleUploadUrl: "/api/admin-v2/clients",
         clientPayload: JSON.stringify({
@@ -318,6 +318,25 @@ export default function ClientsPage() {
         }),
         onUploadProgress: ({ percentage }) => setUploadProgress(Math.round(percentage))
       });
+      const finalizeRes = await fetch("/api/admin-v2/clients", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "finalize_upload",
+          url: blob.url,
+          pathname: blob.pathname,
+          filename: file.name,
+          size: file.size,
+          contentType: file.type || "application/octet-stream",
+          title: uploadForm.description,
+          clientKey: uploadForm.clientKey || null
+        })
+      });
+      const finalizeData = await readApiResponse<{ ok: boolean; error?: string }>(finalizeRes);
+      if (!finalizeData.ok) {
+        throw new Error(finalizeData.error || "The upload completed, but the deliverable could not be saved to the vault.");
+      }
       setFeedback({ type: "success", msg: `File '${file.name}' uploaded to vault successfully.` });
       setUploadModalOpen(false);
       setUploadForm({ file: null, description: "", clientKey: "" });
