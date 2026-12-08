@@ -187,15 +187,9 @@ export default async function handler(
         : req.query?.mode;
 
 
-    const mode =
-      rawMode ===
-        "download"
-        ? "download"
-        : "view";
-
-    if (mode === "view" && id) {
-      return res.redirect(302, `/view/file?id=${encodeURIComponent(id)}`);
-    }
+    const rawDownload = Array.isArray(req.query?.download) ? req.query.download[0] : req.query?.download;
+    const rawDisposition = Array.isArray(req.query?.disposition) ? req.query.disposition[0] : req.query?.disposition;
+    const mode = rawMode === "download" || rawDownload === "1" || rawDisposition === "attachment" ? "download" : "view";
 
 
     if (
@@ -227,8 +221,8 @@ export default async function handler(
       await sql`
         SELECT
           p.client_key,
-          p.can_view,
-          p.can_download,
+          p.allow_preview,
+          p.allow_download,
 
           f.id,
           f.blob_pathname,
@@ -274,11 +268,11 @@ export default async function handler(
     }
 
 
-    const canView =
+    const canPreview =
       matching.some(
         row =>
           Boolean(
-            row.can_view
+            row.allow_preview
           )
       );
 
@@ -287,14 +281,14 @@ export default async function handler(
       matching.some(
         row =>
           Boolean(
-            row.can_download
+            row.allow_download
           )
       );
 
 
     if (
       mode === "view" &&
-      !canView
+      !canPreview
     ) {
 
       return res
@@ -316,6 +310,10 @@ export default async function handler(
         .end(
           "Download permission denied"
         );
+    }
+
+    if (mode === "view") {
+      return res.redirect(302, `/view/file?id=${encodeURIComponent(id)}`);
     }
 
 

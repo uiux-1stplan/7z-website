@@ -104,6 +104,7 @@ export default async function handler(req, res) {
     }
 
     let isAuthorized = false;
+    let isAdminAuthorized = false;
 
     // Check 1: Admin authorization (Clerk session cookie or Bearer token via query/header)
     try {
@@ -111,6 +112,7 @@ export default async function handler(req, res) {
       const gate = await requireAdmin(webReq);
       if (gate.ok) {
         isAuthorized = true;
+        isAdminAuthorized = true;
       }
     } catch {
       // Continue to next authorization check
@@ -132,11 +134,11 @@ export default async function handler(req, res) {
         if (keys.length > 0) {
           const sql = getSql();
           const permRows = await sql`
-            SELECT p.can_view
+            SELECT p.allow_preview
             FROM portal_client_file_permissions p
             INNER JOIN portal_files f ON f.id = p.file_id
             WHERE f.id::text = ${id}
-              AND p.can_view = TRUE
+              AND p.allow_preview = TRUE
               AND p.client_key = ANY(${keys})
             LIMIT 1
           `;
@@ -146,6 +148,25 @@ export default async function handler(req, res) {
         }
       } catch {
         // Continue
+      }
+    }
+
+    if (isAuthorized && !isAdminAuthorized) {
+      const keys = await clientKeys(req);
+      if (keys.length > 0) {
+        const sql = getSql();
+        const permRows = await sql`
+          SELECT 1
+          FROM portal_client_file_permissions p
+          INNER JOIN portal_files f ON f.id = p.file_id
+          WHERE f.id::text = ${id}
+            AND p.allow_preview = TRUE
+            AND p.client_key = ANY(${keys})
+          LIMIT 1
+        `;
+        if (permRows.length === 0) {
+          return sendResponse(res, 403, "Preview permission denied.");
+        }
       }
     }
 

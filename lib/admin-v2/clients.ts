@@ -60,12 +60,12 @@ async function saveUploadedDeliverable(input: {
   if (input.clientKey) {
     await sql`
       INSERT INTO portal_client_file_permissions (
-        client_key, file_id, can_view, can_download, granted_by, created_at, updated_at
+        client_key, file_id, can_view, can_download, allow_preview, allow_download, granted_by, created_at, updated_at
       ) VALUES (
-        ${input.clientKey}, ${file.id}, TRUE, TRUE, ${portalUserId}, NOW(), NOW()
+        ${input.clientKey}, ${file.id}, TRUE, FALSE, TRUE, FALSE, ${portalUserId}, NOW(), NOW()
       )
       ON CONFLICT (client_key, file_id) DO UPDATE
-        SET can_view = TRUE, can_download = TRUE, updated_at = NOW();
+        SET can_view = TRUE, allow_preview = TRUE, updated_at = NOW();
     `;
   }
 
@@ -152,7 +152,7 @@ export async function GET(req: Request) {
 
     // 3. File permissions per client
     const permissions = await sql`
-      SELECT client_key, file_id, can_view, can_download, created_at
+      SELECT client_key, file_id, can_view, can_download, allow_preview, allow_download, created_at
       FROM portal_client_file_permissions;
     `;
 
@@ -392,8 +392,10 @@ export async function POST(req: Request) {
     }
 
     // --- ACTION 5: GRANT / UPDATE FILE PERMISSION ---
-    if (action === "grant-file") {
+  if (action === "grant-file" || action === "set-file-permission") {
       const validated = ClientFilePermissionSchema.parse(body.data);
+      const allowPreview = validated.allowPreview ?? validated.canView ?? true;
+      const allowDownload = validated.allowDownload ?? validated.canDownload ?? false;
       const [grantor] = await sql`
         SELECT clerk_user_id
         FROM portal_users
@@ -403,12 +405,13 @@ export async function POST(req: Request) {
       const grantedBy = grantor?.clerk_user_id || null;
       await sql`
         INSERT INTO portal_client_file_permissions (
-          client_key, file_id, can_view, can_download, granted_by, created_at, updated_at
+          client_key, file_id, can_view, can_download, allow_preview, allow_download, granted_by, created_at, updated_at
         ) VALUES (
-          ${validated.clientKey}, ${validated.fileId}, ${validated.canView}, ${validated.canDownload}, ${grantedBy}, NOW(), NOW()
+          ${validated.clientKey}, ${validated.fileId}, ${allowPreview}, ${allowDownload}, ${allowPreview}, ${allowDownload}, ${grantedBy}, NOW(), NOW()
         )
         ON CONFLICT (client_key, file_id) DO UPDATE 
-          SET can_view = EXCLUDED.can_view, can_download = EXCLUDED.can_download, updated_at = NOW();
+          SET can_view = EXCLUDED.allow_preview, can_download = EXCLUDED.allow_download,
+              allow_preview = EXCLUDED.allow_preview, allow_download = EXCLUDED.allow_download, updated_at = NOW();
       `;
 
       await logAdminAction({
@@ -416,10 +419,16 @@ export async function POST(req: Request) {
         action: "GRANT_PORTAL_FILE_ACCESS",
         target_table: "portal_client_file_permissions",
         target_id: `${validated.clientKey}:${validated.fileId}`,
-        after_json: { clientKey: validated.clientKey, fileId: validated.fileId, canView: validated.canView, canDownload: validated.canDownload }
+        after_json: { clientKey: validated.clientKey, fileId: validated.fileId, allowPreview, allowDownload }
       });
 
-      return NextResponse.json({ ok: true, message: "File access granted to client." });
+      const [file] = await sql`
+        SELECT client_key, file_id, allow_preview, allow_download, created_at
+        FROM portal_client_file_permissions
+        WHERE client_key = ${validated.clientKey} AND file_id = ${validated.fileId}
+        LIMIT 1;
+      `;
+      return NextResponse.json({ ok: true, message: "File access updated for client.", file });
     }
 
     // --- ACTION 6: REVOKE FILE PERMISSION ---

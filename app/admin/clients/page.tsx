@@ -56,6 +56,8 @@ interface FilePermission {
   file_id: string;
   can_view: boolean;
   can_download: boolean;
+  allow_preview: boolean;
+  allow_download: boolean;
   created_at: string;
 }
 
@@ -112,7 +114,7 @@ export default function ClientsPage() {
   const [editClientForm, setEditClientForm] = useState({ displayName: "", company: "", password: "", status: "active" });
 
   const [permissionsModalClient, setPermissionsModalClient] = useState<PortalClient | null>(null);
-  const [permissionPending, setPermissionPending] = useState<Map<string, "grant" | "revoke">>(new Map());
+  const [permissionPending, setPermissionPending] = useState<Map<string, "grant" | "revoke" | "preview" | "download">>(new Map());
   const [permissionFeedback, setPermissionFeedback] = useState<{ type: "success" | "error"; msg: string } | null>(null);
 
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
@@ -381,7 +383,7 @@ export default function ClientsPage() {
       const withoutTarget = current.filter((permission) => !(permission.client_key === clientKey && permission.file_id === fileId));
       return currentGranted
         ? withoutTarget
-        : [...withoutTarget, { client_key: clientKey, file_id: fileId, can_view: true, can_download: true, created_at: new Date().toISOString() }];
+        : [...withoutTarget, { client_key: clientKey, file_id: fileId, can_view: true, can_download: false, allow_preview: true, allow_download: false, created_at: new Date().toISOString() }];
     });
 
     try {
@@ -405,7 +407,7 @@ export default function ClientsPage() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             action: "grant-file",
-            data: { clientKey, fileId, canView: true, canDownload: true }
+            data: { clientKey, fileId, allowPreview: true, allowDownload: false }
           })
         });
         const data = await readApiResponse<{ ok: boolean; message?: string; error?: string }>(res);
@@ -424,6 +426,38 @@ export default function ClientsPage() {
         next.delete(accessKey);
         return next;
       });
+    }
+  };
+
+  const handleSetFilePermission = async (clientKey: string, fileId: string, permission: "preview" | "download", value: boolean) => {
+    const accessKey = `${clientKey}:${fileId}`;
+    if (permissionPending.has(accessKey)) return;
+    const previousPermissions = permissions;
+    const target = permissions.find((item) => item.client_key === clientKey && item.file_id === fileId);
+    if (!target) return;
+    const allowPreview = permission === "preview" ? value : target.allow_preview;
+    const allowDownload = permission === "download" ? value : target.allow_download;
+    setPermissionPending((current) => new Map(current).set(accessKey, permission));
+    setPermissionFeedback(null);
+    setPermissions((current) => current.map((item) => item.client_key === clientKey && item.file_id === fileId
+      ? { ...item, allow_preview: allowPreview, allow_download: allowDownload, can_view: allowPreview, can_download: allowDownload }
+      : item));
+    try {
+      const res = await fetch("/api/admin-v2/clients", {
+        method: "POST", credentials: "include", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "grant-file", data: { clientKey, fileId, allowPreview, allowDownload } })
+      });
+      const data = await readApiResponse<{ ok: boolean; message?: string; error?: string }>(res);
+      if (!data.ok) throw new Error(data.error || `Could not update ${permission} permission.`);
+      setPermissionFeedback({ type: "success", msg: data.message || `${permission === "preview" ? "Preview" : "Download"} permission updated.` });
+      await fetchAllData();
+    } catch (err: any) {
+      setPermissions(previousPermissions);
+      const message = err instanceof Error ? err.message : "Could not update file permission.";
+      setPermissionFeedback({ type: "error", msg: message });
+      setFeedback({ type: "error", msg: message });
+    } finally {
+      setPermissionPending((current) => { const next = new Map(current); next.delete(accessKey); return next; });
     }
   };
 
@@ -643,7 +677,7 @@ export default function ClientsPage() {
               <tbody>
                 {clients.map((c) => {
                   const clientSessions = sessions.find((s) => s.client_key === c.client_key);
-                  const clientPerms = permissions.filter((p) => p.client_key === c.client_key && p.can_view);
+                  const clientPerms = permissions.filter((p) => p.client_key === c.client_key && (p.allow_preview || p.allow_download));
                   return (
                     <tr key={c.client_key}>
                       <td>
@@ -1094,9 +1128,10 @@ export default function ClientsPage() {
                 </div>
               ) : (
                 files.map((f) => {
-                  const hasAccess = permissions.some(
-                    (p) => p.client_key === permissionsModalClient.client_key && p.file_id === f.id && p.can_view
+                  const permission = permissions.find(
+                    (p) => p.client_key === permissionsModalClient.client_key && p.file_id === f.id
                   );
+                  const hasAccess = Boolean(permission);
                   const accessKey = `${permissionsModalClient.client_key}:${f.id}`;
                   const permissionAction = permissionPending.get(accessKey);
                   return (
@@ -1118,17 +1153,27 @@ export default function ClientsPage() {
                           {formatSize(f.size_bytes)} · {new Date(f.created_at).toLocaleDateString()}
                         </div>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => handleTogglePermission(permissionsModalClient.client_key, f.id, hasAccess)}
-                        className={`btn btn-sm ${hasAccess ? "btn-primary" : "btn-secondary"}`}
-                        disabled={Boolean(permissionAction)}
-                        aria-pressed={hasAccess}
-                        aria-label={permissionAction ? (permissionAction === "revoke" ? "Revoking file access" : "Granting file access") : (hasAccess ? "Revoke Access — currently Granted" : "Grant Access")}
-                        style={{ fontSize: "11px", padding: "4px 10px" }}
-                      >
-                        {permissionAction ? (permissionAction === "revoke" ? "Revoking…" : "Granting…") : (hasAccess ? "Revoke Access" : "Grant Access")}
-                      </button>
+                      <div className="vault-file-permission-controls">
+                        {hasAccess && <>
+                          <button type="button" className={`vault-permission-toggle ${permission?.allow_preview ? "is-enabled" : ""}`} disabled={Boolean(permissionAction)} aria-pressed={Boolean(permission?.allow_preview)} onClick={() => handleSetFilePermission(permissionsModalClient.client_key, f.id, "preview", !permission?.allow_preview)}>
+                            {permissionAction === "preview" ? "Preview…" : `Preview ${permission?.allow_preview ? "ON" : "OFF"}`}
+                          </button>
+                          <button type="button" className={`vault-permission-toggle ${permission?.allow_download ? "is-enabled" : ""}`} disabled={Boolean(permissionAction)} aria-pressed={Boolean(permission?.allow_download)} onClick={() => handleSetFilePermission(permissionsModalClient.client_key, f.id, "download", !permission?.allow_download)}>
+                            {permissionAction === "download" ? "Download…" : `Download ${permission?.allow_download ? "ON" : "OFF"}`}
+                          </button>
+                        </>}
+                        <button
+                          type="button"
+                          onClick={() => handleTogglePermission(permissionsModalClient.client_key, f.id, hasAccess)}
+                          className={`btn btn-sm ${hasAccess ? "btn-primary" : "btn-secondary"}`}
+                          disabled={Boolean(permissionAction)}
+                          aria-pressed={hasAccess}
+                          aria-label={permissionAction ? (permissionAction === "revoke" ? "Revoking file access" : "Granting file access") : (hasAccess ? "Revoke Access — currently Granted" : "Grant Access")}
+                          style={{ fontSize: "11px", padding: "4px 10px" }}
+                        >
+                          {permissionAction ? (permissionAction === "revoke" ? "Revoking…" : "Granting…") : (hasAccess ? "Revoke Access" : "Grant Access")}
+                        </button>
+                      </div>
                     </div>
                   );
                 })

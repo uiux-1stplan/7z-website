@@ -310,6 +310,17 @@
   color: var(--ok, #3FA87E) !important;
 }
 
+.z7cpf-view-only {
+  align-self: flex-start;
+  padding: 3px 8px;
+  border: 1px solid var(--cpf-accent-border);
+  border-radius: 999px;
+  color: var(--cpf-accent);
+  font: 700 9px var(--z7-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 /* Action Buttons */
 .z7cpf-card__actions {
   display: flex !important;

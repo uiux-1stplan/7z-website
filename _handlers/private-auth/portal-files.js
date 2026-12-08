@@ -107,15 +107,15 @@ export default async function handler(
     /*
      * IMPORTANT:
      * portal_client_file_permissions is the source of truth.
-     * If can_view = TRUE, the client sees the file.
+     * Preview and download permissions are independently enforced.
      */
     const rows =
       await sql`
         SELECT
           p.client_key,
           p.file_id,
-          p.can_view,
-          p.can_download,
+          p.allow_preview,
+          p.allow_download,
 
           f.id,
           f.original_name,
@@ -128,7 +128,7 @@ export default async function handler(
         INNER JOIN portal_files f
           ON f.id = p.file_id
 
-        WHERE p.can_view = TRUE
+        WHERE p.allow_preview = TRUE OR p.allow_download = TRUE
 
         ORDER BY
           f.created_at DESC,
@@ -173,23 +173,19 @@ export default async function handler(
               row.content_type ||
               "application/octet-stream",
 
-            canView:
-              true,
-
-            canDownload:
-              Boolean(
-                row.can_download
-              )
+            allowPreview: Boolean(row.allow_preview),
+            allowDownload: Boolean(row.allow_download),
+            canView: Boolean(row.allow_preview),
+            canDownload: Boolean(row.allow_download)
           }
         );
 
       } else {
 
-        existing.canDownload =
-          existing.canDownload ||
-          Boolean(
-            row.can_download
-          );
+        existing.allowPreview ||= Boolean(row.allow_preview);
+        existing.allowDownload ||= Boolean(row.allow_download);
+        existing.canView = existing.allowPreview;
+        existing.canDownload = existing.allowDownload;
       }
     }
 

@@ -105,10 +105,10 @@
     article.className = "z7cpf-card showroom-card";
 
     let actionsHtml = "";
-    if (file.canView !== false) {
+    if (file.allowPreview === true) {
       actionsHtml += `<a class="z7cpf-btn z7cpf-btn--open" href="/view/file?id=${id}" target="_blank" rel="noopener"><span>Preview ↗</span></a>`;
     }
-    if (file.canDownload === true) {
+    if (file.allowDownload === true) {
       actionsHtml += `<a class="z7cpf-btn z7cpf-btn--download" href="/api/private-auth/portal-file?id=${id}&mode=download"><span>Download ⤓</span></a>`;
     }
 
@@ -122,6 +122,7 @@
       </div>
       <div class="z7cpf-card__body">
         <h3 class="z7cpf-card__title" title="${fileName}">${fileName}</h3>
+        ${file.allowPreview === true && file.allowDownload !== true ? '<span class="z7cpf-view-only">View Only</span>' : ''}
         <div class="z7cpf-card__meta">
           <span class="z7cpf-card__size"><i aria-hidden="true">💾</i> ${formattedSize}</span>
           <span class="z7cpf-card__verified"><i aria-hidden="true">✓</i> Protected Vault Asset</span>

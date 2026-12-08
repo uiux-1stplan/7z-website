@@ -270,6 +270,14 @@
         color: rgba(255,255,255,.66);
       }
 
+      .z7cdf-view-only {
+        color: #38bdf8;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+
       .z7cdf-empty {
         padding: 28px;
         border: 1px solid rgba(255,255,255,.08);
@@ -474,6 +482,8 @@
 
             const downloadUrl =
               `/api/private-auth/portal-file?id=${id}&mode=download`;
+            const allowPreview = file.allowPreview === true;
+            const allowDownload = file.allowDownload === true;
 
             return `
               <article class="z7cdf-file">
@@ -493,16 +503,17 @@
                 </div>
 
                 <div class="z7cdf-actions">
-                  <a
+                  ${allowPreview ? `<a
                     class="z7cdf-action z7cdf-open"
                     href="${viewUrl}"
                     target="_blank"
                     rel="noopener">
                     OPEN ↗
-                  </a>
+                  </a>` : ""}
 
+                  ${allowPreview && !allowDownload ? '<span class="z7cdf-view-only">View Only</span>' : ""}
                   ${
-                    file.canDownload
+                    allowDownload
                       ? `
                         <a
                           class="z7cdf-action z7cdf-download"

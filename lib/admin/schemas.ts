@@ -128,8 +128,10 @@ export const ClientAccountSchema = z.object({
 export const ClientFilePermissionSchema = z.object({
   clientKey: z.string().min(1),
   fileId: z.string().uuid(),
-  canView: z.boolean().default(true),
-  canDownload: z.boolean().default(true)
+  allowPreview: z.boolean().optional(),
+  allowDownload: z.boolean().optional(),
+  canView: z.boolean().optional(),
+  canDownload: z.boolean().optional()
 });
 
 export const ClientFileUploadSchema = z.object({

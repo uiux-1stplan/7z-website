@@ -103,7 +103,9 @@ export default async function handler(
             client_key,
             file_id,
             can_view,
-            can_download
+            can_download,
+            allow_preview,
+            allow_download
 
           FROM portal_client_file_permissions
         `;
@@ -204,7 +206,7 @@ export default async function handler(
             file.created_at,
 
           canDownload:
-            true
+            Boolean(filePermissions.find((permission) => String(permission.file_id) === String(file.id))?.allow_download)
         });
       }
 
@@ -261,7 +263,13 @@ export default async function handler(
           can_download:
             Boolean(
               permission.can_download
-            )
+            ),
+
+          allow_preview:
+            Boolean(permission.allow_preview),
+
+          allow_download:
+            Boolean(permission.allow_download)
         });
       }
 
@@ -309,7 +317,9 @@ export default async function handler(
             z.boolean(),
 
           canDownload:
-            z.boolean()
+            z.boolean(),
+          allowPreview: z.boolean().optional(),
+          allowDownload: z.boolean().optional()
         });
 
 
@@ -333,7 +343,9 @@ export default async function handler(
         resourceType,
         resourceId,
         canView,
-        canDownload
+        canDownload,
+        allowPreview = canView,
+        allowDownload = canDownload
       } =
         parsed.data;
 
@@ -497,10 +509,7 @@ export default async function handler(
 
         } else {
 
-          const finalView =
-            canDownload
-              ? true
-              : canView;
+          const finalView = allowPreview;
 
 
           /* Z7_ACTIVATE_FILE_ON_PERMISSION_GRANT */
@@ -520,6 +529,8 @@ await sql`
               file_id,
               can_view,
               can_download,
+              allow_preview,
+              allow_download,
               granted_by,
               created_at,
               updated_at
@@ -529,7 +540,9 @@ await sql`
               ${clientKey},
               ${resourceId},
               ${finalView},
-              ${canDownload},
+              ${allowDownload},
+              ${allowPreview},
+              ${allowDownload},
               ${gate.auth.userId},
               NOW(),
               NOW()
@@ -546,6 +559,12 @@ await sql`
 
               can_download =
                 EXCLUDED.can_download,
+
+              allow_preview =
+                EXCLUDED.allow_preview,
+
+              allow_download =
+                EXCLUDED.allow_download,
 
               granted_by =
                 EXCLUDED.granted_by,

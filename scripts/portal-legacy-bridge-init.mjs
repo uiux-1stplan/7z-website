@@ -160,6 +160,8 @@ await sql`
 
         can_view BOOLEAN NOT NULL DEFAULT TRUE,
         can_download BOOLEAN NOT NULL DEFAULT TRUE,
+        allow_preview BOOLEAN NOT NULL DEFAULT TRUE,
+        allow_download BOOLEAN NOT NULL DEFAULT TRUE,
 
         granted_by TEXT
           REFERENCES portal_users(clerk_user_id)
@@ -174,6 +176,28 @@ await sql`
       file_pk_name
     );
 
+  END
+  $$;
+`;
+
+await sql`
+  DO $$
+  BEGIN
+    IF NOT EXISTS (
+      SELECT 1 FROM information_schema.columns
+      WHERE table_schema = 'public' AND table_name = 'portal_client_file_permissions' AND column_name = 'allow_preview'
+    ) THEN
+      ALTER TABLE public.portal_client_file_permissions ADD COLUMN allow_preview BOOLEAN NOT NULL DEFAULT TRUE;
+      UPDATE public.portal_client_file_permissions SET allow_preview = can_view;
+    END IF;
+    IF NOT EXISTS (
+      SELECT 1 FROM information_schema.columns
+      WHERE table_schema = 'public' AND table_name = 'portal_client_file_permissions' AND column_name = 'allow_download'
+    ) THEN
+      ALTER TABLE public.portal_client_file_permissions ADD COLUMN allow_download BOOLEAN NOT NULL DEFAULT TRUE;
+      UPDATE public.portal_client_file_permissions SET allow_download = can_download;
+      ALTER TABLE public.portal_client_file_permissions ALTER COLUMN allow_download SET DEFAULT FALSE;
+    END IF;
   END
   $$;
 `;
