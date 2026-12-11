@@ -744,6 +744,10 @@
     currentLang = lang === "en" ? "en" : "ar";
     document.documentElement.lang = currentLang;
     document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+    window.dispatchEvent(new CustomEvent("7z:language", { detail: { lang: currentLang } }));
+    document.querySelectorAll("[data-cc-settings]").forEach((button) => {
+      button.textContent = currentLang === "ar" ? "إعدادات الكوكيز" : "Cookie Settings";
+    });
     document.title = currentLang === "ar"
       ? "أكاديمية ومتجر 7Z NEXUS | أنظمة ووكلاء الذكاء الاصطناعي"
       : "7Z NEXUS | AI Systems, Agents & Academy";

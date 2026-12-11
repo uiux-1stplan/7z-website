@@ -610,6 +610,76 @@
       "destination": "/api/marketplace/catalog?webhook=whop"
     },
     {
+      "source": "/privacy",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/privacy.html"
+    },
+    {
+      "source": "/privacy",
+      "has": [
+        {
+          "type": "host",
+          "value": "7z-magic.com"
+        }
+      ],
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/terms.html"
+    },
+    {
+      "source": "/terms",
+      "has": [
+        {
+          "type": "host",
+          "value": "7z-magic.com"
+        }
+      ],
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/cookies",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/cookies.html"
+    },
+    {
+      "source": "/cookies",
+      "has": [
+        {
+          "type": "host",
+          "value": "7z-magic.com"
+        }
+      ],
+      "destination": "/cookies.html"
+    },
+    {
+      "source": "/guidelines",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexus.7z-magic.com"
+        }
+      ],
+      "destination": "/marketplace/guidelines.html"
+    },
+    {
       "source": "/",
       "has": [
         {
