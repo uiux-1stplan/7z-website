@@ -617,7 +617,7 @@
           "value": "nexus.7z-magic.com"
         }
       ],
-      "destination": "/marketplace/privacy.html"
+      "destination": "/marketplace/privacy"
     },
     {
       "source": "/privacy",
@@ -627,7 +627,7 @@
           "value": "7z-magic.com"
         }
       ],
-      "destination": "/main-legal/privacy.html"
+      "destination": "/main-legal/privacy"
     },
     {
       "source": "/terms",
@@ -637,7 +637,7 @@
           "value": "nexus.7z-magic.com"
         }
       ],
-      "destination": "/marketplace/terms.html"
+      "destination": "/marketplace/terms"
     },
     {
       "source": "/terms",
@@ -647,7 +647,7 @@
           "value": "7z-magic.com"
         }
       ],
-      "destination": "/main-legal/terms.html"
+      "destination": "/main-legal/terms"
     },
     {
       "source": "/cookies",
@@ -657,7 +657,7 @@
           "value": "nexus.7z-magic.com"
         }
       ],
-      "destination": "/marketplace/cookies.html"
+      "destination": "/marketplace/cookies"
     },
     {
       "source": "/cookies",
@@ -667,7 +667,7 @@
           "value": "7z-magic.com"
         }
       ],
-      "destination": "/main-legal/cookies.html"
+      "destination": "/main-legal/cookies"
     },
     {
       "source": "/guidelines",
@@ -677,7 +677,7 @@
           "value": "nexus.7z-magic.com"
         }
       ],
-      "destination": "/marketplace/guidelines.html"
+      "destination": "/marketplace/guidelines"
     },
     {
       "source": "/",
