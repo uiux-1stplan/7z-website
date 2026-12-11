@@ -1412,7 +1412,7 @@
             currentLang === "ar"
               ? `✓ تم تجهيز الملف (${file.name}) وسيُرفق مع الطلب`
               : `✓ File staged (${file.name}) for submission`;
-          statusEl.className = "text-[11px] font-semibold mt-1.5 text-amber-600 dark:text-amber-400";
+          statusEl.className = "text-[11px] font-semibold mt-1.5 text-sky-600 dark:text-sky-400";
         }
       }
     };

@@ -80,12 +80,16 @@
     const max = Math.max(...rows.map((row) => row.value), 1);
     target.innerHTML = rows
       .map(
-        (row) => `
+        (row) => {
+          const width = Math.max(4, Math.min(100, Math.round((row.value / max) * 100)));
+          const bucket = Math.max(5, Math.min(100, Math.ceil(width / 5) * 5));
+          return `
           <div class="bar-row">
             <header><span>${escapeHtml(row.label || row.key || row.date)}</span><strong>${row.value}</strong></header>
-            <div class="bar"><span style="width: ${Math.max(4, Math.round((row.value / max) * 100))}%"></span></div>
+            <div class="bar"><span class="bar-fill bar-fill--${bucket}"></span></div>
           </div>
-        `
+        `;
+        }
       )
       .join("");
   }

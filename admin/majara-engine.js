@@ -307,7 +307,7 @@
         badgeSource.className = "tag tag-sky mr-1";
         badgeSource.textContent = "YouTube";
       } else if (sourceType === "gdrive") {
-        badgeSource.className = "tag tag-amber mr-1";
+        badgeSource.className = "tag tag-sky mr-1";
         badgeSource.textContent = "Google Drive";
       } else {
         badgeSource.className = "tag tag-emerald mr-1";
@@ -472,7 +472,7 @@
 
       const tdSource = document.createElement("td");
       const tagSource = document.createElement("span");
-      tagSource.className = l.source_type === "youtube" ? "tag tag-sky" : "tag tag-amber";
+      tagSource.className = l.source_type === "youtube" ? "tag tag-sky" : "tag tag-sky";
       tagSource.textContent = l.source_type === "youtube" ? "YouTube" : "Google Drive";
       tdSource.appendChild(tagSource);
 
@@ -602,7 +602,7 @@
       } else {
         enrollments.forEach(en => {
           const badge = document.createElement("span");
-          badge.className = `tag ${en.status === "active" ? "tag-emerald" : "tag-amber"} mr-1 mb-1 pointer`;
+          badge.className = `tag ${en.status === "active" ? "tag-emerald" : "tag-sky"} mr-1 mb-1 pointer`;
           badge.textContent = `${en.course_slug || en.course_title_en || en.course_id} (${en.status})`;
           badge.title = "Click to toggle Active / Suspended";
           badge.addEventListener("click", async () => {

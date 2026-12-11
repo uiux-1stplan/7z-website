@@ -391,7 +391,7 @@
           },
           formButtonPrimary: {
             minHeight: "44px",
-            background: "linear-gradient(135deg, #d4af37 0%, #c8a96e 100%)",
+            background: "linear-gradient(135deg, #2563eb 0%, #38bdf8 100%)",
             color: "#07080a",
             fontSize: "13px",
             fontWeight: "650",
@@ -1150,7 +1150,8 @@
           </p>
           <button
             class="button button-primary"
-            onclick="location.reload()">
+            type="button"
+            data-admin-retry>
             Retry
           </button>
         </div>
@@ -1159,6 +1160,7 @@
       document.body.appendChild(
         stateCard
       );
+      stateCard.querySelector("[data-admin-retry]")?.addEventListener("click", () => location.reload());
     }
   }
 

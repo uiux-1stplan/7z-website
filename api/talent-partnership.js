@@ -32,6 +32,15 @@ function escapeHtml(str) {
   })[char]);
 }
 
+function safeHttpUrl(value) {
+  try {
+    const url = new URL(String(value || ""));
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
 async function ensureTable(sql) {
   await sql`CREATE TABLE IF NOT EXISTS talent_partnerships (
     id BIGSERIAL PRIMARY KEY,
@@ -59,6 +68,9 @@ export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ ok: false, error: "Method not allowed. Use POST." });
   }
+  if (!ALLOWED_ORIGINS.has(req.headers.origin)) {
+    return res.status(403).json({ ok: false, error: "Origin not allowed." });
+  }
 
   try {
     let body = req.body;
@@ -69,15 +81,21 @@ export default async function handler(req, res) {
         return res.status(400).json({ ok: false, error: "Invalid JSON payload." });
       }
     }
-    body = body || {};
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return res.status(400).json({ ok: false, error: "Invalid application payload." });
+    }
+    if (JSON.stringify(body).length > 10000) {
+      return res.status(413).json({ ok: false, error: "Application payload is too large." });
+    }
 
-    const fullName = String(body.fullName || body.talentName || "").trim();
-    const role = String(body.role || "").trim();
-    const email = String(body.email || "").trim().toLowerCase();
-    const whatsapp = String(body.whatsapp || body.phone || "").trim();
-    const socialHandle = String(body.socialHandle || body.channel || "").trim();
-    const promoCode = String(body.promoCode || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
-    const notes = String(body.notes || "").trim();
+    const cleanField = (value, max) => String(value ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
+    const fullName = cleanField(body.fullName || body.talentName, 120);
+    const role = cleanField(body.role, 80);
+    const email = cleanField(body.email, 254).toLowerCase();
+    const whatsapp = cleanField(body.whatsapp || body.phone, 40);
+    const socialHandle = cleanField(body.socialHandle || body.channel, 300);
+    const promoCode = cleanField(body.promoCode, 40).toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+    const notes = cleanField(body.notes, 2000);
 
     // Validation
     if (!fullName || fullName.length < 2) {
@@ -96,14 +114,19 @@ export default async function handler(req, res) {
       return res.status(400).json({ ok: false, error: "A preferred 15% VIP Promo Code is required." });
     }
 
-    const ip = req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "";
-    const userAgent = req.headers["user-agent"] || "";
+    const forwarded = req.headers["x-forwarded-for"];
+    const ip = String(Array.isArray(forwarded) ? forwarded[0] : forwarded || req.socket?.remoteAddress || "").split(",")[0].trim().slice(0, 64);
+    const userAgent = cleanField(req.headers["user-agent"], 300);
 
     // 1. Try to persist into Postgres Database
     let recordId = null;
     try {
       const sql = sqlClient();
       await ensureTable(sql);
+      const recent = await sql`SELECT COUNT(*)::int AS count FROM talent_partnerships WHERE created_at > NOW() - INTERVAL '1 hour' AND (LOWER(email) = LOWER(${email}) OR (${ip} <> '' AND ip_address = ${ip}))`;
+      if (Number(recent[0]?.count || 0) >= 5) {
+        return res.status(429).json({ ok: false, error: "Too many applications. Please retry later." });
+      }
       const inserted = await sql`
         INSERT INTO talent_partnerships (
           full_name, role, email, whatsapp, social_handle, promo_code, notes, ip_address, user_agent
@@ -116,6 +139,7 @@ export default async function handler(req, res) {
       }
     } catch (dbErr) {
       console.warn("[Talent Partnership DB Warning]:", dbErr.message);
+      return res.status(503).json({ ok: false, error: "Applications are temporarily unavailable." });
     }
 
     // 2. Format WhatsApp direct contact link
@@ -152,7 +176,7 @@ Application Reference: #${recordId || "PENDING"}
           ${escapeHtml(label)}
         </td>
         <td style="padding:12px 16px;border-bottom:1px solid #1f293d;color:#f8fafc;font-size:14px;font-weight:600;word-break:break-word;">
-          ${isLink ? `<a href="${linkHref || value}" style="color:#d4af37;text-decoration:none;">${escapeHtml(value)} &rarr;</a>` : escapeHtml(value)}
+          ${(() => { const safeHref = /^mailto:[^?#\s"'<>]+$/i.test(linkHref) ? linkHref : safeHttpUrl(linkHref); return isLink && safeHref ? `<a href="${escapeHtml(safeHref)}" style="color:#38bdf8;text-decoration:none;">${escapeHtml(value)} &rarr;</a>` : escapeHtml(value); })()}
         </td>
       </tr>
     `;
@@ -164,18 +188,18 @@ Application Reference: #${recordId || "PENDING"}
   <title>New 7Z Talent Partnership Application</title>
 </head>
 <body style="margin:0;padding:32px 16px;background:#030407;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#f8fafc;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:680px;margin:0 auto;background:#0a0d16;border:1px solid #d4af37;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.8);">
-    <!-- Gold Header Bar -->
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:680px;margin:0 auto;background:#0a0d16;border:1px solid #2563eb;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.8);">
+    <!-- Technology-blue header -->
     <tr>
-      <td style="padding:28px 32px;background:linear-gradient(135deg, #101524 0%, #0a0d16 100%);border-bottom:1px solid rgba(212,175,55,0.3);">
+      <td style="padding:28px 32px;background:linear-gradient(135deg, #101524 0%, #0a0d16 100%);border-bottom:1px solid rgba(56,189,248,0.3);">
         <table width="100%" cellspacing="0" cellpadding="0">
           <tr>
             <td>
-              <div style="font-size:11px;font-weight:700;letter-spacing:0.18em;color:#d4af37;text-transform:uppercase;margin-bottom:6px;">7Z MAGIC · TALENT &amp; CREATOR PARTNERSHIP</div>
+              <div style="font-size:11px;font-weight:700;letter-spacing:0.18em;color:#38bdf8;text-transform:uppercase;margin-bottom:6px;">7Z MAGIC · TALENT &amp; CREATOR PARTNERSHIP</div>
               <h1 style="margin:0;font-size:22px;color:#ffffff;font-weight:700;letter-spacing:-0.02em;">New Partnership Application</h1>
             </td>
             <td align="right" style="vertical-align:top;">
-              <span style="display:inline-block;padding:6px 14px;background:rgba(212,175,55,0.15);border:1px solid #d4af37;border-radius:9999px;color:#d4af37;font-size:12px;font-weight:700;">
+              <span style="display:inline-block;padding:6px 14px;background:rgba(56,189,248,0.15);border:1px solid #38bdf8;border-radius:9999px;color:#38bdf8;font-size:12px;font-weight:700;">
                 20% - 25% NET
               </span>
             </td>
@@ -213,7 +237,7 @@ Application Reference: #${recordId || "PENDING"}
               </a>
             </td>
             <td style="padding-left:8px;">
-              <a href="mailto:${email}?subject=7Z%20Magic%20Partnership%20Program%20-%20Welcome%20${encodeURIComponent(fullName)}" style="display:block;text-align:center;padding:14px 20px;background:#d4af37;color:#030407;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;">
+              <a href="mailto:${email}?subject=7Z%20Magic%20Partnership%20Program%20-%20Welcome%20${encodeURIComponent(fullName)}" style="display:block;text-align:center;padding:14px 20px;background:#38bdf8;color:#030407;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;">
                 Send Welcome Email &rarr;
               </a>
             </td>

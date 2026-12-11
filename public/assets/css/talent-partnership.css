@@ -43,12 +43,12 @@
   --navbar-border: rgba(15, 23, 42, 0.08);
 
   /* Fallback aliases for complete compatibility */
-  --gold: var(--blue);
-  --gold-text: var(--blue-text);
-  --gold-chip-bg: var(--blue-chip-bg);
-  --gold-chip-border: var(--blue-chip-border);
-  --shadow-gold: var(--shadow-blue);
-  --tp-gold-gradient: var(--tp-blue-gradient);
+  --blue: var(--blue);
+  --blue-text: var(--blue-text);
+  --blue-chip-bg: var(--blue-chip-bg);
+  --blue-chip-border: var(--blue-chip-border);
+  --shadow-blue: var(--shadow-blue);
+  --tp-blue-gradient: var(--tp-blue-gradient);
 }
 
 html.dark, html[data-theme="dark"] {
@@ -80,12 +80,12 @@ html.dark, html[data-theme="dark"] {
   --navbar-border: rgba(255, 255, 255, 0.08);
 
   /* Fallback aliases */
-  --gold: var(--blue);
-  --gold-text: var(--blue-text);
-  --gold-chip-bg: var(--blue-chip-bg);
-  --gold-chip-border: var(--blue-chip-border);
-  --shadow-gold: var(--shadow-blue);
-  --tp-gold-gradient: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 50%, #2563EB 100%);
+  --blue: var(--blue);
+  --blue-text: var(--blue-text);
+  --blue-chip-bg: var(--blue-chip-bg);
+  --blue-chip-border: var(--blue-chip-border);
+  --shadow-blue: var(--shadow-blue);
+  --tp-blue-gradient: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 50%, #2563EB 100%);
 }
 
 /* --- 2. Typography & Directional Defaults --- */
@@ -227,7 +227,7 @@ html[dir="rtl"] p {
   }
 }
 
-.tp-blue-gradient-text, .tp-gold-gradient-text {
+.tp-blue-gradient-text, .tp-blue-gradient-text {
   background: var(--tp-blue-gradient-text);
   -webkit-background-clip: text;
   background-clip: text;

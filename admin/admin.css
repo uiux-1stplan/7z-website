@@ -4186,9 +4186,9 @@ html, body, html[data-7z-core], body[data-7z-core], html[data-z7-core], body[dat
   gap: 16px !important;
 }
 
-.kpi-val-amber { color: #0284C7 !important; }
+.kpi-val-discount { color: #0284C7 !important; }
 .kpi-val-sky { color: #38bdf8 !important; }
-.kpi-val-gold { color: #38BDF8 !important; }
+.kpi-val-blue { color: #38BDF8 !important; }
 .kpi-val-emerald { color: #10b981 !important; }
 
 .mt-16 { margin-top: 16px !important; }
@@ -4262,3 +4262,28 @@ html, body, html[data-7z-core], body[data-7z-core], html[data-z7-core], body[dat
   border-color: #059669 !important;
   color: #ffffff !important;
 }
+
+.engine-code--highlight { color: #38bdf8; font-weight: 700; }
+.engine-code--subtle { font-size: 0.7em; opacity: 0.85; }
+.engine-percent-chip { display: inline-block; padding: 2px 8px; font-weight: 700; }
+.engine-amount--commission, .engine-total-commission { color: #10b981; }
+.engine-amount--profit, .engine-total-profit { color: #38bdf8; }
+.engine-payout-status { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+.engine-status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; }
+.engine-status-dot.is-active { background: #10b981; }
+.engine-status-dot.is-pending { background: #38bdf8; }
+.engine-date-note { margin-top: 2px; color: rgba(255,255,255,0.55); font-size: 10px; }
+.engine-payout-action { padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.engine-total-row { border-top: 2px solid rgba(56,189,248,0.3); background: rgba(37,99,235,0.08); font-weight: 700; }
+.engine-total-label { color: #38bdf8; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+.engine-total-commission, .engine-total-profit { font-size: 14px; }
+.engine-total-placeholder { color: rgba(255,255,255,0.5); font-size: 11px; text-align: center; }
+.engine-receipt-stack { display: flex; flex-direction: column; gap: 3px; }
+.engine-phone { display: block; margin-top: 3px; }
+.engine-phone__link { display: inline-flex; align-items: center; gap: 4px; color: #38bdf8; font-size: 0.82em; text-decoration: none; }
+.engine-location { display: block; margin-top: 2px; color: rgba(255,255,255,0.55); font-size: 0.76em; }
+.engine-receipt-message { padding: 30px; color: #94a3b8; font-weight: 600; }
+.engine-receipt-message.is-error { color: #ef4444; }
+.engine-receipt-frame { width: 100%; height: 520px; border: 0; border-radius: 8px; background: #fff; }
+.engine-receipt-image { max-width: 100%; max-height: 520px; object-fit: contain; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,0.6); }
+.private-file-error { display: grid; min-height: 100vh; place-items: center; padding: 30px; background: #050505; color: #38bdf8; font: 14px Arial, sans-serif; }

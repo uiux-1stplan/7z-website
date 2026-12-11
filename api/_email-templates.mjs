@@ -54,7 +54,7 @@ export function wrapCinematicEmail({
     .email-badge { display: inline-block; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
     .badge-cyan { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
     .badge-green { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.35); }
-    .badge-amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-blue { background: rgba(37, 99, 235, 0.15); color: #38bdf8; border: 1px solid rgba(37, 99, 235, 0.35); }
     .info-row { display: table; width: 100%; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 13.5px; }
     .info-label { display: table-cell; color: #94a3b8; font-weight: 600; width: 40%; text-align: ${align}; }
     .info-val { display: table-cell; color: #f8fafc; font-weight: 700; text-align: ${isRtl ? "left" : "right"}; }
@@ -166,7 +166,7 @@ export function buildAdminRegistrationAlertHtml(record) {
       </div>
       <div class="info-row">
         <div class="info-label">المنتج / الدورة المختارة:</div>
-        <div class="info-val" style="color: #fbbf24;">${record.courseName || record.courseId}</div>
+        <div class="info-val" style="color: #38bdf8;">${record.courseName || record.courseId}</div>
       </div>
       <div class="info-row">
         <div class="info-label">رقم الحجز / المرجع:</div>
@@ -186,7 +186,7 @@ export function buildAdminRegistrationAlertHtml(record) {
       </div>
       <div class="info-row" style="border-bottom: none;">
         <div class="info-label">حالة الدفع الحالية:</div>
-        <div class="info-val"><span class="email-badge badge-amber">${record.paymentStatus || "PENDING_REVIEW"}</span></div>
+        <div class="info-val"><span class="email-badge badge-blue">${record.paymentStatus || "PENDING_REVIEW"}</span></div>
       </div>
 
       ${receiptHtml}
@@ -242,7 +242,7 @@ export function buildStudentConfirmationHtml(record) {
         </div>
         <div class="info-row">
           <div class="info-label">Selected Course:</div>
-          <div class="info-val" style="color: #fbbf24;">${record.courseName || record.courseId}</div>
+          <div class="info-val" style="color: #38bdf8;">${record.courseName || record.courseId}</div>
         </div>
         <div class="info-row">
           <div class="info-label">Course Format:</div>
@@ -301,7 +301,7 @@ export function buildStudentConfirmationHtml(record) {
       </div>
       <div class="info-row">
         <div class="info-label">الدورة التدريبية:</div>
-        <div class="info-val" style="color: #fbbf24;">${record.courseName || record.courseId}</div>
+        <div class="info-val" style="color: #38bdf8;">${record.courseName || record.courseId}</div>
       </div>
       <div class="info-row">
         <div class="info-label">طبيعة البرنامج:</div>
@@ -393,18 +393,18 @@ export function buildPaymentRejectedHtml(record, reason = "") {
 
   const bodyHtml = `
     <div style="text-align: center; margin-bottom: 24px;">
-      <span class="email-badge badge-amber">تحديث بشأن إيصال الدفع</span>
+      <span class="email-badge badge-blue">تحديث بشأن إيصال الدفع</span>
       <h1 style="color: #ffffff; font-size: 22px; margin: 12px 0 6px; font-weight: 700;">تعذر تأكيد عملية الدفع ⚠️</h1>
       <p style="color: #94a3b8; font-size: 14px; margin: 0;">عزيزنا <strong>${record.fullName}</strong>، تحية طيبة من فريق 7Z Magic.</p>
     </div>
 
-    <div style="background: rgba(245, 158, 11, 0.12); border: 1.5px solid rgba(245, 158, 11, 0.4); border-radius: 12px; padding: 20px; margin: 24px 0;">
+    <div style="background: rgba(37, 99, 235, 0.12); border: 1.5px solid rgba(37, 99, 235, 0.4); border-radius: 12px; padding: 20px; margin: 24px 0;">
       <p style="color: #f8fafc; font-size: 14.5px; font-weight: 600; margin: 0 0 8px; line-height: 1.6;">
-        بعد مراجعة وتدقيق الإيصال المرفق لطلب تسجيلك برقم المرجع <strong style="color: #fbbf24;">${record.reference || `7Z-REG-${record.id}`}</strong>، نأسف لإعلامك بأنه تعذر تأكيد عملية الدفع.
+        بعد مراجعة وتدقيق الإيصال المرفق لطلب تسجيلك برقم المرجع <strong style="color: #38bdf8;">${record.reference || `7Z-REG-${record.id}`}</strong>، نأسف لإعلامك بأنه تعذر تأكيد عملية الدفع.
       </p>
       
       <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 12px 16px; margin: 12px 0;">
-        <span style="color: #f59e0b; font-weight: 700; font-size: 13px;">سبب عدم التأكيد:</span>
+        <span style="color: #2563eb; font-weight: 700; font-size: 13px;">سبب عدم التأكيد:</span>
         <p style="color: #e2e8f0; font-size: 13.5px; margin: 4px 0 0; line-height: 1.5;">${reasonText}</p>
       </div>
     </div>
@@ -502,7 +502,7 @@ export function buildLeadMagnetEmailHtml(lead, downloadUrl, customAssetTitle) {
   let specsHtml = `
     <div class="info-row"><div class="info-label">Asset:</div><div class="info-val" style="color: #38bdf8;">The Master 5,000 AI Prompts Vault</div></div>
     <div class="info-row"><div class="info-label">Format:</div><div class="info-val">Production-Grade PDF (750 Pages · 24.29 MB)</div></div>
-    <div class="info-row"><div class="info-label">Color Science:</div><div class="info-val" style="color: #fbbf24;">7Z-STUDIO-MASTER Cinematic Camera Direction</div></div>
+    <div class="info-row"><div class="info-label">Color Science:</div><div class="info-val" style="color: #38bdf8;">7Z-STUDIO-MASTER Cinematic Camera Direction</div></div>
     <div class="info-row" style="border-bottom: none;"><div class="info-label">Reference ID:</div><div class="info-val"><code>${lead.reference}</code></div></div>
   `;
   let ctaText = "Download Master 5,000 Prompts Vault (PDF) →";
@@ -515,7 +515,7 @@ export function buildLeadMagnetEmailHtml(lead, downloadUrl, customAssetTitle) {
     specsHtml = `
       <div class="info-row"><div class="info-label">Asset:</div><div class="info-val" style="color: #10b981;">7Z AI Video Creation Handbook</div></div>
       <div class="info-row"><div class="info-label">Format:</div><div class="info-val">Production Guide PDF (4.73 MB)</div></div>
-      <div class="info-row"><div class="info-label">Bonus Included:</div><div class="info-val" style="color: #fbbf24;">10% Masterclass Tuition Voucher</div></div>
+      <div class="info-row"><div class="info-label">Bonus Included:</div><div class="info-val" style="color: #38bdf8;">10% Masterclass Tuition Voucher</div></div>
       <div class="info-row" style="border-bottom: none;"><div class="info-label">Reference ID:</div><div class="info-val"><code>${lead.reference}</code></div></div>
     `;
     ctaText = "Download AI Video Creation Handbook (PDF) →";
@@ -580,12 +580,12 @@ export function buildLeadMagnetEmailHtml(lead, downloadUrl, customAssetTitle) {
 export function buildWaitlistEmailHtml(entry) {
   const bodyHtml = `
     <div style="text-align: center; margin-bottom: 24px;">
-      <span class="email-badge badge-amber">VIP WAITLIST CONFIRMED</span>
+      <span class="email-badge badge-blue">VIP WAITLIST CONFIRMED</span>
       <h1 style="color: #ffffff; font-size: 22px; margin: 12px 0 6px; font-weight: 700;">تم تثبيت مقعدك في قائمة الـ VIP بنجاح</h1>
       <p style="color: #94a3b8; font-size: 14px; margin: 0;">مرحباً <strong>${entry.fullName}</strong>، تم تسجيل طلبك الأولوية بنجاح.</p>
     </div>
     <div class="email-card">
-      <div class="info-row"><div class="info-label">النظام / المنتج:</div><div class="info-val" style="color: #fbbf24;">${entry.productTitle}</div></div>
+      <div class="info-row"><div class="info-label">النظام / المنتج:</div><div class="info-val" style="color: #38bdf8;">${entry.productTitle}</div></div>
       <div class="info-row"><div class="info-label">التخصص:</div><div class="info-val">${entry.discipline || "—"}</div></div>
       <div class="info-row"><div class="info-label">رقم الواتساب:</div><div class="info-val" dir="ltr">${entry.whatsapp}</div></div>
       <div class="info-row" style="border-bottom: none;"><div class="info-label">مرجع الحجز:</div><div class="info-val"><code>${entry.reference}</code></div></div>

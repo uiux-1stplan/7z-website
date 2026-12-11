@@ -15,7 +15,7 @@ body.subpage {
   --z7x-dim: rgba(255, 250, 241, 0.43);
   --z7x-line: rgba(255, 255, 255, 0.13);
   --z7x-line-strong: rgba(255, 255, 255, 0.27);
-  --z7x-gold: #efc76e;
+  --z7x-accent-blue: #2563eb;
   min-height: 100vh;
   background: var(--z7x-bg);
   color: var(--z7x-text);
@@ -72,7 +72,7 @@ body.subpage .footer {
 
 .z7x-kicker {
   margin: 0;
-  color: var(--z7x-gold);
+  color: var(--z7x-accent-blue);
   font-size: 0.68rem;
   font-weight: 900;
   letter-spacing: 0.25em;
@@ -238,7 +238,7 @@ body.subpage .footer {
   width: 9px;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--z7x-gold);
+  background: var(--z7x-accent-blue);
   box-shadow: 0 0 22px rgba(239, 199, 110, 0.5);
 }
 
@@ -859,7 +859,7 @@ body.subpage .footer {
 
 .z7x-cta__panel a:hover {
   border-color: #fff;
-  color: var(--z7x-gold);
+  color: var(--z7x-accent-blue);
 }
 
 /* Reveal system: visible by default; JavaScript opts in safely. */

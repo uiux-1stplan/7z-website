@@ -173,21 +173,21 @@
       const row = document.createElement("tr");
       row.innerHTML = `
         <td><div class="engine-user"><strong>${escape(item.marketerName || item.affiliate_name || "Affiliate")}</strong><span>Partner</span></div></td>
-        <td><code class="engine-code" style="color:#d4af37;font-weight:700;">${escape(item.code || item.coupon_code)}</code></td>
+        <td><code class="engine-code engine-code--highlight">${escape(item.code || item.coupon_code)}</code></td>
         <td><strong>${students}</strong></td>
         <td>${jod(netSales)}</td>
-        <td><span class="engine-status is-active" style="display:inline-block;padding:2px 8px;font-weight:700;">${commPercent}%</span></td>
-        <td><strong style="color:#10b981;">${jod(commDue)}</strong></td>
-        <td><strong style="color:#38bdf8;">${jod(companyProfit)}</strong></td>
+        <td><span class="engine-status engine-percent-chip is-active">${commPercent}%</span></td>
+        <td><strong class="engine-amount--commission">${jod(commDue)}</strong></td>
+        <td><strong class="engine-amount--profit">${jod(companyProfit)}</strong></td>
         <td>
-          <span class="engine-status ${isPaid ? "is-active" : "is-pending"}" style="font-weight:700;display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:6px;font-size:11px;">
-            <i style="width:6px;height:6px;border-radius:50%;background:${isPaid ? "#10b981" : "#f59e0b"};display:inline-block;"></i>
+          <span class="engine-status engine-payout-status ${isPaid ? "is-active" : "is-pending"}">
+            <i class="engine-status-dot ${isPaid ? "is-active" : "is-pending"}"></i>
             ${isPaid ? "مدفوع (PAID)" : "غير مدفوع (UNPAID)"}
           </span>
-          ${paidDate ? `<div style="color:rgba(255,255,255,0.4);font-size:10px;margin-top:2px;">${new Date(paidDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</div>` : ""}
+          ${paidDate ? `<div class="engine-date-note">${new Date(paidDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</div>` : ""}
         </td>
         <td>
-          <button type="button" class="small-button ${isPaid ? "is-unpaid-action" : "is-confirm"}" data-toggle-payout="${escape(item.code || item.coupon_code)}" data-paid="${isPaid ? "false" : "true"}" style="font-weight:600;font-size:11px;padding:4px 10px;border-radius:6px;cursor:pointer;white-space:nowrap;${isPaid ? "background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.18);" : "background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;box-shadow:0 2px 8px rgba(16,185,129,0.3);"}">
+          <button type="button" class="small-button engine-payout-action ${isPaid ? "is-unpaid-action" : "is-confirm"}" data-toggle-payout="${escape(item.code || item.coupon_code)}" data-paid="${isPaid ? "false" : "true"}">
             ${isPaid ? "Mark Unpaid ↺" : "Mark Paid ✓"}
           </button>
         </td>
@@ -197,14 +197,14 @@
     
     if (foot) {
       foot.innerHTML = items.length ? `
-        <tr style="background:rgba(212,175,55,0.06);border-top:2px solid rgba(212,175,55,0.3);font-weight:700;">
-          <td colspan="2" style="color:#d4af37;text-transform:uppercase;letter-spacing:1px;font-size:12px;">TOTAL COMMISSIONS SUMMARY</td>
+        <tr class="engine-total-row">
+          <td colspan="2" class="engine-total-label">TOTAL COMMISSIONS SUMMARY</td>
           <td><strong>${totalStudents}</strong></td>
           <td>${jod(totalNetSales)}</td>
           <td>—</td>
-          <td style="color:#10b981;font-size:14px;">${jod(totalCommissionDue)}</td>
-          <td style="color:#38bdf8;font-size:14px;">${jod(totalCompanyProfit)}</td>
-          <td colspan="2" style="color:rgba(255,255,255,0.5);font-size:11px;text-align:center;">—</td>
+          <td class="engine-total-commission">${jod(totalCommissionDue)}</td>
+          <td class="engine-total-profit">${jod(totalCompanyProfit)}</td>
+          <td colspan="2" class="engine-total-placeholder">—</td>
         </tr>
       ` : "";
     }
@@ -266,7 +266,7 @@
       const rawReceipt = String(registration.receipt_url || registration.receipt_base64 || registration.payment_proof_pathname || "").trim();
       const hasReceipt = rawReceipt.length > 5 || Boolean(registration.receipt_base64);
       const receiptCell = hasReceipt
-        ? `<div style="display:flex;flex-direction:column;gap:3px;"><button class="small-button is-confirm" type="button" data-view-receipt="${escape(rawReceipt)}" data-reg-id="${escape(registration.id || "")}" data-student="${escape(registration.full_name)}">View receipt</button>${registration.payment_reference ? `<code class="engine-code" style="font-size:0.7em;opacity:0.85;">${escape(registration.payment_reference)}</code>` : ""}</div>`
+        ? `<div class="engine-receipt-stack"><button class="small-button is-confirm" type="button" data-view-receipt="${escape(rawReceipt)}" data-reg-id="${escape(registration.id || "")}" data-student="${escape(registration.full_name)}">View receipt</button>${registration.payment_reference ? `<code class="engine-code engine-code--subtle">${escape(registration.payment_reference)}</code>` : ""}</div>`
         : (registration.payment_reference ? `<code class="engine-code">${escape(registration.payment_reference)}</code>` : `<code class="engine-code">—</code>`);
       const commissionAction = isPaid && Number(registration.commission_jod || 0) > 0
         ? `<button class="small-button" type="button" data-engine-action="set-commission-status" data-id="${recordId}" data-status="${registration.commission_status === "PAID" ? "PAYABLE" : "PAID"}">${registration.commission_status === "PAID" ? "Reopen payout" : "Mark paid"}</button>`
@@ -275,10 +275,10 @@
       const studentPhone = registration.phone ? String(registration.phone).trim() : "";
       const waNumber = studentPhone.replace(/[^0-9]/g, "");
       const phoneHtml = studentPhone
-        ? `<small class="engine-phone" style="display:block;margin-top:3px;"><a href="https://wa.me/${escape(waNumber)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:none;font-size:0.82em;display:inline-flex;align-items:center;gap:4px;">💬 ${escape(studentPhone)}</a></small>`
+        ? `<small class="engine-phone"><a class="engine-phone__link" href="https://wa.me/${escape(waNumber)}" target="_blank" rel="noopener noreferrer">💬 ${escape(studentPhone)}</a></small>`
         : "";
       const locationHtml = registration.location
-        ? `<small style="display:block;color:rgba(255,255,255,0.55);font-size:0.76em;margin-top:2px;">📍 ${escape(registration.location)}</small>`
+        ? `<small class="engine-location">📍 ${escape(registration.location)}</small>`
         : "";
 
       row.innerHTML = `<td><div class="engine-user"><strong>${escape(registration.full_name)}</strong><span>${escape(registration.email)}</span>${phoneHtml}${locationHtml}</div></td><td>${escape(course)}</td><td>${date}</td><td><code class="engine-code">${escape(registration.coupon_code || "—")}</code></td><td>${jod(due)}</td><td>${Number(registration.commission_percent || 0)}% · ${Number(registration.commission_jod || 0).toFixed(2)} USD<br><small class="engine-subvalue">${escape(registration.commission_status || "NOT_APPLICABLE")}</small></td><td>${receiptCell}</td><td><span class="engine-status ${isPaid ? "is-active" : isPending ? "is-pending" : "is-inactive"}">${escape(paymentStatus.replaceAll("_", " "))}</span></td><td><div class="engine-actions"><button class="small-button" type="button" data-engine-edit="registration" data-id="${recordId}" data-name="${escape(registration.full_name)}" data-email="${escape(registration.email)}" data-course="${escape(registration.course_id)}" data-price="${priceVal}" data-discount="${discountVal}" data-commission="${Number(registration.commission_percent || 0)}" data-status="${escape(paymentStatus)}">Edit</button>${paymentAction}${commissionAction}<button class="small-button danger" type="button" data-engine-action="delete-registration" data-id="${recordId}" data-ref="${escape(registration.payment_reference || "")}" data-email="${escape(registration.email || "")}" data-course="${escape(registration.course_id || "")}" data-name="${escape(registration.full_name)}">Delete</button></div></td>`;
@@ -298,7 +298,7 @@
       const phone = String(item.whatsapp || "").trim();
       const waDigits = phone.replace(/[^0-9]/g, "");
       const phoneHtml = phone
-        ? `<small class="engine-phone" style="display:block;margin-top:3px;"><a href="https://wa.me/${escape(waDigits)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:none;font-size:0.82em;">💬 ${escape(phone)}</a></small>`
+        ? `<small class="engine-phone"><a class="engine-phone__link" href="https://wa.me/${escape(waDigits)}" target="_blank" rel="noopener noreferrer">💬 ${escape(phone)}</a></small>`
         : "";
       const date = (item.created_at || item.createdAt)
         ? new Date(item.created_at || item.createdAt).toLocaleDateString("en-US", { timeZone: "Asia/Amman", year: "numeric", month: "short", day: "numeric" })
@@ -619,7 +619,7 @@
             activeReceiptObjectUrl = null;
           }
           if (studentLabel) studentLabel.textContent = `Official transfer receipt for ${student}`;
-          modalBody.innerHTML = `<div style="padding:36px;color:#94a3b8;font-weight:600;">Loading encrypted receipt…</div>`;
+          modalBody.innerHTML = `<div class="engine-receipt-message">Loading encrypted receipt…</div>`;
           dialog.showModal();
 
           try {
@@ -649,15 +649,15 @@
             if (isPdf) {
               const iframe = document.createElement("iframe");
               iframe.src = finalUrl;
-              iframe.style.cssText = "width:100%;height:520px;border:none;border-radius:8px;background:#fff;";
+              iframe.className = "engine-receipt-frame";
               modalBody.replaceChildren(iframe);
             } else {
               const img = document.createElement("img");
               img.src = finalUrl;
               img.alt = "Payment Receipt";
-              img.style.cssText = "max-width:100%;max-height:520px;object-fit:contain;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,0.6);";
+              img.className = "engine-receipt-image";
               img.addEventListener("error", () => {
-                modalBody.innerHTML = `<div style="padding:30px;color:#ef4444;font-weight:600;">⚠️ Receipt image could not be decoded. Use download/open tab below.</div>`;
+                modalBody.innerHTML = `<div class="engine-receipt-message is-error">⚠️ Receipt image could not be decoded. Use download/open tab below.</div>`;
               });
               modalBody.replaceChildren(img);
             }
@@ -670,7 +670,7 @@
               openTabLink.href = finalUrl;
             }
           } catch (err) {
-            modalBody.innerHTML = `<div style="padding:30px;color:#ef4444;font-weight:600;">⚠️ ${escape(err.message || "Receipt could not be loaded.")}</div>`;
+            modalBody.innerHTML = `<div class="engine-receipt-message is-error">⚠️ ${escape(err.message || "Receipt could not be loaded.")}</div>`;
           }
         }
         return;

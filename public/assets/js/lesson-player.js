@@ -213,7 +213,7 @@
 
     const el = document.createElement("div");
     el.id = "majara-toast-notification";
-    el.className = `majara-user-pill ${isError ? "text-amber" : "text-emerald"}`;
+    el.className = `majara-user-pill ${isError ? "text-error" : "text-emerald"}`;
     el.textContent = message;
     document.body.appendChild(el);
 

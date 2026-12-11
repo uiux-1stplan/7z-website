@@ -555,15 +555,7 @@
     } catch (error) {
 
       tab.document.body.innerHTML = `
-        <div style="
-          min-height:100vh;
-          display:grid;
-          place-items:center;
-          background:#050505;
-          color:#ff6975;
-          font:14px Arial,sans-serif;
-          padding:30px;
-        ">
+        <div class="private-file-error">
           ${esc(
             error.message ||
             "Unable to open file."

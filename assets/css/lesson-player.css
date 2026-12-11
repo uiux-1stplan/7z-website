@@ -13,7 +13,7 @@
   --majara-cyan-glow: rgba(56, 189, 248, 0.2);
   --majara-emerald: #10b981;
   --majara-emerald-glow: rgba(16, 185, 129, 0.2);
-  --majara-amber: #38BDF8;
+  --majara-accent-blue: #38BDF8;
   --majara-text: #f1f5f9;
   --majara-text-muted: #94a3b8;
   --majara-radius-lg: 18px;
@@ -149,6 +149,8 @@ body.majara-portal-body {
   border-radius: 30px;
   font-size: 13px;
 }
+
+.majara-user-pill.text-error { color: var(--majara-accent-blue); }
 
 .majara-avatar-dot {
   width: 8px;

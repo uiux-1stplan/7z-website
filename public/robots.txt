@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /checkout
+Disallow: /student-access/
 Disallow: /private-access/
 Disallow: /api/
 Disallow: /view/

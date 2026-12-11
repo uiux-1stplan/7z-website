@@ -302,11 +302,11 @@ export async function generateExcelReportBuffer({ registrations, marketersLedger
     fgColor: { argb: "FF141A29" }
   };
 
-  const goldFont = {
+  const highlightFont = {
     name: "Segoe UI",
     size: 11,
     bold: true,
-    color: { argb: "FFD4AF37" }
+    color: { argb: "FF38BDF8" }
   };
   const whiteHeaderFont = {
     name: "Segoe UI",
@@ -391,7 +391,7 @@ export async function generateExcelReportBuffer({ registrations, marketersLedger
   hRow1.height = 28;
   hRow1.eachCell((cell, colNum) => {
     cell.fill = headerFill;
-    cell.font = colNum >= 9 ? goldFont : whiteHeaderFont;
+    cell.font = colNum >= 9 ? highlightFont : whiteHeaderFont;
     cell.alignment = { horizontal: "center", vertical: "middle", wrapText: true };
     cell.border = thinBorder;
   });
@@ -478,7 +478,7 @@ export async function generateExcelReportBuffer({ registrations, marketersLedger
   totalRow.height = 28;
   totalRow.eachCell((cell, colNum) => {
     cell.fill = summaryFill;
-    cell.font = goldFont;
+    cell.font = highlightFont;
     cell.border = doubleBottomBorder;
     if ([9, 10, 11, 13, 14].includes(colNum)) {
       cell.numFmt = '$#,##0.00';
@@ -542,7 +542,7 @@ export async function generateExcelReportBuffer({ registrations, marketersLedger
   hRow2.height = 28;
   hRow2.eachCell((cell, colNum) => {
     cell.fill = headerFill;
-    cell.font = [4, 6, 7].includes(colNum) ? goldFont : whiteHeaderFont;
+    cell.font = [4, 6, 7].includes(colNum) ? highlightFont : whiteHeaderFont;
     cell.alignment = { horizontal: "center", vertical: "middle", wrapText: true };
     cell.border = thinBorder;
   });
@@ -605,7 +605,7 @@ export async function generateExcelReportBuffer({ registrations, marketersLedger
   totalRow2.height = 28;
   totalRow2.eachCell((cell, colNum) => {
     cell.fill = summaryFill;
-    cell.font = goldFont;
+    cell.font = highlightFont;
     cell.border = doubleBottomBorder;
     if ([4, 6, 7].includes(colNum)) {
       cell.numFmt = '$#,##0.00';
