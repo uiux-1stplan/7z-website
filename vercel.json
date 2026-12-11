@@ -627,7 +627,7 @@
           "value": "7z-magic.com"
         }
       ],
-      "destination": "/privacy.html"
+      "destination": "/main-legal/privacy.html"
     },
     {
       "source": "/terms",
@@ -647,7 +647,7 @@
           "value": "7z-magic.com"
         }
       ],
-      "destination": "/terms.html"
+      "destination": "/main-legal/terms.html"
     },
     {
       "source": "/cookies",
@@ -667,7 +667,7 @@
           "value": "7z-magic.com"
         }
       ],
-      "destination": "/cookies.html"
+      "destination": "/main-legal/cookies.html"
     },
     {
       "source": "/guidelines",
