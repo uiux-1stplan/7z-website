@@ -287,7 +287,7 @@ export default function AcademyBuilderPage() {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px" }}>
         <div>
           <h2 style={{ fontSize: "20px", fontWeight: "800", color: "var(--admin-text-main)" }}>
-            Majara LMS &amp; Curriculum Builder
+            Nexus LMS &amp; Curriculum Builder
           </h2>
           <p style={{ fontSize: "13px", color: "var(--admin-text-dim)", marginTop: "2px" }}>
             Visual, 100% JSON-free curriculum, multi-track CC subtitles &amp; downloadable vault attachments.
@@ -1022,7 +1022,7 @@ export default function AcademyBuilderPage() {
                     style={{ width: "16px", height: "16px" }}
                   />
                   <label htmlFor="coursePublishedCheck" style={{ fontSize: "13px", fontWeight: 600, color: "var(--admin-text-main)", cursor: "pointer" }}>
-                    Publish Course (Active &amp; accessible in Majara Portal)
+                    Publish Course (Active &amp; accessible in Nexus Portal)
                   </label>
                 </div>
 

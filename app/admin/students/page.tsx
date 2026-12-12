@@ -307,7 +307,7 @@ export default function StudentsPage() {
             </div>
             <form onSubmit={handleSaveMatrix}>
               <p style={{ fontSize: "13px", color: "var(--admin-text-muted)", marginBottom: "16px" }}>
-                Toggle which courses this student has access to in Majara Academy.
+                Toggle which courses this student has access to in Nexus Academy.
               </p>
 
               <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "24px" }}>

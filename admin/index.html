@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/admin/brand/tokens/7z-mark.css?v=20261116-7z-dna-v5">
   <link rel="stylesheet" href="/admin/brand/tokens/7z-glass.css?v=20261116-7z-dna-v5">
   <link rel="stylesheet" href="/admin/admin.css?v=20261116-7z-dna-v5">
-  <link rel="stylesheet" href="/admin/majara-admin.css?v=20261128-majara-v1">
+  <link rel="stylesheet" href="/admin/nexus-admin.css?v=20261128-nexus-v1">
 
 <style id="z7-admin-native-scroll-protection">
   /* 7Z Admin: Buttery-smooth, hardware-accelerated native browser scrolling */
@@ -141,11 +141,11 @@
         <span class="nav-label"><strong>Promo Codes</strong><small>Campaigns &amp; Affiliates</small></span>
       </button>
 
-      <button class="nav-item" type="button" data-dashboard-nav="majara-academy">
+      <button class="nav-item" type="button" data-dashboard-nav="nexus-academy">
         <span class="nav-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
         </span>
-        <span class="nav-label"><strong>Majara Academy</strong><small>Courses &amp; Students</small></span>
+        <span class="nav-label"><strong>Nexus Academy</strong><small>Courses &amp; Students</small></span>
       </button>
 
       <button class="nav-item" type="button" data-dashboard-nav="media">
@@ -616,43 +616,43 @@
     </section>
 
     <!-- ================================================================= -->
-    <!-- TAB: MAJARA ACADEMY & COURSES COMMAND (Ø£ÙƒØ§Ø¯ÙŠÙ…ÙŠØ© Ù…Ø¬Ø±Ø© ÙˆØ§Ù„ÙƒÙˆØ±Ø³Ø§Øª)   -->
+    <!-- TAB: NEXUS ACADEMY & COURSES COMMAND (Ø£ÙƒØ§Ø¯ÙŠÙ…ÙŠØ© Ù…Ø¬Ø±Ø© ÙˆØ§Ù„ÙƒÙˆØ±Ø³Ø§Øª)   -->
     <!-- ================================================================= -->
-    <section class="admin-view dashboard-view" id="majara-academy-view" data-dashboard-panel="majara-academy" aria-labelledby="majara-heading" hidden>
+    <section class="admin-view dashboard-view" id="nexus-academy-view" data-dashboard-panel="nexus-academy" aria-labelledby="nexus-heading" hidden>
       <div class="view-intro">
         <div>
-          <span class="eyebrow">MAJARA ACADEMY / PORTAL COMMAND (majara.7z-magic.com)</span>
-          <h2 id="majara-heading">Majara Academy &amp; Student Management</h2>
+          <span class="eyebrow">NEXUS ACADEMY / PORTAL COMMAND (nexus.7z-magic.com)</span>
+          <h2 id="nexus-heading">Nexus Academy &amp; Student Management</h2>
           <p>Full control over masterclasses, modular curriculum lessons, and enrolled students with zero third-party costs.</p>
         </div>
         <div class="engine-actions-row">
-          <button class="button button-primary" type="button" id="majara-add-course-btn">
+          <button class="button button-primary" type="button" id="nexus-add-course-btn">
             + Add New Course
           </button>
-          <button class="button button-secondary" type="button" id="majara-add-student-btn">
+          <button class="button button-secondary" type="button" id="nexus-add-student-btn">
             + Enroll / Add Student
           </button>
-          <button class="button button-secondary" type="button" id="majara-refresh-btn">
+          <button class="button button-secondary" type="button" id="nexus-refresh-btn">
             Refresh Data
           </button>
         </div>
       </div>
 
       <!-- Sub-Navigation Bar -->
-      <nav class="majara-subnav-bar" role="tablist" aria-label="Majara Academy Sub-Navigation">
-        <button class="majara-subnav-btn active is-active" type="button" id="majara-sub-courses-tab" role="tab" aria-selected="true">
-          Courses Manager <span class="majara-counter-badge" id="majara-courses-count">0</span>
+      <nav class="nexus-subnav-bar" role="tablist" aria-label="Nexus Academy Sub-Navigation">
+        <button class="nexus-subnav-btn active is-active" type="button" id="nexus-sub-courses-tab" role="tab" aria-selected="true">
+          Courses Manager <span class="nexus-counter-badge" id="nexus-courses-count">0</span>
         </button>
-        <button class="majara-subnav-btn" type="button" id="majara-sub-lessons-tab" role="tab" aria-selected="false">
-          Curriculum &amp; Lessons Builder <span class="majara-counter-badge" id="majara-lessons-count">0</span>
+        <button class="nexus-subnav-btn" type="button" id="nexus-sub-lessons-tab" role="tab" aria-selected="false">
+          Curriculum &amp; Lessons Builder <span class="nexus-counter-badge" id="nexus-lessons-count">0</span>
         </button>
-        <button class="majara-subnav-btn" type="button" id="majara-sub-students-tab" role="tab" aria-selected="false">
-          Students &amp; Enrollments <span class="majara-counter-badge" id="majara-students-count">0</span>
+        <button class="nexus-subnav-btn" type="button" id="nexus-sub-students-tab" role="tab" aria-selected="false">
+          Students &amp; Enrollments <span class="nexus-counter-badge" id="nexus-students-count">0</span>
         </button>
       </nav>
 
       <!-- 1. COURSES MANAGER SECTION -->
-      <div class="engine-panel engine-table-panel mt-22" id="majara-courses-subpanel">
+      <div class="engine-panel engine-table-panel mt-22" id="nexus-courses-subpanel">
         <div class="engine-panel-head">
           <div>
             <span class="eyebrow">ACADEMY / COURSES MANAGER</span>
@@ -662,7 +662,7 @@
           <span class="engine-live"><i></i> LIVE CATALOG</span>
         </div>
         <div class="engine-table-wrap">
-          <table id="majara-courses-table">
+          <table id="nexus-courses-table">
             <thead>
               <tr>
                 <th>Course</th>
@@ -674,7 +674,7 @@
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody id="majara-courses-tbody">
+            <tbody id="nexus-courses-tbody">
               <!-- Rendered dynamically -->
             </tbody>
           </table>
@@ -682,24 +682,24 @@
       </div>
 
       <!-- 2. CURRICULUM & LESSONS BUILDER SECTION -->
-      <div class="engine-panel engine-table-panel mt-22 hidden" id="majara-lessons-subpanel" hidden>
+      <div class="engine-panel engine-table-panel mt-22 hidden" id="nexus-lessons-subpanel" hidden>
         <div class="engine-panel-head">
           <div>
             <span class="eyebrow">CURRICULUM BUILDER / LESSONS &amp; MODULES</span>
-            <h3 id="majara-current-course-title">Curriculum Structure</h3>
+            <h3 id="nexus-current-course-title">Curriculum Structure</h3>
             <p class="panel-subtitle-muted">Select a course to build modules, add video sources (YouTube/Drive auto ID extract), and attach downloadable resources.</p>
           </div>
           <div class="engine-actions-row">
-            <select id="majara-lessons-course-select" class="form-input">
+            <select id="nexus-lessons-course-select" class="form-input">
               <!-- Courses populated dynamically -->
             </select>
-            <button class="button button-primary" type="button" id="majara-add-lesson-btn">
+            <button class="button button-primary" type="button" id="nexus-add-lesson-btn">
               + Add Lesson
             </button>
           </div>
         </div>
         <div class="engine-table-wrap">
-          <table id="majara-lessons-table">
+          <table id="nexus-lessons-table">
             <thead>
               <tr>
                 <th>#</th>
@@ -712,7 +712,7 @@
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody id="majara-lessons-tbody">
+            <tbody id="nexus-lessons-tbody">
               <!-- Rendered dynamically -->
             </tbody>
           </table>
@@ -720,7 +720,7 @@
       </div>
 
       <!-- 3. STUDENTS & ENROLLMENTS MANAGER SECTION -->
-      <div class="engine-panel engine-table-panel mt-22 hidden" id="majara-students-subpanel" hidden>
+      <div class="engine-panel engine-table-panel mt-22 hidden" id="nexus-students-subpanel" hidden>
         <div class="engine-panel-head">
           <div>
             <span class="eyebrow">STUDENTS &amp; ACCESS CONTROL / ZERO-THIRD-PARTY</span>
@@ -728,11 +728,11 @@
             <p class="panel-subtitle-muted">Manage active student credentials, one-click email copy for Google Drive sharing, and course access status.</p>
           </div>
           <div class="engine-actions-row">
-            <input type="text" id="majara-student-search" placeholder="Search student by name, email, phone..." class="form-input">
+            <input type="text" id="nexus-student-search" placeholder="Search student by name, email, phone..." class="form-input">
           </div>
         </div>
         <div class="engine-table-wrap">
-          <table id="majara-students-table">
+          <table id="nexus-students-table">
             <thead>
               <tr>
                 <th>Student Name</th>
@@ -743,7 +743,7 @@
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody id="majara-students-tbody">
+            <tbody id="nexus-students-tbody">
               <!-- Rendered dynamically -->
             </tbody>
           </table>
@@ -1181,251 +1181,251 @@
   </div>
 </dialog>
 
-<!-- Majara Academy: Course Dialog -->
-<dialog id="majara-course-dialog" class="course-edit-dialog majara-admin-dialog">
-  <form id="majara-course-form">
+<!-- Nexus Academy: Course Dialog -->
+<dialog id="nexus-course-dialog" class="course-edit-dialog nexus-admin-dialog">
+  <form id="nexus-course-form">
     <div class="course-edit-head">
       <div>
-        <span class="eyebrow">MAJARA ACADEMY / MASTERCLASS CONFIG</span>
-        <h2 id="majara-course-dialog-title">Create / Edit Masterclass</h2>
+        <span class="eyebrow">NEXUS ACADEMY / MASTERCLASS CONFIG</span>
+        <h2 id="nexus-course-dialog-title">Create / Edit Masterclass</h2>
       </div>
-      <button type="button" class="course-edit-close" id="majara-course-cancel" aria-label="Close">âœ•</button>
+      <button type="button" class="course-edit-close" id="nexus-course-cancel" aria-label="Close">âœ•</button>
     </div>
-    <input type="hidden" id="majara-course-id">
+    <input type="hidden" id="nexus-course-id">
     
-    <div class="majara-modal-grid">
-      <label class="majara-form-label">
+    <div class="nexus-modal-grid">
+      <label class="nexus-form-label">
         Title (English) *
-        <input type="text" id="majara-course-title-en" required placeholder="Cinematic AI Filmmaking">
+        <input type="text" id="nexus-course-title-en" required placeholder="Cinematic AI Filmmaking">
       </label>
-      <label class="majara-form-label">
+      <label class="nexus-form-label">
         Title (Arabic) *
-        <input type="text" id="majara-course-title-ar" required placeholder="Ù…Ø§Ø³ØªØ± ÙƒÙ„Ø§Ø³ ØµÙ†Ø§Ø¹Ø© Ø§Ù„Ø£ÙÙ„Ø§Ù…">
+        <input type="text" id="nexus-course-title-ar" required placeholder="Ù…Ø§Ø³ØªØ± ÙƒÙ„Ø§Ø³ ØµÙ†Ø§Ø¹Ø© Ø§Ù„Ø£ÙÙ„Ø§Ù…">
       </label>
-      <label class="majara-form-label">
+      <label class="nexus-form-label">
         URL Slug *
-        <input type="text" id="majara-course-slug" required placeholder="cinematic-film">
+        <input type="text" id="nexus-course-slug" required placeholder="cinematic-film">
       </label>
-      <label class="majara-form-label">
+      <label class="nexus-form-label">
         Price (USD)
-        <input type="number" id="majara-course-price" step="1" min="0" value="250">
+        <input type="number" id="nexus-course-price" step="1" min="0" value="250">
       </label>
-      <label class="majara-form-label">
+      <label class="nexus-form-label">
         Storage Source Type
-        <select id="majara-course-source-type">
+        <select id="nexus-course-source-type">
           <option value="mixed">Mixed Sources / Hybrid</option>
           <option value="youtube">YouTube Playlist / Unlisted</option>
           <option value="gdrive">Google Drive Folder</option>
         </select>
       </label>
-      <label class="majara-form-label">
+      <label class="nexus-form-label">
         Cover Poster Image URL
-        <input type="text" id="majara-course-cover" value="/media/posters/film/1.webp">
+        <input type="text" id="nexus-course-cover" value="/media/posters/film/1.webp">
       </label>
-      <label class="majara-form-label majara-field-full">
+      <label class="nexus-form-label nexus-field-full">
         Course Vault / Storage Source (Optional)
-        <input type="url" id="majara-course-drive" placeholder="https://drive.google.com/drive/folders/... or YouTube playlist link">
+        <input type="url" id="nexus-course-drive" placeholder="https://drive.google.com/drive/folders/... or YouTube playlist link">
         <small>Shared repository containing downloadable deliverables and workshop source assets.</small>
       </label>
-      <label class="majara-form-label majara-field-full">
+      <label class="nexus-form-label nexus-field-full">
         Arabic Description
-        <textarea id="majara-course-desc-ar" rows="3" placeholder="ÙˆØµÙ Ø§Ù„Ø¯ÙˆØ±Ø© Ø¨Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©..."></textarea>
+        <textarea id="nexus-course-desc-ar" rows="3" placeholder="ÙˆØµÙ Ø§Ù„Ø¯ÙˆØ±Ø© Ø¨Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©..."></textarea>
       </label>
-      <label class="majara-form-label majara-field-full">
+      <label class="nexus-form-label nexus-field-full">
         English Description
-        <textarea id="majara-course-desc-en" rows="3" placeholder="English course summary..."></textarea>
+        <textarea id="nexus-course-desc-en" rows="3" placeholder="English course summary..."></textarea>
       </label>
-      <label class="majara-checkbox-row">
-        <input type="checkbox" id="majara-course-published" checked>
+      <label class="nexus-checkbox-row">
+        <input type="checkbox" id="nexus-course-published" checked>
         <span>Published &amp; Visible in Academy Portal</span>
       </label>
     </div>
 
     <div class="course-edit-actions">
-      <button type="button" class="button button-secondary" id="majara-course-close-btn">Cancel</button>
+      <button type="button" class="button button-secondary" id="nexus-course-close-btn">Cancel</button>
       <button type="submit" class="button button-primary">Save Masterclass</button>
     </div>
   </form>
 </dialog>
 
-<!-- Majara Academy: Lesson Dialog -->
-<dialog id="majara-lesson-dialog" class="course-edit-dialog majara-admin-dialog">
-  <form id="majara-lesson-form">
+<!-- Nexus Academy: Lesson Dialog -->
+<dialog id="nexus-lesson-dialog" class="course-edit-dialog nexus-admin-dialog">
+  <form id="nexus-lesson-form">
     <div class="course-edit-head">
       <div>
         <span class="eyebrow">CURRICULUM BUILDER / LESSON</span>
-        <h2 id="majara-lesson-dialog-title">Add / Edit Lesson</h2>
+        <h2 id="nexus-lesson-dialog-title">Add / Edit Lesson</h2>
       </div>
-      <button type="button" class="course-edit-close" id="majara-lesson-cancel" aria-label="Close">âœ•</button>
+      <button type="button" class="course-edit-close" id="nexus-lesson-cancel" aria-label="Close">âœ•</button>
     </div>
-    <input type="hidden" id="majara-lesson-id">
-    <input type="hidden" id="majara-lesson-course-id">
+    <input type="hidden" id="nexus-lesson-id">
+    <input type="hidden" id="nexus-lesson-course-id">
 
-    <div class="majara-modal-grid">
-      <label class="majara-form-label">
+    <div class="nexus-modal-grid">
+      <label class="nexus-form-label">
         Module Order #
-        <input type="number" id="majara-lesson-mod-order" min="1" value="1">
+        <input type="number" id="nexus-lesson-mod-order" min="1" value="1">
       </label>
-      <label class="majara-form-label">
+      <label class="nexus-form-label">
         Module Title *
-        <input type="text" id="majara-lesson-mod-title" required placeholder="Ø§Ù„ÙˆØ­Ø¯Ø© 1: Ø§Ù„ØªØ£Ø³ÙŠØ³ ÙˆØ§Ù„Ø±Ø¤ÙŠØ©">
+        <input type="text" id="nexus-lesson-mod-title" required placeholder="Ø§Ù„ÙˆØ­Ø¯Ø© 1: Ø§Ù„ØªØ£Ø³ÙŠØ³ ÙˆØ§Ù„Ø±Ø¤ÙŠØ©">
       </label>
-      <label class="majara-form-label">
+      <label class="nexus-form-label">
         Lesson Order #
-        <input type="number" id="majara-lesson-order" min="1" value="1">
+        <input type="number" id="nexus-lesson-order" min="1" value="1">
       </label>
-      <label class="majara-form-label">
+      <label class="nexus-form-label">
         Duration Label
-        <input type="text" id="majara-lesson-duration" placeholder="15:30">
+        <input type="text" id="nexus-lesson-duration" placeholder="15:30">
       </label>
-      <label class="majara-form-label">
+      <label class="nexus-form-label">
         Lesson Title (English) *
-        <input type="text" id="majara-lesson-title-en" required placeholder="Cinematic Scene Lighting">
+        <input type="text" id="nexus-lesson-title-en" required placeholder="Cinematic Scene Lighting">
       </label>
-      <label class="majara-form-label">
+      <label class="nexus-form-label">
         Lesson Title (Arabic) *
-        <input type="text" id="majara-lesson-title-ar" required placeholder="Ø§Ù„Ø¥Ø¶Ø§Ø¡Ø© ÙˆØ§Ù„Ù…Ø´Ù‡Ø¯ Ø§Ù„Ø³ÙŠÙ†Ù…Ø§Ø¦ÙŠ">
+        <input type="text" id="nexus-lesson-title-ar" required placeholder="Ø§Ù„Ø¥Ø¶Ø§Ø¡Ø© ÙˆØ§Ù„Ù…Ø´Ù‡Ø¯ Ø§Ù„Ø³ÙŠÙ†Ù…Ø§Ø¦ÙŠ">
       </label>
-      <label class="majara-form-label">
+      <label class="nexus-form-label">
         Video Host
-        <select id="majara-lesson-source-type">
+        <select id="nexus-lesson-source-type">
           <option value="youtube">YouTube Unlisted / Private</option>
           <option value="gdrive">Google Drive Video</option>
         </select>
       </label>
-      <label class="majara-form-label">
+      <label class="nexus-form-label">
         Video URL or ID (Auto-extracted) *
-        <input type="text" id="majara-lesson-source-id" required placeholder="Paste YouTube link or Drive URL">
-        <small id="majara-lesson-source-helper" class="text-muted d-block mt-1"></small>
+        <input type="text" id="nexus-lesson-source-id" required placeholder="Paste YouTube link or Drive URL">
+        <small id="nexus-lesson-source-helper" class="text-muted d-block mt-1"></small>
       </label>
-      <label class="majara-form-label majara-field-full">
+      <label class="nexus-form-label nexus-field-full">
         Lesson Summary &amp; Notes
-        <textarea id="majara-lesson-summary" rows="3" placeholder="Detailed notes for students to read..."></textarea>
+        <textarea id="nexus-lesson-summary" rows="3" placeholder="Detailed notes for students to read..."></textarea>
       </label>
 
       <!-- Subtitles & Captions (CC) Section -->
-      <div class="majara-captions-builder-box majara-field-full">
-        <div class="majara-builder-head">
-          <span class="majara-form-label">Subtitles &amp; Captions (CC)</span>
+      <div class="nexus-captions-builder-box nexus-field-full">
+        <div class="nexus-builder-head">
+          <span class="nexus-form-label">Subtitles &amp; Captions (CC)</span>
           <small class="text-muted">Add multi-language captions via URL or paste raw WebVTT / SRT text ($0 storage).</small>
         </div>
-        <div class="majara-cap-inputs-row">
-          <label class="majara-form-label">
+        <div class="nexus-cap-inputs-row">
+          <label class="nexus-form-label">
             Language
-            <select id="majara-cap-lang-select">
+            <select id="nexus-cap-lang-select">
               <option value="en">English (en)</option>
               <option value="ar">Ø§Ù„Ø¹Ø±Ø¨ÙŠØ© (ar)</option>
               <option value="fr">FranÃ§ais (fr)</option>
               <option value="es">EspaÃ±ol (es)</option>
             </select>
           </label>
-          <label class="majara-form-label">
+          <label class="nexus-form-label">
             Track Label
-            <input type="text" id="majara-cap-label-input" placeholder="e.g. English [CC]">
+            <input type="text" id="nexus-cap-label-input" placeholder="e.g. English [CC]">
           </label>
-          <label class="majara-form-label majara-field-full">
+          <label class="nexus-form-label nexus-field-full">
             Subtitle Source URL (.vtt / .srt link)
-            <input type="url" id="majara-cap-url-input" placeholder="https://.../subtitles.vtt">
+            <input type="url" id="nexus-cap-url-input" placeholder="https://.../subtitles.vtt">
           </label>
-          <label class="majara-form-label majara-field-full">
+          <label class="nexus-form-label nexus-field-full">
             Or Paste Raw WebVTT / SRT Subtitle Text
-            <textarea id="majara-cap-text-input" rows="2" placeholder="WEBVTT&#10;&#10;00:00:01.000 --> 00:00:05.000&#10;Welcome to this masterclass..."></textarea>
+            <textarea id="nexus-cap-text-input" rows="2" placeholder="WEBVTT&#10;&#10;00:00:01.000 --> 00:00:05.000&#10;Welcome to this masterclass..."></textarea>
           </label>
-          <div class="majara-field-full">
-            <button type="button" class="button button-secondary" id="majara-cap-add-btn">+ Add Subtitle Track</button>
+          <div class="nexus-field-full">
+            <button type="button" class="button button-secondary" id="nexus-cap-add-btn">+ Add Subtitle Track</button>
           </div>
         </div>
-        <div id="majara-cap-tags-container" class="majara-cap-tags-container"></div>
-        <input type="hidden" id="majara-lesson-captions" value="[]">
+        <div id="nexus-cap-tags-container" class="nexus-cap-tags-container"></div>
+        <input type="hidden" id="nexus-lesson-captions" value="[]">
       </div>
       
       <!-- Visual Downloadable Attachments Builder (.pptx, .docx, .xlsx, .pdf, .zip) -->
-      <div class="majara-resource-builder-box majara-field-full">
-        <div class="majara-builder-head">
-          <span class="majara-form-label">Downloadable Lesson Attachments (.pptx, .docx, .xlsx, .pdf, .zip)</span>
+      <div class="nexus-resource-builder-box nexus-field-full">
+        <div class="nexus-builder-head">
+          <span class="nexus-form-label">Downloadable Lesson Attachments (.pptx, .docx, .xlsx, .pdf, .zip)</span>
           <small class="text-muted">Upload directly from computer or enter external URL with auto file-type detection.</small>
         </div>
-        <div class="majara-res-inputs-row">
-          <label class="majara-form-label">
+        <div class="nexus-res-inputs-row">
+          <label class="nexus-form-label">
             Attachment Title
-            <input type="text" id="majara-res-name-input" placeholder="e.g. Cinematic Lighting Deck (PPTX)">
+            <input type="text" id="nexus-res-name-input" placeholder="e.g. Cinematic Lighting Deck (PPTX)">
           </label>
-          <label class="majara-form-label">
+          <label class="nexus-form-label">
             Direct Link / File URL
-            <input type="url" id="majara-res-url-input" placeholder="https://drive.google.com/file/... or link">
+            <input type="url" id="nexus-res-url-input" placeholder="https://drive.google.com/file/... or link">
           </label>
-          <div class="majara-res-actions-col">
-            <input type="file" id="majara-res-file-picker" accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.zip" class="hidden" hidden>
-            <button type="button" class="button button-secondary" id="majara-res-browse-btn">ðŸ“ Choose File</button>
-            <button type="button" class="button button-secondary majara-res-btn-add" id="majara-res-add-btn">+ Add</button>
+          <div class="nexus-res-actions-col">
+            <input type="file" id="nexus-res-file-picker" accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.zip" class="hidden" hidden>
+            <button type="button" class="button button-secondary" id="nexus-res-browse-btn">ðŸ“ Choose File</button>
+            <button type="button" class="button button-secondary nexus-res-btn-add" id="nexus-res-add-btn">+ Add</button>
           </div>
         </div>
-        <div id="majara-res-tags-container" class="majara-res-tags-container"></div>
-        <input type="hidden" id="majara-lesson-resources" value="[]">
+        <div id="nexus-res-tags-container" class="nexus-res-tags-container"></div>
+        <input type="hidden" id="nexus-lesson-resources" value="[]">
       </div>
 
-      <label class="majara-checkbox-row">
-        <input type="checkbox" id="majara-lesson-preview">
+      <label class="nexus-checkbox-row">
+        <input type="checkbox" id="nexus-lesson-preview">
         <span>Free Preview Lesson (Unauthenticated Students Can Watch)</span>
       </label>
     </div>
 
     <div class="course-edit-actions">
-      <button type="button" class="button button-secondary" id="majara-lesson-close-btn">Cancel</button>
+      <button type="button" class="button button-secondary" id="nexus-lesson-close-btn">Cancel</button>
       <button type="submit" class="button button-primary">Save Lesson</button>
     </div>
   </form>
 </dialog>
 
-<!-- Majara Academy: Student Dialog -->
-<dialog id="majara-student-dialog" class="course-edit-dialog majara-admin-dialog">
-  <form id="majara-student-form">
+<!-- Nexus Academy: Student Dialog -->
+<dialog id="nexus-student-dialog" class="course-edit-dialog nexus-admin-dialog">
+  <form id="nexus-student-form">
     <div class="course-edit-head">
       <div>
         <span class="eyebrow">STUDENT ACCESS / ENROLLMENT MATRIX</span>
-        <h2 id="majara-student-dialog-title">Enroll / Edit Student Record</h2>
+        <h2 id="nexus-student-dialog-title">Enroll / Edit Student Record</h2>
       </div>
-      <button type="button" class="course-edit-close" id="majara-student-cancel" aria-label="Close">âœ•</button>
+      <button type="button" class="course-edit-close" id="nexus-student-cancel" aria-label="Close">âœ•</button>
     </div>
-    <input type="hidden" id="majara-student-id">
+    <input type="hidden" id="nexus-student-id">
 
-    <div class="majara-modal-grid">
-      <label class="majara-form-label">
+    <div class="nexus-modal-grid">
+      <label class="nexus-form-label">
         Full Name *
-        <input type="text" id="majara-student-name" required placeholder="Student Name">
+        <input type="text" id="nexus-student-name" required placeholder="Student Name">
       </label>
-      <label class="majara-form-label">
+      <label class="nexus-form-label">
         Email Address *
-        <input type="email" id="majara-student-email" required placeholder="student@example.com">
+        <input type="email" id="nexus-student-email" required placeholder="student@example.com">
       </label>
-      <label class="majara-form-label">
+      <label class="nexus-form-label">
         Phone / WhatsApp
-        <input type="text" id="majara-student-phone" placeholder="+96279...">
+        <input type="text" id="nexus-student-phone" placeholder="+96279...">
       </label>
-      <label class="majara-form-label">
+      <label class="nexus-form-label">
         Initial Password (Optional)
-        <input type="password" id="majara-student-password" placeholder="Leave blank to let student set it">
+        <input type="password" id="nexus-student-password" placeholder="Leave blank to let student set it">
       </label>
 
       <!-- Student Multi-Course Access Matrix -->
-      <div class="majara-field-full">
-        <div class="majara-matrix-header">
-          <span class="majara-form-label">Course Access Permissions Matrix</span>
+      <div class="nexus-field-full">
+        <div class="nexus-matrix-header">
+          <span class="nexus-form-label">Course Access Permissions Matrix</span>
           <small class="text-muted">Toggle masterclass clearance for this student (instantly effective in student portal).</small>
         </div>
-        <div class="majara-permissions-matrix-box" id="majara-student-matrix-container">
+        <div class="nexus-permissions-matrix-box" id="nexus-student-matrix-container">
           <!-- Populated dynamically with all courses and instant toggles -->
         </div>
       </div>
 
-      <label class="majara-checkbox-row">
-        <input type="checkbox" id="majara-student-activation" checked>
+      <label class="nexus-checkbox-row">
+        <input type="checkbox" id="nexus-student-activation" checked>
         <span>Send Activation &amp; Portal Login Email Immediately (100% English VIP Pass)</span>
       </label>
     </div>
 
     <div class="course-edit-actions">
-      <button type="button" class="button button-secondary" id="majara-student-close-btn">Cancel</button>
+      <button type="button" class="button button-secondary" id="nexus-student-close-btn">Cancel</button>
       <button type="submit" class="button button-primary">Save &amp; Enroll</button>
     </div>
   </form>
@@ -1434,7 +1434,7 @@
 <script src="/admin/admin.js?v=20261116-7z-dna-v5"></script>
 <script src="/admin/course-engine.js?v=20261116-7z-dna-v5"></script>
 <script src="/admin/dashboard-v2.js?v=20261116-7z-dna-v5"></script>
-<script src="/admin/majara-engine.js?v=20261128-majara-v2"></script>
+<script src="/admin/nexus-engine.js?v=20261128-nexus-v2"></script>
 <script src="/admin/private-file-upload.bundle.js?v=20261116-7z-dna-v5"></script>
 <script src="/admin/native-clients.js?v=20261116-7z-dna-v5"></script>
 <script src="/admin/admin-files.js?v=20261116-7z-dna-v5"></script>

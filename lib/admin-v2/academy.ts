@@ -95,8 +95,8 @@ export async function POST(req: Request) {
             500,
             ${validated.titleEn},
             ${validated.titleAr},
-            'Course access activated in Majara Academy upon registration and payment verification.',
-            'تفعيل الوصول للدورة في منصة مجرة فور إتمام التسجيل ومراجعة الدفع.',
+            'Course access activated in Nexus Academy upon registration and payment verification.',
+            'تفعيل الوصول للدورة في منصة 7Z Nexus فور إتمام التسجيل ومراجعة الدفع.',
             ${validated.whopUrl || null},
             ${validated.isPublished},
             NOW()

@@ -16,21 +16,21 @@ import {
   saveAffiliateDual,
   sendPaymentApprovedEmail,
   sendPaymentRejectedEmail,
-  getMajaraCourses,
-  getMajaraCourseByIdOrSlug,
-  saveMajaraCourse,
-  deleteMajaraCourse,
-  getMajaraLessons,
-  getMajaraLesson,
-  saveMajaraLesson,
-  deleteMajaraLesson,
-  getMajaraStudents,
-  getMajaraStudentById,
-  getMajaraStudentByEmail,
-  saveMajaraStudent,
-  deleteMajaraStudent,
-  setMajaraEnrollment,
-  deleteMajaraEnrollment,
+  getNexusCourses,
+  getNexusCourseByIdOrSlug,
+  saveNexusCourse,
+  deleteNexusCourse,
+  getNexusLessons,
+  getNexusLesson,
+  saveNexusLesson,
+  deleteNexusLesson,
+  getNexusStudents,
+  getNexusStudentById,
+  getNexusStudentByEmail,
+  saveNexusStudent,
+  deleteNexusStudent,
+  setNexusEnrollment,
+  deleteNexusEnrollment,
   enrollStudentByPurchase
 } from "../academy-engine.mjs";
 import { get } from "@vercel/blob";
@@ -995,6 +995,7 @@ async function getAccounting(sql) {
 
 export default async function handler(req, res) {
   try {
+    const normalizeAcademyAction = (value) => String(value || "").toLowerCase().replace(/majara/g, "nexus");
     let gate;
     try {
       gate = await requireAdmin(toWebRequest(req));
@@ -1020,6 +1021,8 @@ export default async function handler(req, res) {
     }
 
     if (req.method === "GET") {
+      const queryAction = normalizeAcademyAction(req.query?.action);
+      const queryView = normalizeAcademyAction(req.query?.view);
       if (req.query?.action === "receipt" || req.query?.view === "receipt") {
         const id = text(req.query.id, 64);
         let receiptBase64 = "";
@@ -1106,17 +1109,17 @@ export default async function handler(req, res) {
         return send(res, 200, accountingData);
       }
 
-      if (req.query?.action === "majara-data" || req.query?.view === "majara-data") {
+      if (queryAction === "nexus-data" || queryView === "nexus-data") {
         const [courses, students] = await Promise.all([
-          getMajaraCourses(),
-          getMajaraStudents()
+          getNexusCourses(),
+          getNexusStudents()
         ]);
         return send(res, 200, { ok: true, courses: courses || [], students: students || [] });
       }
 
-      if (req.query?.action === "majara-lessons" || req.query?.view === "majara-lessons") {
+      if (queryAction === "nexus-lessons" || queryView === "nexus-lessons") {
         const courseId = text(req.query.courseId || req.query.id, 64);
-        const lessons = await getMajaraLessons(courseId);
+        const lessons = await getNexusLessons(courseId);
         return send(res, 200, { ok: true, lessons: lessons || [] });
       }
 
@@ -1125,59 +1128,60 @@ export default async function handler(req, res) {
     }
 
     const body = bodyOf(req);
+    body.action = normalizeAcademyAction(body.action);
 
     // =========================================================================
-    // MAJARA ACADEMY ADMIN POST ACTIONS
+    // NEXUS ACADEMY ADMIN POST ACTIONS
     // =========================================================================
-    if (body.action === "save-majara-course" || body.action === "create-majara-course" || body.action === "update-majara-course") {
+    if (body.action === "save-nexus-course" || body.action === "create-nexus-course" || body.action === "update-nexus-course") {
       try {
-        const saved = await saveMajaraCourse(body);
+        const saved = await saveNexusCourse(body);
         return send(res, 200, { ok: true, course: saved });
       } catch (err) {
         return send(res, 500, { ok: false, error: err.message });
       }
     }
 
-    if (body.action === "delete-majara-course") {
+    if (body.action === "delete-nexus-course") {
       try {
-        const result = await deleteMajaraCourse(body.id || body.courseId);
+        const result = await deleteNexusCourse(body.id || body.courseId);
         return send(res, 200, { ok: true, ...result });
       } catch (err) {
         return send(res, 500, { ok: false, error: err.message });
       }
     }
 
-    if (body.action === "save-majara-lesson" || body.action === "create-majara-lesson" || body.action === "update-majara-lesson") {
+    if (body.action === "save-nexus-lesson" || body.action === "create-nexus-lesson" || body.action === "update-nexus-lesson") {
       try {
-        const saved = await saveMajaraLesson(body);
+        const saved = await saveNexusLesson(body);
         return send(res, 200, { ok: true, lesson: saved });
       } catch (err) {
         return send(res, 500, { ok: false, error: err.message });
       }
     }
 
-    if (body.action === "delete-majara-lesson") {
+    if (body.action === "delete-nexus-lesson") {
       try {
-        const result = await deleteMajaraLesson(body.id || body.lessonId);
+        const result = await deleteNexusLesson(body.id || body.lessonId);
         return send(res, 200, { ok: true, ...result });
       } catch (err) {
         return send(res, 500, { ok: false, error: err.message });
       }
     }
 
-    if (body.action === "save-majara-student" || body.action === "create-majara-student" || body.action === "update-majara-student") {
+    if (body.action === "save-nexus-student" || body.action === "create-nexus-student" || body.action === "update-nexus-student") {
       try {
-        const saved = await saveMajaraStudent(body);
+        const saved = await saveNexusStudent(body);
         if (Array.isArray(body.permissions)) {
           for (const perm of body.permissions) {
             if (perm.granted) {
-              await setMajaraEnrollment(saved.id, perm.courseId, "active", "admin_matrix");
+              await setNexusEnrollment(saved.id, perm.courseId, "active", "admin_matrix");
             } else {
-              await deleteMajaraEnrollment(saved.id, perm.courseId);
+              await deleteNexusEnrollment(saved.id, perm.courseId);
             }
           }
         } else if (body.courseId) {
-          await setMajaraEnrollment(saved.id, body.courseId, "active", "admin_manual");
+          await setNexusEnrollment(saved.id, body.courseId, "active", "admin_manual");
         }
         let activationLink = null;
         if (body.sendActivation) {
@@ -1240,19 +1244,19 @@ export default async function handler(req, res) {
       }
     }
 
-    if (body.action === "delete-majara-student") {
+    if (body.action === "delete-nexus-student") {
       try {
-        const result = await deleteMajaraStudent(body.id || body.studentId);
+        const result = await deleteNexusStudent(body.id || body.studentId);
         return send(res, 200, { ok: true, ...result });
       } catch (err) {
         return send(res, 500, { ok: false, error: err.message });
       }
     }
 
-    if (body.action === "toggle-majara-enrollment") {
+    if (body.action === "toggle-nexus-enrollment") {
       try {
         const status = body.status === "suspended" ? "suspended" : "active";
-        const enrollment = await setMajaraEnrollment(body.studentId, body.courseId, status, "admin");
+        const enrollment = await setNexusEnrollment(body.studentId, body.courseId, status, "admin");
         return send(res, 200, { ok: true, enrollment });
       } catch (err) {
         return send(res, 500, { ok: false, error: err.message });
@@ -1261,7 +1265,7 @@ export default async function handler(req, res) {
 
     if (body.action === "send-student-activation") {
       try {
-        const student = await getMajaraStudentById(body.studentId || body.id) || await getMajaraStudentByEmail(body.email);
+        const student = await getNexusStudentById(body.studentId || body.id) || await getNexusStudentByEmail(body.email);
         if (!student) return send(res, 404, { ok: false, error: "Student not found" });
         const resAct = await enrollStudentByPurchase({
           fullName: student.full_name,
@@ -1844,7 +1848,7 @@ export default async function handler(req, res) {
           reference: registration.payment_reference || `7Z-REG-${registration.id}`
         }).catch((err) => console.error("Admin approve email error:", err.message));
 
-        // Auto-enroll in Majara Academy and send student portal login / activation
+        // Auto-enroll in Nexus Academy and send student portal login / activation
         try {
           await enrollStudentByPurchase({
             fullName: registration.full_name,

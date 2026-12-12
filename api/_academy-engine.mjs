@@ -487,7 +487,7 @@ export async function ensureDbSchema() {
       console.warn("Coupon migration notice:", e.message);
     }
 
-    // 8. Majara Academy 5-Core Tables Auto-Migration (Zero-Cost Production Schema)
+    // 8. Nexus Academy 5-Core Tables Auto-Migration (Zero-Cost Production Schema)
     try {
       await sql`CREATE EXTENSION IF NOT EXISTS pgcrypto;`;
       await sql`
@@ -594,7 +594,7 @@ export async function ensureDbSchema() {
         }
       }
     } catch (e) {
-      console.warn("Majara schema auto-migration notice:", e.message);
+      console.warn("Nexus schema auto-migration notice:", e.message);
     }
   } catch (err) {
     console.warn("Neon DB schema initialization warning (will use local fallback):", err.message);
@@ -1102,7 +1102,7 @@ export async function trigger20RegistrationExcelReport(allRegistrations, totalCo
 
 
 // =============================================================================
-// MAJARA ACADEMY FULL-STACK ENGINE METHODS
+// NEXUS ACADEMY FULL-STACK ENGINE METHODS
 // Dual-Stack: PostgreSQL Neon Serverless + Local JSON Fallback Resilience
 // Single-Session Lock, Dynamic Forensic Watermark Data, Strict CSP
 // =============================================================================
@@ -1152,7 +1152,7 @@ export function extractVideoSource(inputUrlOrId, preferredType = null) {
   };
 }
 
-export async function getMajaraCourses(publishedOnly = false) {
+export async function getNexusCourses(publishedOnly = false) {
   await ensureDbSchema().catch(() => {});
   const sql = getSqlClient();
   if (sql) {
@@ -1162,7 +1162,7 @@ export async function getMajaraCourses(publishedOnly = false) {
         : await sql`SELECT * FROM academy_courses ORDER BY created_at ASC;`;
       if (rows && rows.length > 0) return rows;
     } catch (e) {
-      console.warn("SQL getMajaraCourses fallback notice:", e.message);
+      console.warn("SQL getNexusCourses fallback notice:", e.message);
     }
   }
 
@@ -1171,7 +1171,7 @@ export async function getMajaraCourses(publishedOnly = false) {
   return publishedOnly ? list.filter(c => c.is_published) : list;
 }
 
-export async function getMajaraCourseByIdOrSlug(idOrSlug) {
+export async function getNexusCourseByIdOrSlug(idOrSlug) {
   if (!idOrSlug) return null;
   await ensureDbSchema().catch(() => {});
   const sql = getSqlClient();
@@ -1185,7 +1185,7 @@ export async function getMajaraCourseByIdOrSlug(idOrSlug) {
         : await sql`SELECT * FROM academy_courses WHERE slug = ${needle} OR id::text = ${needle} LIMIT 1;`;
       if (rows && rows.length > 0) return rows[0];
     } catch (e) {
-      console.warn("SQL getMajaraCourseByIdOrSlug notice:", e.message);
+      console.warn("SQL getNexusCourseByIdOrSlug notice:", e.message);
     }
   }
 
@@ -1193,7 +1193,7 @@ export async function getMajaraCourseByIdOrSlug(idOrSlug) {
   return (local.courses || []).find(c => String(c.id) === needle || String(c.slug) === needle) || null;
 }
 
-export async function saveMajaraCourse(courseData) {
+export async function saveNexusCourse(courseData) {
   await ensureDbSchema().catch(() => {});
   const sql = getSqlClient();
   const local = readLocalData();
@@ -1231,7 +1231,7 @@ export async function saveMajaraCourse(courseData) {
       `;
       if (r) saved = r;
     } catch (e) {
-      console.warn("SQL saveMajaraCourse fallback notice:", e.message);
+      console.warn("SQL saveNexusCourse fallback notice:", e.message);
     }
   }
 
@@ -1258,7 +1258,7 @@ export async function saveMajaraCourse(courseData) {
   return saved || item;
 }
 
-export async function deleteMajaraCourse(courseId) {
+export async function deleteNexusCourse(courseId) {
   await ensureDbSchema().catch(() => {});
   const sql = getSqlClient();
   const needle = String(courseId).trim();
@@ -1272,7 +1272,7 @@ export async function deleteMajaraCourse(courseId) {
         await sql`DELETE FROM academy_courses WHERE slug = ${needle} OR id::text = ${needle};`;
       }
     } catch (e) {
-      console.warn("SQL deleteMajaraCourse notice:", e.message);
+      console.warn("SQL deleteNexusCourse notice:", e.message);
     }
   }
 
@@ -1283,7 +1283,7 @@ export async function deleteMajaraCourse(courseId) {
   return { ok: true, deletedId: needle };
 }
 
-export async function getMajaraLessons(courseId) {
+export async function getNexusLessons(courseId) {
   if (!courseId) return [];
   await ensureDbSchema().catch(() => {});
   const sql = getSqlClient();
@@ -1291,7 +1291,7 @@ export async function getMajaraLessons(courseId) {
 
   if (sql) {
     try {
-      const course = await getMajaraCourseByIdOrSlug(needle);
+      const course = await getNexusCourseByIdOrSlug(needle);
       const cId = course?.id || needle;
       const rows = await sql`
         SELECT * FROM academy_lessons 
@@ -1300,7 +1300,7 @@ export async function getMajaraLessons(courseId) {
       `;
       if (rows && rows.length > 0) return rows;
     } catch (e) {
-      console.warn("SQL getMajaraLessons fallback notice:", e.message);
+      console.warn("SQL getNexusLessons fallback notice:", e.message);
     }
   }
 
@@ -1310,7 +1310,7 @@ export async function getMajaraLessons(courseId) {
     .sort((a, b) => (a.module_order - b.module_order) || (a.lesson_order - b.lesson_order));
 }
 
-export async function getMajaraLesson(lessonId) {
+export async function getNexusLesson(lessonId) {
   if (!lessonId) return null;
   await ensureDbSchema().catch(() => {});
   const sql = getSqlClient();
@@ -1324,7 +1324,7 @@ export async function getMajaraLesson(lessonId) {
         : await sql`SELECT * FROM academy_lessons WHERE id::text = ${needle} LIMIT 1;`;
       if (rows && rows.length > 0) return rows[0];
     } catch (e) {
-      console.warn("SQL getMajaraLesson notice:", e.message);
+      console.warn("SQL getNexusLesson notice:", e.message);
     }
   }
 
@@ -1332,7 +1332,7 @@ export async function getMajaraLesson(lessonId) {
   return (local.lessons || []).find(l => String(l.id) === needle) || null;
 }
 
-export async function saveMajaraLesson(lessonData) {
+export async function saveNexusLesson(lessonData) {
   await ensureDbSchema().catch(() => {});
   const sql = getSqlClient();
   const local = readLocalData();
@@ -1393,7 +1393,7 @@ export async function saveMajaraLesson(lessonData) {
         if (r) saved = r;
       }
     } catch (e) {
-      console.warn("SQL saveMajaraLesson notice:", e.message);
+      console.warn("SQL saveNexusLesson notice:", e.message);
     }
   }
 
@@ -1422,7 +1422,7 @@ export async function saveMajaraLesson(lessonData) {
   return saved || item;
 }
 
-export async function deleteMajaraLesson(lessonId) {
+export async function deleteNexusLesson(lessonId) {
   await ensureDbSchema().catch(() => {});
   const sql = getSqlClient();
   const needle = String(lessonId).trim();
@@ -1436,7 +1436,7 @@ export async function deleteMajaraLesson(lessonId) {
         await sql`DELETE FROM academy_lessons WHERE id::text = ${needle};`;
       }
     } catch (e) {
-      console.warn("SQL deleteMajaraLesson notice:", e.message);
+      console.warn("SQL deleteNexusLesson notice:", e.message);
     }
   }
 
@@ -1447,7 +1447,7 @@ export async function deleteMajaraLesson(lessonId) {
   return { ok: true, deletedId: needle };
 }
 
-export async function getMajaraStudents() {
+export async function getNexusStudents() {
   await ensureDbSchema().catch(() => {});
   const sql = getSqlClient();
   if (sql) {
@@ -1477,7 +1477,7 @@ export async function getMajaraStudents() {
       `;
       if (rows && rows.length > 0) return rows;
     } catch (e) {
-      console.warn("SQL getMajaraStudents fallback notice:", e.message);
+      console.warn("SQL getNexusStudents fallback notice:", e.message);
     }
   }
 
@@ -1503,7 +1503,7 @@ export async function getMajaraStudents() {
   });
 }
 
-export async function getMajaraStudentByEmail(email) {
+export async function getNexusStudentByEmail(email) {
   if (!email) return null;
   await ensureDbSchema().catch(() => {});
   const normEmail = String(email).trim().toLowerCase();
@@ -1514,7 +1514,7 @@ export async function getMajaraStudentByEmail(email) {
       const rows = await sql`SELECT * FROM academy_students WHERE LOWER(TRIM(email)) = ${normEmail} LIMIT 1;`;
       if (rows && rows.length > 0) return rows[0];
     } catch (e) {
-      console.warn("SQL getMajaraStudentByEmail notice:", e.message);
+      console.warn("SQL getNexusStudentByEmail notice:", e.message);
     }
   }
 
@@ -1522,7 +1522,7 @@ export async function getMajaraStudentByEmail(email) {
   return (local.students || []).find(s => String(s.email).trim().toLowerCase() === normEmail) || null;
 }
 
-export async function getMajaraStudentById(id) {
+export async function getNexusStudentById(id) {
   if (!id) return null;
   await ensureDbSchema().catch(() => {});
   const needle = String(id).trim();
@@ -1536,7 +1536,7 @@ export async function getMajaraStudentById(id) {
         : await sql`SELECT * FROM academy_students WHERE id::text = ${needle} LIMIT 1;`;
       if (rows && rows.length > 0) return rows[0];
     } catch (e) {
-      console.warn("SQL getMajaraStudentById notice:", e.message);
+      console.warn("SQL getNexusStudentById notice:", e.message);
     }
   }
 
@@ -1544,7 +1544,7 @@ export async function getMajaraStudentById(id) {
   return (local.students || []).find(s => String(s.id) === needle) || null;
 }
 
-export async function saveMajaraStudent(studentData) {
+export async function saveNexusStudent(studentData) {
   await ensureDbSchema().catch(() => {});
   const sql = getSqlClient();
   const local = readLocalData();
@@ -1575,7 +1575,7 @@ export async function saveMajaraStudent(studentData) {
       `;
       if (r) saved = r;
     } catch (e) {
-      console.warn("SQL saveMajaraStudent notice:", e.message);
+      console.warn("SQL saveNexusStudent notice:", e.message);
     }
   }
 
@@ -1599,7 +1599,7 @@ export async function saveMajaraStudent(studentData) {
   return saved || item;
 }
 
-export async function deleteMajaraStudent(studentId) {
+export async function deleteNexusStudent(studentId) {
   await ensureDbSchema().catch(() => {});
   const sql = getSqlClient();
   const needle = String(studentId).trim();
@@ -1613,7 +1613,7 @@ export async function deleteMajaraStudent(studentId) {
         await sql`DELETE FROM academy_students WHERE id::text = ${needle};`;
       }
     } catch (e) {
-      console.warn("SQL deleteMajaraStudent notice:", e.message);
+      console.warn("SQL deleteNexusStudent notice:", e.message);
     }
   }
 
@@ -1625,13 +1625,13 @@ export async function deleteMajaraStudent(studentId) {
   return { ok: true, deletedId: needle };
 }
 
-export async function setMajaraEnrollment(studentId, courseId, status = "active", grantedBy = "admin") {
+export async function setNexusEnrollment(studentId, courseId, status = "active", grantedBy = "admin") {
   await ensureDbSchema().catch(() => {});
   const sql = getSqlClient();
   const local = readLocalData();
 
-  const student = await getMajaraStudentById(studentId) || (local.students || []).find(s => String(s.id) === String(studentId) || String(s.email) === String(studentId));
-  const course = await getMajaraCourseByIdOrSlug(courseId) || (local.courses || []).find(c => String(c.id) === String(courseId) || String(c.slug) === String(courseId));
+  const student = await getNexusStudentById(studentId) || (local.students || []).find(s => String(s.id) === String(studentId) || String(s.email) === String(studentId));
+  const course = await getNexusCourseByIdOrSlug(courseId) || (local.courses || []).find(c => String(c.id) === String(courseId) || String(c.slug) === String(courseId));
 
   if (!student || !course) {
     throw new Error(`Student or Course not found (student: ${studentId}, course: ${courseId})`);
@@ -1654,7 +1654,7 @@ export async function setMajaraEnrollment(studentId, courseId, status = "active"
       `;
       if (r) saved = r;
     } catch (e) {
-      console.warn("SQL setMajaraEnrollment notice:", e.message);
+      console.warn("SQL setNexusEnrollment notice:", e.message);
     }
   }
 
@@ -1674,7 +1674,7 @@ export async function setMajaraEnrollment(studentId, courseId, status = "active"
   return saved || item;
 }
 
-export async function deleteMajaraEnrollment(studentId, courseId) {
+export async function deleteNexusEnrollment(studentId, courseId) {
   await ensureDbSchema().catch(() => {});
   const sql = getSqlClient();
   const local = readLocalData();
@@ -1686,7 +1686,7 @@ export async function deleteMajaraEnrollment(studentId, courseId) {
         WHERE (student_id::text = ${String(studentId)}) AND (course_id::text = ${String(courseId)});
       `;
     } catch (e) {
-      console.warn("SQL deleteMajaraEnrollment notice:", e.message);
+      console.warn("SQL deleteNexusEnrollment notice:", e.message);
     }
   }
 
@@ -1867,7 +1867,7 @@ export async function generateStudentSession(studentId, ip = "") {
 // Single-Session Lock Verifier: Fails immediately if token was superseded by a newer login
 export async function verifyStudentSession(studentId, sessionToken) {
   if (!studentId || !sessionToken) return null;
-  const student = await getMajaraStudentById(studentId) || (readLocalData().students || []).find(s => String(s.id) === String(studentId));
+  const student = await getNexusStudentById(studentId) || (readLocalData().students || []).find(s => String(s.id) === String(studentId));
   if (!student) return null;
 
   if (String(student.active_session_token) !== String(sessionToken)) {
@@ -1883,11 +1883,11 @@ export async function enrollStudentByPurchase({ fullName, email, phone, courseId
   const normEmail = String(email).trim().toLowerCase();
   const isEn = language === "en";
 
-  let student = await getMajaraStudentByEmail(normEmail);
+  let student = await getNexusStudentByEmail(normEmail);
   const isNew = !student;
 
   if (!student) {
-    student = await saveMajaraStudent({
+    student = await saveNexusStudent({
       full_name: fullName || "Valued Student",
       email: normEmail,
       phone: phone || "",
@@ -1896,12 +1896,12 @@ export async function enrollStudentByPurchase({ fullName, email, phone, courseId
   }
 
   // Resolve matching course
-  const course = await getMajaraCourseByIdOrSlug(courseId) ||
-                 await getMajaraCourseByIdOrSlug("cinematic-film") ||
-                 (await getMajaraCourses())[0];
+  const course = await getNexusCourseByIdOrSlug(courseId) ||
+                 await getNexusCourseByIdOrSlug("cinematic-film") ||
+                 (await getNexusCourses())[0];
 
   if (course && student) {
-    await setMajaraEnrollment(student.id, course.id, "active", "purchase_auto");
+    await setNexusEnrollment(student.id, course.id, "active", "purchase_auto");
   }
 
   // Generate activation/reset token for student
@@ -1914,7 +1914,7 @@ export async function enrollStudentByPurchase({ fullName, email, phone, courseId
   }
 
   // Dispatch Welcome/Activation Email via Zoho SMTP
-  const activationLink = `https://majara.7z-magic.com/learn/?activate=${activationToken}&email=${encodeURIComponent(normEmail)}`;
+  const activationLink = `https://nexus.7z-magic.com/student-access/?activate=${activationToken}&email=${encodeURIComponent(normEmail)}`;
   const courseTitle = isEn ? (course?.title_en || courseId) : (course?.title_ar || courseId);
   const html = buildStudentActivationHtml({
     fullName: student.full_name || fullName,
@@ -1927,8 +1927,8 @@ export async function enrollStudentByPurchase({ fullName, email, phone, courseId
   await sendEmail({
     to: normEmail,
     subject: isEn
-      ? `Welcome to Majara Academy — Your Portal Access is Ready`
-      : `مرحباً بك في أكاديمية مجرة — تم تفعيل حسابك التعليمي بنجاح`,
+      ? `Welcome to Nexus Academy — Your Portal Access is Ready`
+      : `مرحباً بك في أكاديمية 7Z Nexus — تم تفعيل حسابك التعليمي بنجاح`,
     html
   });
 

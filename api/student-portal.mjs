@@ -1,5 +1,5 @@
 /**
- * 7Z MAGIC — MAJARA ACADEMY STUDENT PORTAL BACKEND
+ * 7Z MAGIC — NEXUS ACADEMY STUDENT PORTAL BACKEND
  * Endpoint: /api/student-portal
  * Single-Session Lock, Secure Authentication, Dynamic Forensic Watermark, Course Progress
  */
@@ -8,13 +8,13 @@ import {
   ensureDbSchema,
   hashPassword,
   verifyPassword,
-  getMajaraCourses,
-  getMajaraCourseByIdOrSlug,
-  getMajaraLessons,
-  getMajaraLesson,
-  getMajaraStudentById,
-  getMajaraStudentByEmail,
-  saveMajaraStudent,
+  getNexusCourses,
+  getNexusCourseByIdOrSlug,
+  getNexusLessons,
+  getNexusLesson,
+  getNexusStudentById,
+  getNexusStudentByEmail,
+  saveNexusStudent,
   getStudentEnrollments,
   updateStudentLessonProgress,
   getStudentCourseProgress,
@@ -52,7 +52,6 @@ export default async function handler(req, res) {
   const ALLOWED_ORIGINS = new Set([
     "https://7z-magic.com", "https://nexus.7z-magic.com",
     "https://www.7z-magic.com",
-    "https://majara.7z-magic.com",
     "http://localhost:3000",
     "http://localhost:4173",
     "http://127.0.0.1:4173"
@@ -60,7 +59,7 @@ export default async function handler(req, res) {
   if (origin && (ALLOWED_ORIGINS.has(origin) || origin.endsWith(".7z-magic.com"))) {
     res.setHeader("Access-Control-Allow-Origin", origin);
   } else {
-    res.setHeader("Access-Control-Allow-Origin", "https://majara.7z-magic.com");
+    res.setHeader("Access-Control-Allow-Origin", "https://nexus.7z-magic.com");
   }
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type,Authorization,X-Student-Token,X-Student-Id");
@@ -72,7 +71,7 @@ export default async function handler(req, res) {
 
   await ensureDbSchema().catch(() => {});
 
-  const url = new URL(req.url, `https://${req.headers.host || "majara.7z-magic.com"}`);
+  const url = new URL(req.url, `https://${req.headers.host || "nexus.7z-magic.com"}`);
   const body = parseBody(req);
   const action = body.action || url.searchParams.get("action") || "";
   const ip = getClientIp(req);
@@ -122,7 +121,7 @@ export default async function handler(req, res) {
         return sendJson(res, 400, { ok: false, error: "Please enter your email and password." });
       }
 
-      const student = await getMajaraStudentByEmail(email);
+      const student = await getNexusStudentByEmail(email);
       if (!student) {
         return sendJson(res, 401, { ok: false, error: "Invalid email or password. Please verify your credentials." });
       }
@@ -168,14 +167,14 @@ export default async function handler(req, res) {
         return sendJson(res, 400, { ok: false, error: "Password must be at least 6 characters long." });
       }
 
-      let student = await getMajaraStudentByEmail(email);
+      let student = await getNexusStudentByEmail(email);
       if (!student) {
         return sendJson(res, 404, { ok: false, error: "Student account not found for this email address." });
       }
 
       // Hash and update password
       const passwordHash = hashPassword(password);
-      student = await saveMajaraStudent({
+      student = await saveNexusStudent({
         id: student.id,
         full_name: student.full_name,
         email: student.email,
@@ -208,10 +207,10 @@ export default async function handler(req, res) {
       const email = String(body.email || "").trim().toLowerCase();
       if (!email) return sendJson(res, 400, { ok: false, error: "Please enter your email." });
 
-      const student = await getMajaraStudentByEmail(email);
+      const student = await getNexusStudentByEmail(email);
       if (student) {
         const resetToken = crypto.randomBytes(24).toString("hex");
-        const resetLink = `https://majara.7z-magic.com/learn/?reset=${resetToken}&email=${encodeURIComponent(email)}`;
+        const resetLink = `https://nexus.7z-magic.com/student-access/?reset=${resetToken}&email=${encodeURIComponent(email)}`;
         const html = buildStudentPasswordResetHtml({
           fullName: student.full_name,
           email: student.email,
@@ -221,7 +220,7 @@ export default async function handler(req, res) {
 
         await sendEmail({
           to: email,
-          subject: "استعادة كلمة المرور — أكاديمية مجرة | 7Z Magic",
+          subject: "استعادة كلمة المرور — أكاديمية 7Z Nexus | 7Z Magic",
           html
         }).catch(err => console.error("[Password Reset Email Error]:", err.message));
       }
@@ -229,13 +228,13 @@ export default async function handler(req, res) {
       // Always return success to prevent email enumeration
       return sendJson(res, 200, {
         ok: true,
-        message: "If your email is registered in Majara Academy, password reset instructions have been sent."
+        message: "If your email is registered in Nexus Academy, password reset instructions have been sent."
       });
     }
 
     // 1.4 Public Catalog / Preview Courses
     if (action === "public-courses") {
-      const courses = await getMajaraCourses(true);
+      const courses = await getNexusCourses(true);
       return sendJson(res, 200, { ok: true, courses });
     }
 
@@ -269,12 +268,12 @@ export default async function handler(req, res) {
     // 2.2 Get Course Details & Curriculum
     if (action === "course-curriculum") {
       const courseId = body.courseId || url.searchParams.get("courseId") || "";
-      const course = await getMajaraCourseByIdOrSlug(courseId);
+      const course = await getNexusCourseByIdOrSlug(courseId);
       if (!course) {
         return sendJson(res, 404, { ok: false, error: "Course not found" });
       }
 
-      const lessons = await getMajaraLessons(course.id);
+      const lessons = await getNexusLessons(course.id);
       const progressList = await getStudentCourseProgress(student.id, course.id);
       const progressMap = {};
       progressList.forEach(p => {
@@ -295,7 +294,7 @@ export default async function handler(req, res) {
     // 2.3 Get Lesson Details (Verifies course enrollment or free preview)
     if (action === "lesson-view") {
       const lessonId = body.lessonId || url.searchParams.get("lessonId") || "";
-      const lesson = await getMajaraLesson(lessonId);
+      const lesson = await getNexusLesson(lessonId);
       if (!lesson) {
         return sendJson(res, 404, { ok: false, error: "Lesson not found" });
       }
@@ -362,7 +361,7 @@ export default async function handler(req, res) {
         return sendJson(res, 400, { ok: false, error: "Full name is required." });
       }
 
-      const updated = await saveMajaraStudent({
+      const updated = await saveNexusStudent({
         id: student.id,
         full_name: fullName,
         email: student.email,
@@ -397,7 +396,7 @@ export default async function handler(req, res) {
       }
 
       const newHash = hashPassword(newPassword);
-      await saveMajaraStudent({
+      await saveNexusStudent({
         id: student.id,
         full_name: student.full_name,
         email: student.email,

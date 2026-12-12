@@ -15,7 +15,7 @@ const MODULE_ROUTES = [
   { path: "/admin/orders", name: "02_Orders", title: "Financial Ledger & Atomic Order Approval" },
   { path: "/admin/catalog", name: "03_Catalog", title: "Marketplace Catalog & Pricing" },
   { path: "/admin/promos", name: "04_Promos", title: "Dynamic Promo & Affiliate Codes" },
-  { path: "/admin/academy", name: "05_Academy", title: "Majara LMS & Curriculum Builder" },
+  { path: "/admin/academy", name: "05_Academy", title: "Nexus LMS & Curriculum Builder" },
   { path: "/admin/students", name: "06_Students", title: "Students & Multi-Course Access Matrix" },
   { path: "/admin/talent", name: "07_Talent", title: "Talent & Influencer Partnership Hub" },
   { path: "/admin/leads", name: "08_Leads", title: "Leads, Waitlist & Lead Magnets" },

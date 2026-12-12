@@ -1,89 +1,89 @@
 /**
- * 7Z MAGIC — MAJARA ACADEMY ADMIN STYLESHEET
+ * 7Z MAGIC — NEXUS ACADEMY ADMIN STYLESHEET
  * Luxury Glassmorphic Design, Light & Dark Mode, Responsive CSS Grid
  * Strict CSP Compliant (Zero inline styles)
  */
 
 :root {
-  --majara-admin-bg: #0c1119;
-  --majara-admin-surface: #111823;
-  --majara-admin-surface-subtle: rgba(17, 24, 35, 0.6);
-  --majara-admin-border: #1f2a38;
-  --majara-admin-border-focus: #38bdf8;
-  --majara-admin-text: #f4f7fa;
-  --majara-admin-text-muted: #8e9bae;
-  --majara-admin-cyan: #38bdf8;
-  --majara-admin-cyan-glow: rgba(56, 189, 248, 0.2);
-  --majara-admin-emerald: #10b981;
-  --majara-admin-emerald-glow: rgba(16, 185, 129, 0.2);
-  --majara-admin-accent-blue: #38BDF8;
-  --majara-admin-backdrop: rgba(3, 5, 8, 0.82);
-  --majara-admin-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
+  --nexus-admin-bg: #0c1119;
+  --nexus-admin-surface: #111823;
+  --nexus-admin-surface-subtle: rgba(17, 24, 35, 0.6);
+  --nexus-admin-border: #1f2a38;
+  --nexus-admin-border-focus: #38bdf8;
+  --nexus-admin-text: #f4f7fa;
+  --nexus-admin-text-muted: #8e9bae;
+  --nexus-admin-cyan: #38bdf8;
+  --nexus-admin-cyan-glow: rgba(56, 189, 248, 0.2);
+  --nexus-admin-emerald: #10b981;
+  --nexus-admin-emerald-glow: rgba(16, 185, 129, 0.2);
+  --nexus-admin-accent-blue: #38BDF8;
+  --nexus-admin-backdrop: rgba(3, 5, 8, 0.82);
+  --nexus-admin-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
 }
 
 html[data-theme="light"] {
-  --majara-admin-bg: #ffffff;
-  --majara-admin-surface: #f8fafc;
-  --majara-admin-surface-subtle: #f1f5f9;
-  --majara-admin-border: #cbd5e1;
-  --majara-admin-border-focus: #0284c7;
-  --majara-admin-text: #0f172a;
-  --majara-admin-text-muted: #64748b;
-  --majara-admin-cyan: #0284c7;
-  --majara-admin-cyan-glow: rgba(2, 132, 199, 0.15);
-  --majara-admin-emerald: #059669;
-  --majara-admin-emerald-glow: rgba(5, 150, 105, 0.15);
-  --majara-admin-accent-blue: #0369A1;
-  --majara-admin-backdrop: rgba(15, 23, 42, 0.65);
-  --majara-admin-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+  --nexus-admin-bg: #ffffff;
+  --nexus-admin-surface: #f8fafc;
+  --nexus-admin-surface-subtle: #f1f5f9;
+  --nexus-admin-border: #cbd5e1;
+  --nexus-admin-border-focus: #0284c7;
+  --nexus-admin-text: #0f172a;
+  --nexus-admin-text-muted: #64748b;
+  --nexus-admin-cyan: #0284c7;
+  --nexus-admin-cyan-glow: rgba(2, 132, 199, 0.15);
+  --nexus-admin-emerald: #059669;
+  --nexus-admin-emerald-glow: rgba(5, 150, 105, 0.15);
+  --nexus-admin-accent-blue: #0369A1;
+  --nexus-admin-backdrop: rgba(15, 23, 42, 0.65);
+  --nexus-admin-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
 }
 
 /* =============================================================================
    1. DIALOGS & MODALS (Add/Edit Course, Add/Edit Lesson, Enroll Student)
    ============================================================================= */
 
-.majara-admin-dialog,
-#majara-course-dialog,
-#majara-lesson-dialog,
-#majara-student-dialog {
+.nexus-admin-dialog,
+#nexus-course-dialog,
+#nexus-lesson-dialog,
+#nexus-student-dialog {
   max-width: 720px;
   width: 92vw;
-  background: var(--majara-admin-bg);
-  color: var(--majara-admin-text);
-  border: 1px solid var(--majara-admin-border);
+  background: var(--nexus-admin-bg);
+  color: var(--nexus-admin-text);
+  border: 1px solid var(--nexus-admin-border);
   border-radius: 20px;
   padding: 28px;
-  box-shadow: var(--majara-admin-shadow), 0 0 40px var(--majara-admin-cyan-glow);
+  box-shadow: var(--nexus-admin-shadow), 0 0 40px var(--nexus-admin-cyan-glow);
   box-sizing: border-box;
   margin: auto;
 }
 
-.majara-admin-dialog::backdrop,
-#majara-course-dialog::backdrop,
-#majara-lesson-dialog::backdrop,
-#majara-student-dialog::backdrop {
-  background: var(--majara-admin-backdrop);
+.nexus-admin-dialog::backdrop,
+#nexus-course-dialog::backdrop,
+#nexus-lesson-dialog::backdrop,
+#nexus-student-dialog::backdrop {
+  background: var(--nexus-admin-backdrop);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
 /* Modal Header Bar */
-.majara-admin-dialog .course-edit-head {
+.nexus-admin-dialog .course-edit-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--majara-admin-border);
+  border-bottom: 1px solid var(--nexus-admin-border);
 }
 
-.majara-admin-dialog .course-edit-close {
+.nexus-admin-dialog .course-edit-close {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--majara-admin-surface);
-  border: 1px solid var(--majara-admin-border);
-  color: var(--majara-admin-text-muted);
+  background: var(--nexus-admin-surface);
+  border: 1px solid var(--nexus-admin-border);
+  color: var(--nexus-admin-text-muted);
   font-size: 18px;
   font-weight: 700;
   cursor: pointer;
@@ -96,7 +96,7 @@ html[data-theme="light"] {
   flex-shrink: 0;
 }
 
-.majara-admin-dialog .course-edit-close:hover {
+.nexus-admin-dialog .course-edit-close:hover {
   background: rgba(239, 68, 68, 0.12);
   color: #ef4444;
   border-color: rgba(239, 68, 68, 0.35);
@@ -104,18 +104,18 @@ html[data-theme="light"] {
 }
 
 /* Modal Titles */
-#majara-course-dialog-title,
-#majara-lesson-dialog-title,
-#majara-student-dialog-title {
+#nexus-course-dialog-title,
+#nexus-lesson-dialog-title,
+#nexus-student-dialog-title {
   font-size: 20px;
   font-weight: 800;
   margin: 4px 0 0 0;
-  color: var(--majara-admin-text);
+  color: var(--nexus-admin-text);
   letter-spacing: -0.3px;
 }
 
 /* Form Fields Grid Layout */
-.majara-modal-grid {
+.nexus-modal-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
@@ -123,54 +123,54 @@ html[data-theme="light"] {
 }
 
 @media (max-width: 640px) {
-  .majara-modal-grid {
+  .nexus-modal-grid {
     grid-template-columns: 1fr;
     gap: 12px;
   }
 }
 
-.majara-field-full {
+.nexus-field-full {
   grid-column: 1 / -1;
 }
 
-.majara-form-label {
+.nexus-form-label {
   display: flex;
   flex-direction: column;
   gap: 6px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--majara-admin-text);
+  color: var(--nexus-admin-text);
 }
 
-.majara-form-label small {
+.nexus-form-label small {
   font-size: 11.5px;
   font-weight: 500;
-  color: var(--majara-admin-text-muted);
+  color: var(--nexus-admin-text-muted);
 }
 
 /* Inputs, Selects, and Textareas */
-.majara-form-control,
-.majara-admin-dialog input[type="text"],
-.majara-admin-dialog input[type="email"],
-.majara-admin-dialog input[type="url"],
-.majara-admin-dialog input[type="password"],
-.majara-admin-dialog input[type="number"],
-.majara-admin-dialog select,
-.majara-admin-dialog textarea {
+.nexus-form-control,
+.nexus-admin-dialog input[type="text"],
+.nexus-admin-dialog input[type="email"],
+.nexus-admin-dialog input[type="url"],
+.nexus-admin-dialog input[type="password"],
+.nexus-admin-dialog input[type="number"],
+.nexus-admin-dialog select,
+.nexus-admin-dialog textarea {
   width: 100%;
   height: 42px;
   padding: 0 14px;
-  background: var(--majara-admin-surface);
-  border: 1px solid var(--majara-admin-border);
+  background: var(--nexus-admin-surface);
+  border: 1px solid var(--nexus-admin-border);
   border-radius: 10px;
-  color: var(--majara-admin-text);
+  color: var(--nexus-admin-text);
   font-size: 13.5px;
   box-sizing: border-box;
   transition: all 0.2s ease;
   font-family: inherit;
 }
 
-.majara-admin-dialog textarea {
+.nexus-admin-dialog textarea {
   height: auto;
   min-height: 84px;
   padding: 10px 14px;
@@ -178,58 +178,58 @@ html[data-theme="light"] {
   resize: vertical;
 }
 
-.majara-admin-dialog input:focus,
-.majara-admin-dialog select:focus,
-.majara-admin-dialog textarea:focus,
-#majara-lessons-course-select:focus,
-#majara-student-search:focus {
+.nexus-admin-dialog input:focus,
+.nexus-admin-dialog select:focus,
+.nexus-admin-dialog textarea:focus,
+#nexus-lessons-course-select:focus,
+#nexus-student-search:focus {
   outline: none;
-  border-color: var(--majara-admin-border-focus);
-  box-shadow: 0 0 0 3px var(--majara-admin-cyan-glow);
+  border-color: var(--nexus-admin-border-focus);
+  box-shadow: 0 0 0 3px var(--nexus-admin-cyan-glow);
 }
 
 /* Checkbox Label */
-.majara-checkbox-row {
+.nexus-checkbox-row {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
-  background: var(--majara-admin-surface-subtle);
-  border: 1px solid var(--majara-admin-border);
+  background: var(--nexus-admin-surface-subtle);
+  border: 1px solid var(--nexus-admin-border);
   border-radius: 10px;
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
-  color: var(--majara-admin-text);
+  color: var(--nexus-admin-text);
 }
 
-.majara-checkbox-row input[type="checkbox"] {
+.nexus-checkbox-row input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  accent-color: var(--majara-admin-cyan);
+  accent-color: var(--nexus-admin-cyan);
   cursor: pointer;
   margin: 0;
 }
 
 /* Modal Actions Footer */
-.majara-admin-dialog .course-edit-actions {
+.nexus-admin-dialog .course-edit-actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 12px;
   padding-top: 18px;
-  border-top: 1px solid var(--majara-admin-border);
+  border-top: 1px solid var(--nexus-admin-border);
 }
 
 /* =============================================================================
    2. INTUITIVE RESOURCE BUILDER (Zero-JSON Visual Attachments)
    ============================================================================= */
 
-.majara-resource-builder-box {
+.nexus-resource-builder-box {
   grid-column: 1 / -1;
-  background: var(--majara-admin-surface-subtle);
-  border: 1px dashed var(--majara-admin-border);
+  background: var(--nexus-admin-surface-subtle);
+  border: 1px dashed var(--nexus-admin-border);
   border-radius: 12px;
   padding: 16px;
   display: flex;
@@ -237,7 +237,7 @@ html[data-theme="light"] {
   gap: 12px;
 }
 
-.majara-res-inputs-row {
+.nexus-res-inputs-row {
   display: grid;
   grid-template-columns: 1fr 1.4fr auto;
   gap: 10px;
@@ -245,45 +245,45 @@ html[data-theme="light"] {
 }
 
 @media (max-width: 600px) {
-  .majara-res-inputs-row {
+  .nexus-res-inputs-row {
     grid-template-columns: 1fr;
   }
 }
 
-.majara-res-btn-add {
+.nexus-res-btn-add {
   height: 42px;
   padding: 0 16px;
   white-space: nowrap;
 }
 
-.majara-res-tags-container {
+.nexus-res-tags-container {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   min-height: 28px;
 }
 
-.majara-res-pill {
+.nexus-res-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   background: rgba(56, 189, 248, 0.1);
   border: 1px solid rgba(56, 189, 248, 0.28);
-  color: var(--majara-admin-cyan);
+  color: var(--nexus-admin-cyan);
   padding: 5px 12px;
   border-radius: 20px;
   font-size: 12px;
   font-weight: 600;
 }
 
-.majara-res-pill-title {
+.nexus-res-pill-title {
   max-width: 180px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.majara-res-del-btn {
+.nexus-res-del-btn {
   background: none;
   border: none;
   color: inherit;
@@ -296,7 +296,7 @@ html[data-theme="light"] {
   transition: opacity 0.15s ease;
 }
 
-.majara-res-del-btn:hover {
+.nexus-res-del-btn:hover {
   opacity: 1;
   color: #ef4444;
 }
@@ -305,27 +305,27 @@ html[data-theme="light"] {
    3. CURRICULUM COURSE SELECTOR DROPDOWN & HEADER CONTROLS
    ============================================================================= */
 
-#majara-lessons-course-select {
+#nexus-lessons-course-select {
   min-width: 290px;
   height: 42px;
   border-radius: 12px;
   padding: 0 14px;
   font-size: 13.5px;
   font-weight: 600;
-  background: var(--majara-admin-surface);
-  border: 1px solid var(--majara-admin-border);
-  color: var(--majara-admin-text);
+  background: var(--nexus-admin-surface);
+  border: 1px solid var(--nexus-admin-border);
+  color: var(--nexus-admin-text);
   cursor: pointer;
 }
 
-#majara-student-search {
+#nexus-student-search {
   min-width: 280px;
   height: 40px;
   border-radius: 10px;
   padding: 0 14px;
-  background: var(--majara-admin-surface);
-  border: 1px solid var(--majara-admin-border);
-  color: var(--majara-admin-text);
+  background: var(--nexus-admin-surface);
+  border: 1px solid var(--nexus-admin-border);
+  color: var(--nexus-admin-text);
   font-size: 13px;
 }
 
@@ -333,19 +333,19 @@ html[data-theme="light"] {
    4. SUB-TABS NAVIGATION (Real Section Toggle & Live Counters)
    ============================================================================= */
 
-.majara-subnav-bar {
+.nexus-subnav-bar {
   display: flex;
   gap: 12px;
   margin-bottom: 24px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--majara-admin-border);
+  border-bottom: 1px solid var(--nexus-admin-border);
   flex-wrap: wrap;
 }
 
-.majara-subnav-btn {
-  background: var(--majara-admin-surface);
-  border: 1px solid var(--majara-admin-border);
-  color: var(--majara-admin-text-muted);
+.nexus-subnav-btn {
+  background: var(--nexus-admin-surface);
+  border: 1px solid var(--nexus-admin-border);
+  color: var(--nexus-admin-text-muted);
   padding: 9px 18px;
   border-radius: 12px;
   font-size: 13.5px;
@@ -357,20 +357,20 @@ html[data-theme="light"] {
   transition: all 0.2s ease;
 }
 
-.majara-subnav-btn:hover {
-  color: var(--majara-admin-text);
-  border-color: var(--majara-admin-cyan);
+.nexus-subnav-btn:hover {
+  color: var(--nexus-admin-text);
+  border-color: var(--nexus-admin-cyan);
 }
 
-.majara-subnav-btn.active,
-.majara-subnav-btn.is-active {
+.nexus-subnav-btn.active,
+.nexus-subnav-btn.is-active {
   background: rgba(56, 189, 248, 0.12);
-  border-color: var(--majara-admin-cyan);
-  color: var(--majara-admin-cyan);
-  box-shadow: 0 0 14px var(--majara-admin-cyan-glow);
+  border-color: var(--nexus-admin-cyan);
+  color: var(--nexus-admin-cyan);
+  box-shadow: 0 0 14px var(--nexus-admin-cyan-glow);
 }
 
-.majara-counter-badge {
+.nexus-counter-badge {
   background: rgba(255, 255, 255, 0.1);
   padding: 2px 7px;
   border-radius: 10px;
@@ -378,8 +378,8 @@ html[data-theme="light"] {
   font-weight: 700;
 }
 
-.majara-subnav-btn.active .majara-counter-badge {
-  background: var(--majara-admin-cyan);
+.nexus-subnav-btn.active .nexus-counter-badge {
+  background: var(--nexus-admin-cyan);
   color: #fff;
 }
 
@@ -387,11 +387,11 @@ html[data-theme="light"] {
    5. ELEGANT EMPTY STATES
    ============================================================================= */
 
-.majara-empty-state-card {
+.nexus-empty-state-card {
   text-align: center;
   padding: 56px 28px;
-  background: var(--majara-admin-surface);
-  border: 1px dashed var(--majara-admin-border);
+  background: var(--nexus-admin-surface);
+  border: 1px dashed var(--nexus-admin-border);
   border-radius: 16px;
   margin: 16px 0;
   display: flex;
@@ -400,22 +400,22 @@ html[data-theme="light"] {
   gap: 12px;
 }
 
-.majara-empty-state-icon {
+.nexus-empty-state-icon {
   font-size: 38px;
   line-height: 1;
   margin-bottom: 4px;
 }
 
-.majara-empty-state-title {
+.nexus-empty-state-title {
   font-size: 17px;
   font-weight: 800;
-  color: var(--majara-admin-text);
+  color: var(--nexus-admin-text);
   margin: 0;
 }
 
-.majara-empty-state-desc {
+.nexus-empty-state-desc {
   font-size: 13.5px;
-  color: var(--majara-admin-text-muted);
+  color: var(--nexus-admin-text-muted);
   max-width: 440px;
   line-height: 1.6;
   margin: 0 0 8px 0;
@@ -427,9 +427,9 @@ html[data-theme="light"] {
   bottom: 24px;
   right: 24px;
   z-index: 9999;
-  background: var(--majara-admin-surface);
-  border: 1px solid var(--majara-admin-cyan);
-  color: var(--majara-admin-text);
+  background: var(--nexus-admin-surface);
+  border: 1px solid var(--nexus-admin-cyan);
+  color: var(--nexus-admin-text);
   padding: 12px 20px;
   border-radius: 12px;
   font-size: 13.5px;
@@ -444,8 +444,8 @@ html[data-theme="light"] {
 }
 
 .toast-success {
-  border-color: var(--majara-admin-emerald);
-  color: var(--majara-admin-emerald);
+  border-color: var(--nexus-admin-emerald);
+  color: var(--nexus-admin-emerald);
 }
 
 .toast-fadeout {
@@ -457,8 +457,8 @@ html[data-theme="light"] {
    6. CAPTIONS BUILDER, FILE ATTACHMENTS & PERMISSIONS MATRIX STYLES
    ============================================================================= */
 
-.majara-captions-builder-box {
-  background: var(--majara-admin-surface-subtle);
+.nexus-captions-builder-box {
+  background: var(--nexus-admin-surface-subtle);
   border: 1px dashed rgba(129, 140, 248, 0.35);
   border-radius: 12px;
   padding: 16px;
@@ -467,14 +467,14 @@ html[data-theme="light"] {
   gap: 12px;
 }
 
-.majara-builder-head {
+.nexus-builder-head {
   display: flex;
   flex-direction: column;
   gap: 2px;
   margin-bottom: 4px;
 }
 
-.majara-cap-inputs-row {
+.nexus-cap-inputs-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
@@ -482,19 +482,19 @@ html[data-theme="light"] {
 }
 
 @media (max-width: 600px) {
-  .majara-cap-inputs-row {
+  .nexus-cap-inputs-row {
     grid-template-columns: 1fr;
   }
 }
 
-.majara-cap-tags-container {
+.nexus-cap-tags-container {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   min-height: 28px;
 }
 
-.majara-cap-pill {
+.nexus-cap-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -507,7 +507,7 @@ html[data-theme="light"] {
   font-weight: 600;
 }
 
-.majara-cap-del-btn {
+.nexus-cap-del-btn {
   background: none;
   border: none;
   color: inherit;
@@ -519,21 +519,21 @@ html[data-theme="light"] {
   opacity: 0.7;
 }
 
-.majara-cap-del-btn:hover {
+.nexus-cap-del-btn:hover {
   opacity: 1;
   color: #ef4444;
 }
 
-.majara-res-actions-col {
+.nexus-res-actions-col {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 /* Permissions Matrix Box */
-.majara-permissions-matrix-box {
-  background: var(--majara-admin-surface-subtle);
-  border: 1px solid var(--majara-admin-border);
+.nexus-permissions-matrix-box {
+  background: var(--nexus-admin-surface-subtle);
+  border: 1px solid var(--nexus-admin-border);
   border-radius: 12px;
   overflow: hidden;
   margin-top: 6px;
@@ -541,59 +541,59 @@ html[data-theme="light"] {
   flex-direction: column;
 }
 
-.majara-matrix-header {
+.nexus-matrix-header {
   display: flex;
   flex-direction: column;
   gap: 2px;
   margin-bottom: 6px;
 }
 
-.majara-matrix-row {
+.nexus-matrix-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   padding: 12px 16px;
-  border-bottom: 1px solid var(--majara-admin-border);
+  border-bottom: 1px solid var(--nexus-admin-border);
   transition: background 0.15s ease;
 }
 
-.majara-matrix-row:last-child {
+.nexus-matrix-row:last-child {
   border-bottom: none;
 }
 
-.majara-matrix-row:hover {
-  background: var(--majara-admin-surface);
+.nexus-matrix-row:hover {
+  background: var(--nexus-admin-surface);
 }
 
-.majara-matrix-info {
+.nexus-matrix-info {
   display: flex;
   flex-direction: column;
   gap: 3px;
 }
 
-.majara-matrix-title {
+.nexus-matrix-title {
   font-size: 13.5px;
   font-weight: 700;
-  color: var(--majara-admin-text);
+  color: var(--nexus-admin-text);
 }
 
-.majara-matrix-meta {
+.nexus-matrix-meta {
   font-size: 11.5px;
-  color: var(--majara-admin-text-muted);
+  color: var(--nexus-admin-text-muted);
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.majara-matrix-action {
+.nexus-matrix-action {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
 /* Toggle Switch */
-.majara-switch {
+.nexus-switch {
   position: relative;
   display: inline-block;
   width: 44px;
@@ -601,41 +601,41 @@ html[data-theme="light"] {
   flex-shrink: 0;
 }
 
-.majara-switch input {
+.nexus-switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
-.majara-slider {
+.nexus-slider {
   position: absolute;
   cursor: pointer;
   top: 0; left: 0; right: 0; bottom: 0;
-  background-color: var(--majara-admin-surface);
-  border: 1px solid var(--majara-admin-border);
+  background-color: var(--nexus-admin-surface);
+  border: 1px solid var(--nexus-admin-border);
   transition: 0.25s ease;
   border-radius: 24px;
 }
 
-.majara-slider:before {
+.nexus-slider:before {
   position: absolute;
   content: "";
   height: 16px;
   width: 16px;
   left: 3px;
   bottom: 3px;
-  background-color: var(--majara-admin-text-muted);
+  background-color: var(--nexus-admin-text-muted);
   transition: 0.25s ease;
   border-radius: 50%;
 }
 
-.majara-switch input:checked + .majara-slider {
-  background-color: var(--majara-admin-cyan);
-  border-color: var(--majara-admin-cyan);
-  box-shadow: 0 0 12px var(--majara-admin-cyan-glow);
+.nexus-switch input:checked + .nexus-slider {
+  background-color: var(--nexus-admin-cyan);
+  border-color: var(--nexus-admin-cyan);
+  box-shadow: 0 0 12px var(--nexus-admin-cyan-glow);
 }
 
-.majara-switch input:checked + .majara-slider:before {
+.nexus-switch input:checked + .nexus-slider:before {
   transform: translateX(20px);
   background-color: #ffffff;
 }

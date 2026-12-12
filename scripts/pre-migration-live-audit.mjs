@@ -48,8 +48,8 @@ const TARGETS = [
     }
   },
   {
-    url: "https://majara.7z-magic.com/",
-    name: "majara_lms",
+    url: "https://nexus.7z-magic.com/",
+    name: "nexus_lms",
     check: async (page, vp) => {
       const results = {};
       await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});

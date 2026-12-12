@@ -653,9 +653,9 @@ function serveStatic(req, res, url) {
   }
 
   const host = (req.headers.host || "").toLowerCase();
-  const isMajaraHost = host.includes("majara");
+  const isNexusHost = host.includes("nexus");
   let requestedPath;
-  if (isMajaraHost && (decodedPath === "/" || decodedPath === "/index.html")) {
+  if (isNexusHost && (decodedPath === "/" || decodedPath === "/index.html")) {
     requestedPath = "/learn/index.html";
   } else if (decodedPath === "/learn" || decodedPath === "/learn/") {
     requestedPath = "/learn/index.html";
@@ -1064,15 +1064,16 @@ async function handleApi(req, res, url) {
   if (url.pathname === "/api/admin/course-engine") {
     if (!requireAdmin(req, res)) return true;
     if (req.method === "GET") {
-      if (url.searchParams.get("action") === "majara-data" || url.searchParams.get("view") === "majara-data") {
-        const { getMajaraCourses, getMajaraStudents } = await import("./api/_academy-engine.mjs");
-        const [courses, students] = await Promise.all([getMajaraCourses(), getMajaraStudents()]);
+      const normalizeAcademyAction = (value) => String(value || "").toLowerCase().replace(/majara/g, "nexus");
+      if (normalizeAcademyAction(url.searchParams.get("action")) === "nexus-data" || normalizeAcademyAction(url.searchParams.get("view")) === "nexus-data") {
+        const { getNexusCourses, getNexusStudents } = await import("./api/_academy-engine.mjs");
+        const [courses, students] = await Promise.all([getNexusCourses(), getNexusStudents()]);
         sendJson(res, 200, { ok: true, courses, students });
         return true;
       }
-      if (url.searchParams.get("action") === "majara-lessons" || url.searchParams.get("view") === "majara-lessons") {
-        const { getMajaraLessons } = await import("./api/_academy-engine.mjs");
-        const lessons = await getMajaraLessons(url.searchParams.get("courseId") || url.searchParams.get("id"));
+      if (normalizeAcademyAction(url.searchParams.get("action")) === "nexus-lessons" || normalizeAcademyAction(url.searchParams.get("view")) === "nexus-lessons") {
+        const { getNexusLessons } = await import("./api/_academy-engine.mjs");
+        const lessons = await getNexusLessons(url.searchParams.get("courseId") || url.searchParams.get("id"));
         sendJson(res, 200, { ok: true, lessons });
         return true;
       }
@@ -1187,9 +1188,10 @@ async function handleApi(req, res, url) {
 
     if (req.method === "POST") {
       const body = await readJsonBody(req);
-      if (body.action?.includes("majara") || body.action === "send-student-activation") {
+      const normalizedAction = String(body.action || "").toLowerCase().replace(/majara/g, "nexus");
+      if (normalizedAction.includes("nexus") || normalizedAction === "send-student-activation") {
         const courseEngineHandler = (await import("./api/admin/course-engine.js")).default;
-        req.body = body;
+        req.body = { ...body, action: normalizedAction };
         req.query = Object.fromEntries(url.searchParams.entries());
         if (!res.status) {
           res.status = (code) => { res.statusCode = code; return res; };

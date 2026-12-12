@@ -600,13 +600,13 @@ export function buildWaitlistEmailHtml(entry) {
 }
 
 /**
- * 6. Majara Cinema Studio VIP Access Email Wrapper (100% English Avant-Garde Aesthetic)
+ * 6. Nexus Cinema Studio VIP Access Email Wrapper (100% English Avant-Garde Aesthetic)
  */
-export function wrapMajaraCinemaEmail({
+export function wrapNexusCinemaEmail({
   title,
-  preheader = "VIP Studio Access Pass // Majara Academy & Studios",
+  preheader = "VIP Studio Access Pass // Nexus Academy & Studios",
   bodyHtml,
-  passCode = "Z7-MAJARA-PASS"
+  passCode = "Z7-NEXUS-PASS"
 }) {
   return `<!DOCTYPE html>
 <html lang="en" dir="ltr">
@@ -732,7 +732,7 @@ export function buildStudentActivationHtml({ fullName, studentName, email, activ
     </p>
   `;
 
-  return wrapMajaraCinemaEmail({
+  return wrapNexusCinemaEmail({
     title: "VIP Studio Access Pass // 7Z Nexus",
     preheader: `Welcome to 7Z Nexus, ${name}. Your VIP Studio pass is active.`,
     bodyHtml,
@@ -776,7 +776,7 @@ export function buildStudentPasswordResetHtml({ fullName, studentName, email, re
     </p>
   `;
 
-  return wrapMajaraCinemaEmail({
+  return wrapNexusCinemaEmail({
     title: "Security Keycard Reset // 7Z Nexus Studio",
     preheader: `Security reset authorization for ${studentEmail || name}`,
     bodyHtml,
@@ -806,7 +806,7 @@ export function buildCourseUnlockedHtml({ fullName, studentName, email, courseTi
       </div>
       <div class="pass-row">
         <div class="pass-label">Classroom Studio</div>
-        <div class="pass-val">Majara 4K Protected Player</div>
+        <div class="pass-val">Nexus 4K Protected Player</div>
       </div>
       <div class="pass-row" style="border-bottom: none;">
         <div class="pass-label">Student ID</div>
@@ -825,7 +825,7 @@ export function buildCourseUnlockedHtml({ fullName, studentName, email, courseTi
     </p>
   `;
 
-  return wrapMajaraCinemaEmail({
+  return wrapNexusCinemaEmail({
     title: `Masterclass Unlocked // Your VIP Studio Access`,
     preheader: `New masterclass clearance granted: ${courseTitle}`,
     bodyHtml,

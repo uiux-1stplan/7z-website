@@ -1,5 +1,5 @@
 /**
- * 7Z MAGIC — MAJARA ACADEMY ADMIN CLIENT ENGINE
+ * 7Z MAGIC — NEXUS ACADEMY ADMIN CLIENT ENGINE
  * Full-stack Course, Curriculum & Student Administration
  * Strict CSP (Zero inline code, zero inline styles)
  */
@@ -33,8 +33,8 @@
   }
 
   function renderLessonResources() {
-    const container = $("#majara-res-tags-container");
-    const hiddenInput = $("#majara-lesson-resources");
+    const container = $("#nexus-res-tags-container");
+    const hiddenInput = $("#nexus-lesson-resources");
     if (!container) return;
     container.innerHTML = "";
 
@@ -46,21 +46,21 @@
     } else {
       activeLessonResources.forEach((res, idx) => {
         const pill = document.createElement("div");
-        pill.className = "majara-res-pill";
+        pill.className = "nexus-res-pill";
 
         const fType = res.fileType || detectFileType(res.name || res.url);
         const typeBadge = document.createElement("span");
-        typeBadge.className = `majara-res-type-badge badge-${fType}`;
+        typeBadge.className = `nexus-res-type-badge badge-${fType}`;
         typeBadge.textContent = fType.toUpperCase();
 
         const titleSpan = document.createElement("span");
-        titleSpan.className = "majara-res-pill-title";
+        titleSpan.className = "nexus-res-pill-title";
         titleSpan.textContent = res.name || "Attachment";
         titleSpan.title = `${res.name} (${res.url})`;
 
         const delBtn = document.createElement("button");
         delBtn.type = "button";
-        delBtn.className = "majara-res-del-btn";
+        delBtn.className = "nexus-res-del-btn";
         delBtn.textContent = "×";
         delBtn.setAttribute("aria-label", `Remove ${res.name || "resource"}`);
         delBtn.addEventListener("click", () => {
@@ -81,8 +81,8 @@
   }
 
   function renderLessonCaptions() {
-    const container = $("#majara-cap-tags-container");
-    const hiddenInput = $("#majara-lesson-captions");
+    const container = $("#nexus-cap-tags-container");
+    const hiddenInput = $("#nexus-lesson-captions");
     if (!container) return;
     container.innerHTML = "";
 
@@ -94,19 +94,19 @@
     } else {
       activeLessonCaptions.forEach((cap, idx) => {
         const pill = document.createElement("div");
-        pill.className = "majara-cap-pill";
+        pill.className = "nexus-cap-pill";
 
         const langBadge = document.createElement("span");
-        langBadge.className = "majara-cap-lang-badge";
+        langBadge.className = "nexus-cap-lang-badge";
         langBadge.textContent = (cap.lang || "en").toUpperCase();
 
         const labelSpan = document.createElement("span");
-        labelSpan.className = "majara-cap-label";
+        labelSpan.className = "nexus-cap-label";
         labelSpan.textContent = cap.label || cap.lang;
 
         const delBtn = document.createElement("button");
         delBtn.type = "button";
-        delBtn.className = "majara-cap-del-btn";
+        delBtn.className = "nexus-cap-del-btn";
         delBtn.textContent = "×";
         delBtn.setAttribute("aria-label", `Remove ${cap.label || "track"}`);
         delBtn.addEventListener("click", () => {
@@ -128,11 +128,11 @@
 
   // Toast feedback helper
   function notify(message, isError = false) {
-    const existing = $("#majara-toast");
+    const existing = $("#nexus-toast");
     if (existing) existing.remove();
 
     const toast = document.createElement("div");
-    toast.id = "majara-toast";
+    toast.id = "nexus-toast";
     toast.className = `admin-toast ${isError ? "toast-error" : "toast-success"}`;
     toast.textContent = message;
     document.body.appendChild(toast);
@@ -180,17 +180,17 @@
   }
 
   // Load courses & students
-  async function loadMajaraData() {
+  async function loadNexusData() {
     try {
-      const res = await fetch(`${API_URL}?action=majara-data`);
+      const res = await fetch(`${API_URL}?action=nexus-data`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       state.courses = data.courses || [];
       state.students = data.students || [];
 
       // Update counters
-      const courseCountEl = $("#majara-courses-count");
-      const studentCountEl = $("#majara-students-count");
+      const courseCountEl = $("#nexus-courses-count");
+      const studentCountEl = $("#nexus-students-count");
       if (courseCountEl) courseCountEl.textContent = state.courses.length;
       if (studentCountEl) studentCountEl.textContent = state.students.length;
 
@@ -203,8 +203,8 @@
         loadLessons(state.currentCourseId);
       }
     } catch (err) {
-      console.error("[Majara Admin] Failed to load data:", err);
-      notify("Failed to load Majara Academy data: " + err.message, true);
+      console.error("[Nexus Admin] Failed to load data:", err);
+      notify("Failed to load Nexus Academy data: " + err.message, true);
     }
   }
 
@@ -213,9 +213,9 @@
     if (!courseId) {
       state.currentCourseId = null;
       state.lessons = [];
-      const lessonCountEl = $("#majara-lessons-count");
+      const lessonCountEl = $("#nexus-lessons-count");
       if (lessonCountEl) lessonCountEl.textContent = 0;
-      const titleEl = $("#majara-current-course-title");
+      const titleEl = $("#nexus-current-course-title");
       if (titleEl) titleEl.textContent = "Curriculum Structure";
       renderLessons();
       return;
@@ -223,30 +223,30 @@
 
     state.currentCourseId = courseId;
     try {
-      const res = await fetch(`${API_URL}?action=majara-lessons&courseId=${encodeURIComponent(courseId)}`);
+      const res = await fetch(`${API_URL}?action=nexus-lessons&courseId=${encodeURIComponent(courseId)}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       state.lessons = data.lessons || [];
 
-      const lessonCountEl = $("#majara-lessons-count");
+      const lessonCountEl = $("#nexus-lessons-count");
       if (lessonCountEl) lessonCountEl.textContent = state.lessons.length;
 
       const currentCourse = state.courses.find(c => String(c.id) === String(courseId) || String(c.slug) === String(courseId));
-      const titleEl = $("#majara-current-course-title");
+      const titleEl = $("#nexus-current-course-title");
       if (titleEl && currentCourse) {
         titleEl.textContent = `Curriculum: ${currentCourse.title_en || currentCourse.title_ar}`;
       }
 
       renderLessons();
     } catch (err) {
-      console.error("[Majara Admin] Failed to load lessons:", err);
+      console.error("[Nexus Admin] Failed to load lessons:", err);
       notify("Failed to load lessons: " + err.message, true);
     }
   }
 
   // 1. Render Courses Table
   function renderCourses() {
-    const tbody = $("#majara-courses-tbody");
+    const tbody = $("#nexus-courses-tbody");
     if (!tbody) return;
     tbody.innerHTML = "";
 
@@ -254,16 +254,16 @@
       tbody.innerHTML = `
         <tr>
           <td colspan="7">
-            <div class="majara-empty-state-card">
-              <span class="majara-empty-state-icon">🎬</span>
-              <h4 class="majara-empty-state-title">No Masterclasses Created Yet</h4>
-              <p class="majara-empty-state-desc">Get started by creating your first cinematic masterclass. You can set pricing, Drive repository links, and marketplace associations.</p>
-              <button type="button" class="button button-primary" id="majara-empty-create-course-btn">+ Create First Masterclass</button>
+            <div class="nexus-empty-state-card">
+              <span class="nexus-empty-state-icon">🎬</span>
+              <h4 class="nexus-empty-state-title">No Masterclasses Created Yet</h4>
+              <p class="nexus-empty-state-desc">Get started by creating your first cinematic masterclass. You can set pricing, Drive repository links, and marketplace associations.</p>
+              <button type="button" class="button button-primary" id="nexus-empty-create-course-btn">+ Create First Masterclass</button>
             </div>
           </td>
         </tr>
       `;
-      $("#majara-empty-create-course-btn")?.addEventListener("click", () => openCourseDialog());
+      $("#nexus-empty-create-course-btn")?.addEventListener("click", () => openCourseDialog());
       return;
     }
 
@@ -294,7 +294,7 @@
       btnViewLessons.textContent = "View Lessons ↗";
       btnViewLessons.addEventListener("click", () => {
         selectSubTab("lessons");
-        const select = $("#majara-lessons-course-select");
+        const select = $("#nexus-lessons-course-select");
         if (select) select.value = c.id;
         loadLessons(c.id);
       });
@@ -350,9 +350,9 @@
       btnDelete.addEventListener("click", async () => {
         if (!confirm(`Are you sure you want to delete course "${c.title_en || c.title_ar}" and all its lessons?`)) return;
         try {
-          await apiPost("delete-majara-course", { id: c.id });
+          await apiPost("delete-nexus-course", { id: c.id });
           notify("Course deleted successfully");
-          loadMajaraData();
+          loadNexusData();
         } catch (err) {
           notify("Delete failed: " + err.message, true);
         }
@@ -375,8 +375,8 @@
 
   // Populate course dropdowns
   function populateCourseSelects() {
-    const lessonCourseSelect = $("#majara-lessons-course-select");
-    const studentCourseSelect = $("#majara-student-course-select");
+    const lessonCourseSelect = $("#nexus-lessons-course-select");
+    const studentCourseSelect = $("#nexus-student-course-select");
 
     if (lessonCourseSelect) {
       const prevVal = lessonCourseSelect.value || state.currentCourseId;
@@ -416,7 +416,7 @@
 
   // 2. Render Lessons Table
   function renderLessons() {
-    const tbody = $("#majara-lessons-tbody");
+    const tbody = $("#nexus-lessons-tbody");
     if (!tbody) return;
     tbody.innerHTML = "";
 
@@ -424,10 +424,10 @@
       tbody.innerHTML = `
         <tr>
           <td colspan="8">
-            <div class="majara-empty-state-card">
-              <span class="majara-empty-state-icon">📚</span>
-              <h4 class="majara-empty-state-title">No Course Selected</h4>
-              <p class="majara-empty-state-desc">Select a masterclass course from the dropdown above to view or construct its curriculum modules and video lessons.</p>
+            <div class="nexus-empty-state-card">
+              <span class="nexus-empty-state-icon">📚</span>
+              <h4 class="nexus-empty-state-title">No Course Selected</h4>
+              <p class="nexus-empty-state-desc">Select a masterclass course from the dropdown above to view or construct its curriculum modules and video lessons.</p>
             </div>
           </td>
         </tr>
@@ -439,16 +439,16 @@
       tbody.innerHTML = `
         <tr>
           <td colspan="8">
-            <div class="majara-empty-state-card">
-              <span class="majara-empty-state-icon">🎥</span>
-              <h4 class="majara-empty-state-title">Curriculum is Empty</h4>
-              <p class="majara-empty-state-desc">This masterclass does not have any lessons yet. Add your first lesson, paste a YouTube Unlisted or Google Drive video link, and attach resources.</p>
-              <button type="button" class="button button-primary" id="majara-empty-create-lesson-btn">+ Add First Lesson</button>
+            <div class="nexus-empty-state-card">
+              <span class="nexus-empty-state-icon">🎥</span>
+              <h4 class="nexus-empty-state-title">Curriculum is Empty</h4>
+              <p class="nexus-empty-state-desc">This masterclass does not have any lessons yet. Add your first lesson, paste a YouTube Unlisted or Google Drive video link, and attach resources.</p>
+              <button type="button" class="button button-primary" id="nexus-empty-create-lesson-btn">+ Add First Lesson</button>
             </div>
           </td>
         </tr>
       `;
-      $("#majara-empty-create-lesson-btn")?.addEventListener("click", () => openLessonDialog());
+      $("#nexus-empty-create-lesson-btn")?.addEventListener("click", () => openLessonDialog());
       return;
     }
 
@@ -504,7 +504,7 @@
       btnDelete.addEventListener("click", async () => {
         if (!confirm(`Delete lesson "${l.title_en || l.title_ar}"?`)) return;
         try {
-          await apiPost("delete-majara-lesson", { id: l.id });
+          await apiPost("delete-nexus-lesson", { id: l.id });
           notify("Lesson deleted");
           loadLessons(state.currentCourseId);
         } catch (err) {
@@ -530,7 +530,7 @@
 
   // 3. Render Students Table
   function renderStudents(filterTerm = "") {
-    const tbody = $("#majara-students-tbody");
+    const tbody = $("#nexus-students-tbody");
     if (!tbody) return;
     tbody.innerHTML = "";
 
@@ -548,16 +548,16 @@
       tbody.innerHTML = `
         <tr>
           <td colspan="6">
-            <div class="majara-empty-state-card">
-              <span class="majara-empty-state-icon">🎓</span>
-              <h4 class="majara-empty-state-title">${filterTerm ? "No Students Matching Search" : "No Enrolled Students Yet"}</h4>
-              <p class="majara-empty-state-desc">${filterTerm ? "Try searching by another name, email address, or phone number." : "Students enrolled via Marketplace will automatically appear here. You can also manually enroll students and grant instant portal access."}</p>
-              ${filterTerm ? "" : '<button type="button" class="button button-primary" id="majara-empty-create-student-btn">+ Enroll First Student</button>'}
+            <div class="nexus-empty-state-card">
+              <span class="nexus-empty-state-icon">🎓</span>
+              <h4 class="nexus-empty-state-title">${filterTerm ? "No Students Matching Search" : "No Enrolled Students Yet"}</h4>
+              <p class="nexus-empty-state-desc">${filterTerm ? "Try searching by another name, email address, or phone number." : "Students enrolled via Marketplace will automatically appear here. You can also manually enroll students and grant instant portal access."}</p>
+              ${filterTerm ? "" : '<button type="button" class="button button-primary" id="nexus-empty-create-student-btn">+ Enroll First Student</button>'}
             </div>
           </td>
         </tr>
       `;
-      $("#majara-empty-create-student-btn")?.addEventListener("click", () => openStudentDialog());
+      $("#nexus-empty-create-student-btn")?.addEventListener("click", () => openStudentDialog());
       return;
     }
 
@@ -608,13 +608,13 @@
           badge.addEventListener("click", async () => {
             const nextStatus = en.status === "active" ? "suspended" : "active";
             try {
-              await apiPost("toggle-majara-enrollment", {
+              await apiPost("toggle-nexus-enrollment", {
                 studentId: s.id,
                 courseId: en.course_id,
                 status: nextStatus
               });
               notify(`Course enrollment set to ${nextStatus}`);
-              loadMajaraData();
+              loadNexusData();
             } catch (err) {
               notify("Toggle failed: " + err.message, true);
             }
@@ -660,9 +660,9 @@
       btnDelete.addEventListener("click", async () => {
         if (!confirm(`Delete student account for "${s.full_name} (${s.email})"?`)) return;
         try {
-          await apiPost("delete-majara-student", { id: s.id });
+          await apiPost("delete-nexus-student", { id: s.id });
           notify("Student deleted");
-          loadMajaraData();
+          loadNexusData();
         } catch (err) {
           notify("Delete failed: " + err.message, true);
         }
@@ -685,49 +685,49 @@
 
   // Dialog Helpers
   function openCourseDialog(course = null) {
-    const dialog = $("#majara-course-dialog");
+    const dialog = $("#nexus-course-dialog");
     if (!dialog) return;
 
-    $("#majara-course-id").value = course?.id || "";
-    $("#majara-course-title-en").value = course?.title_en || "";
-    $("#majara-course-title-ar").value = course?.title_ar || "";
-    $("#majara-course-slug").value = course?.slug || "";
-    $("#majara-course-price").value = course?.price_usd ?? 250;
-    const srcTypeSelect = $("#majara-course-source-type");
+    $("#nexus-course-id").value = course?.id || "";
+    $("#nexus-course-title-en").value = course?.title_en || "";
+    $("#nexus-course-title-ar").value = course?.title_ar || "";
+    $("#nexus-course-slug").value = course?.slug || "";
+    $("#nexus-course-price").value = course?.price_usd ?? 250;
+    const srcTypeSelect = $("#nexus-course-source-type");
     if (srcTypeSelect) srcTypeSelect.value = course?.storage_source_type || "mixed";
-    $("#majara-course-drive").value = course?.drive_folder_url || "";
-    $("#majara-course-cover").value = course?.cover_image || "/media/posters/film/1.webp";
-    $("#majara-course-desc-ar").value = course?.description_ar || "";
-    $("#majara-course-desc-en").value = course?.description_en || "";
-    $("#majara-course-published").checked = course ? Boolean(course.is_published) : true;
+    $("#nexus-course-drive").value = course?.drive_folder_url || "";
+    $("#nexus-course-cover").value = course?.cover_image || "/media/posters/film/1.webp";
+    $("#nexus-course-desc-ar").value = course?.description_ar || "";
+    $("#nexus-course-desc-en").value = course?.description_en || "";
+    $("#nexus-course-published").checked = course ? Boolean(course.is_published) : true;
 
-    $("#majara-course-dialog-title").textContent = course ? "Edit Masterclass" : "Create New Masterclass";
+    $("#nexus-course-dialog-title").textContent = course ? "Edit Masterclass" : "Create New Masterclass";
     dialog.showModal();
   }
 
   function openLessonDialog(lesson = null) {
-    const dialog = $("#majara-lesson-dialog");
+    const dialog = $("#nexus-lesson-dialog");
     if (!dialog) return;
 
-    $("#majara-lesson-id").value = lesson?.id || "";
-    $("#majara-lesson-course-id").value = lesson?.course_id || state.currentCourseId || "";
-    $("#majara-lesson-mod-order").value = lesson?.module_order || 1;
-    $("#majara-lesson-mod-title").value = lesson?.module_title || "Module 1";
-    $("#majara-lesson-order").value = lesson?.lesson_order || 1;
-    $("#majara-lesson-title-en").value = lesson?.title_en || "";
-    $("#majara-lesson-title-ar").value = lesson?.title_ar || "";
-    $("#majara-lesson-source-type").value = lesson?.source_type || "youtube";
-    $("#majara-lesson-source-id").value = lesson?.source_id || "";
-    $("#majara-lesson-duration").value = lesson?.duration_label || "15:00";
-    $("#majara-lesson-summary").value = lesson?.summary || "";
-    $("#majara-lesson-preview").checked = Boolean(lesson?.is_free_preview);
+    $("#nexus-lesson-id").value = lesson?.id || "";
+    $("#nexus-lesson-course-id").value = lesson?.course_id || state.currentCourseId || "";
+    $("#nexus-lesson-mod-order").value = lesson?.module_order || 1;
+    $("#nexus-lesson-mod-title").value = lesson?.module_title || "Module 1";
+    $("#nexus-lesson-order").value = lesson?.lesson_order || 1;
+    $("#nexus-lesson-title-en").value = lesson?.title_en || "";
+    $("#nexus-lesson-title-ar").value = lesson?.title_ar || "";
+    $("#nexus-lesson-source-type").value = lesson?.source_type || "youtube";
+    $("#nexus-lesson-source-id").value = lesson?.source_id || "";
+    $("#nexus-lesson-duration").value = lesson?.duration_label || "15:00";
+    $("#nexus-lesson-summary").value = lesson?.summary || "";
+    $("#nexus-lesson-preview").checked = Boolean(lesson?.is_free_preview);
 
     // Initialize visual zero-JSON subtitles builder
     activeLessonCaptions = Array.isArray(lesson?.captions_json) ? [...lesson.captions_json] : [];
     renderLessonCaptions();
-    const capLabelInput = $("#majara-cap-label-input");
-    const capUrlInput = $("#majara-cap-url-input");
-    const capTextInput = $("#majara-cap-text-input");
+    const capLabelInput = $("#nexus-cap-label-input");
+    const capUrlInput = $("#nexus-cap-url-input");
+    const capTextInput = $("#nexus-cap-text-input");
     if (capLabelInput) capLabelInput.value = "";
     if (capUrlInput) capUrlInput.value = "";
     if (capTextInput) capTextInput.value = "";
@@ -735,31 +735,31 @@
     // Initialize visual zero-JSON resource builder
     activeLessonResources = Array.isArray(lesson?.resources_json) ? [...lesson.resources_json] : [];
     renderLessonResources();
-    const resNameInput = $("#majara-res-name-input");
-    const resUrlInput = $("#majara-res-url-input");
+    const resNameInput = $("#nexus-res-name-input");
+    const resUrlInput = $("#nexus-res-url-input");
     if (resNameInput) resNameInput.value = "";
     if (resUrlInput) resUrlInput.value = "";
 
-    const helperText = $("#majara-lesson-source-helper");
+    const helperText = $("#nexus-lesson-source-helper");
     if (helperText) helperText.textContent = lesson?.source_id ? `Source ID: ${lesson.source_id}` : "";
 
-    $("#majara-lesson-dialog-title").textContent = lesson ? "Edit Lesson" : "Add Lesson to Curriculum";
+    $("#nexus-lesson-dialog-title").textContent = lesson ? "Edit Lesson" : "Add Lesson to Curriculum";
     dialog.showModal();
   }
 
   function openStudentDialog(student = null) {
-    const dialog = $("#majara-student-dialog");
+    const dialog = $("#nexus-student-dialog");
     if (!dialog) return;
 
-    $("#majara-student-id").value = student?.id || "";
-    $("#majara-student-name").value = student?.full_name || "";
-    $("#majara-student-email").value = student?.email || "";
-    $("#majara-student-phone").value = student?.phone || "";
-    $("#majara-student-password").value = "";
-    $("#majara-student-activation").checked = true;
+    $("#nexus-student-id").value = student?.id || "";
+    $("#nexus-student-name").value = student?.full_name || "";
+    $("#nexus-student-email").value = student?.email || "";
+    $("#nexus-student-phone").value = student?.phone || "";
+    $("#nexus-student-password").value = "";
+    $("#nexus-student-activation").checked = true;
 
     // Render Student Multi-Course Access Matrix
-    const matrixContainer = $("#majara-student-matrix-container");
+    const matrixContainer = $("#nexus-student-matrix-container");
     if (matrixContainer) {
       matrixContainer.innerHTML = "";
       const studentEnrollments = student?.enrollments || [];
@@ -775,10 +775,10 @@
         state.courses.forEach(course => {
           const isEnrolled = enrolledCourseIds.has(String(course.id));
           const row = document.createElement("div");
-          row.className = "majara-matrix-row";
+          row.className = "nexus-matrix-row";
 
           const info = document.createElement("div");
-          info.className = "majara-matrix-course-info";
+          info.className = "nexus-matrix-course-info";
           const title = document.createElement("strong");
           title.textContent = course.title_en || course.title_ar;
           const slug = document.createElement("code");
@@ -787,28 +787,28 @@
           info.appendChild(slug);
 
           const toggleWrap = document.createElement("div");
-          toggleWrap.className = "majara-matrix-toggle-wrap";
+          toggleWrap.className = "nexus-matrix-toggle-wrap";
 
           const statusBadge = document.createElement("span");
-          statusBadge.className = `tag ${isEnrolled ? "tag-emerald" : "tag-slate"} majara-matrix-status-badge`;
+          statusBadge.className = `tag ${isEnrolled ? "tag-emerald" : "tag-slate"} nexus-matrix-status-badge`;
           statusBadge.textContent = isEnrolled ? "Granted" : "Revoked";
 
           const switchLabel = document.createElement("label");
-          switchLabel.className = "majara-switch";
+          switchLabel.className = "nexus-switch";
 
           const input = document.createElement("input");
           input.type = "checkbox";
-          input.className = "majara-matrix-toggle";
+          input.className = "nexus-matrix-toggle";
           input.dataset.courseId = course.id;
           input.checked = isEnrolled;
           input.addEventListener("change", () => {
             const checked = input.checked;
-            statusBadge.className = `tag ${checked ? "tag-emerald" : "tag-slate"} majara-matrix-status-badge`;
+            statusBadge.className = `tag ${checked ? "tag-emerald" : "tag-slate"} nexus-matrix-status-badge`;
             statusBadge.textContent = checked ? "Granted" : "Revoked";
           });
 
           const slider = document.createElement("span");
-          slider.className = "majara-slider";
+          slider.className = "nexus-slider";
 
           switchLabel.appendChild(input);
           switchLabel.appendChild(slider);
@@ -823,16 +823,16 @@
       }
     }
 
-    $("#majara-student-dialog-title").textContent = student ? "Edit Student Record & Permissions" : "Enroll New Student";
+    $("#nexus-student-dialog-title").textContent = student ? "Edit Student Record & Permissions" : "Enroll New Student";
     dialog.showModal();
   }
 
   // Sub-tab switcher
   function selectSubTab(tabName) {
     const tabs = {
-      courses: { btn: $("#majara-sub-courses-tab"), panel: $("#majara-courses-subpanel") },
-      lessons: { btn: $("#majara-sub-lessons-tab"), panel: $("#majara-lessons-subpanel") },
-      students: { btn: $("#majara-sub-students-tab"), panel: $("#majara-students-subpanel") }
+      courses: { btn: $("#nexus-sub-courses-tab"), panel: $("#nexus-courses-subpanel") },
+      lessons: { btn: $("#nexus-sub-lessons-tab"), panel: $("#nexus-lessons-subpanel") },
+      students: { btn: $("#nexus-sub-students-tab"), panel: $("#nexus-students-subpanel") }
     };
 
     Object.keys(tabs).forEach(k => {
@@ -850,18 +850,18 @@
   // Initialize event listeners cleanly (No inline code)
   function init() {
     // 1. Sub-nav tabs
-    $("#majara-sub-courses-tab")?.addEventListener("click", () => selectSubTab("courses"));
-    $("#majara-sub-lessons-tab")?.addEventListener("click", () => selectSubTab("lessons"));
-    $("#majara-sub-students-tab")?.addEventListener("click", () => selectSubTab("students"));
+    $("#nexus-sub-courses-tab")?.addEventListener("click", () => selectSubTab("courses"));
+    $("#nexus-sub-lessons-tab")?.addEventListener("click", () => selectSubTab("lessons"));
+    $("#nexus-sub-students-tab")?.addEventListener("click", () => selectSubTab("students"));
 
     // 2. Action buttons
-    $("#majara-refresh-btn")?.addEventListener("click", loadMajaraData);
-    $("#majara-add-course-btn")?.addEventListener("click", () => openCourseDialog());
-    $("#majara-add-student-btn")?.addEventListener("click", () => openStudentDialog());
-    $("#majara-add-lesson-btn")?.addEventListener("click", () => openLessonDialog());
+    $("#nexus-refresh-btn")?.addEventListener("click", loadNexusData);
+    $("#nexus-add-course-btn")?.addEventListener("click", () => openCourseDialog());
+    $("#nexus-add-student-btn")?.addEventListener("click", () => openStudentDialog());
+    $("#nexus-add-lesson-btn")?.addEventListener("click", () => openLessonDialog());
 
     // 3. Lessons course selector
-    $("#majara-lessons-course-select")?.addEventListener("change", (e) => {
+    $("#nexus-lessons-course-select")?.addEventListener("change", (e) => {
       const val = e.target.value;
       if (val) {
         loadLessons(val);
@@ -871,14 +871,14 @@
     });
 
     // 4. Student search input
-    $("#majara-student-search")?.addEventListener("input", (e) => {
+    $("#nexus-student-search")?.addEventListener("input", (e) => {
       renderStudents(e.target.value);
     });
 
     // 5. Visual Resource Builder + Add button
-    $("#majara-res-add-btn")?.addEventListener("click", () => {
-      const nameInput = $("#majara-res-name-input");
-      const urlInput = $("#majara-res-url-input");
+    $("#nexus-res-add-btn")?.addEventListener("click", () => {
+      const nameInput = $("#nexus-res-name-input");
+      const urlInput = $("#nexus-res-url-input");
       const name = (nameInput?.value || "").trim();
       const url = (urlInput?.value || "").trim();
 
@@ -895,19 +895,19 @@
     });
 
     // 5b. Local File Picker & Uploader
-    $("#majara-res-browse-btn")?.addEventListener("click", () => {
-      $("#majara-res-file-picker")?.click();
+    $("#nexus-res-browse-btn")?.addEventListener("click", () => {
+      $("#nexus-res-file-picker")?.click();
     });
 
-    $("#majara-res-file-picker")?.addEventListener("change", async (e) => {
+    $("#nexus-res-file-picker")?.addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
 
-      const browseBtn = $("#majara-res-browse-btn");
+      const browseBtn = $("#nexus-res-browse-btn");
       if (browseBtn) browseBtn.textContent = "Processing...";
 
-      const nameInput = $("#majara-res-name-input");
-      const urlInput = $("#majara-res-url-input");
+      const nameInput = $("#nexus-res-name-input");
+      const urlInput = $("#nexus-res-url-input");
       if (nameInput && !nameInput.value) {
         nameInput.value = file.name;
       }
@@ -941,11 +941,11 @@
     });
 
     // 5c. Subtitles & Captions Track Add Button
-    $("#majara-cap-add-btn")?.addEventListener("click", () => {
-      const lang = $("#majara-cap-lang-select")?.value || "en";
-      const labelInput = $("#majara-cap-label-input");
-      const urlInput = $("#majara-cap-url-input");
-      const textInput = $("#majara-cap-text-input");
+    $("#nexus-cap-add-btn")?.addEventListener("click", () => {
+      const lang = $("#nexus-cap-lang-select")?.value || "en";
+      const labelInput = $("#nexus-cap-label-input");
+      const urlInput = $("#nexus-cap-url-input");
+      const textInput = $("#nexus-cap-text-input");
 
       const label = (labelInput?.value || "").trim() || (lang === "ar" ? "العربية [CC]" : "English [CC]");
       let url = (urlInput?.value || "").trim();
@@ -973,137 +973,137 @@
     });
 
     // 6. Live video source extractor on input
-    $("#majara-lesson-source-id")?.addEventListener("input", (e) => {
-      const prefType = $("#majara-lesson-source-type")?.value || null;
+    $("#nexus-lesson-source-id")?.addEventListener("input", (e) => {
+      const prefType = $("#nexus-lesson-source-type")?.value || null;
       const meta = extractVideoMeta(e.target.value, prefType);
-      const helper = $("#majara-lesson-source-helper");
+      const helper = $("#nexus-lesson-source-helper");
       if (helper) {
         helper.textContent = meta.sourceId ? `Detected ${meta.sourceType.toUpperCase()} ID: ${meta.sourceId}` : "";
       }
     });
 
     // 7. Course Form Submission
-    $("#majara-course-form")?.addEventListener("submit", async (e) => {
+    $("#nexus-course-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const payload = {
-        id: $("#majara-course-id").value || undefined,
-        title_en: $("#majara-course-title-en").value,
-        title_ar: $("#majara-course-title-ar").value,
-        slug: $("#majara-course-slug").value,
-        price_usd: Number($("#majara-course-price").value || 0),
-        storage_source_type: $("#majara-course-source-type")?.value || "mixed",
-        drive_folder_url: $("#majara-course-drive").value,
-        cover_image: $("#majara-course-cover").value,
-        description_ar: $("#majara-course-desc-ar").value,
-        description_en: $("#majara-course-desc-en").value,
-        is_published: $("#majara-course-published").checked
+        id: $("#nexus-course-id").value || undefined,
+        title_en: $("#nexus-course-title-en").value,
+        title_ar: $("#nexus-course-title-ar").value,
+        slug: $("#nexus-course-slug").value,
+        price_usd: Number($("#nexus-course-price").value || 0),
+        storage_source_type: $("#nexus-course-source-type")?.value || "mixed",
+        drive_folder_url: $("#nexus-course-drive").value,
+        cover_image: $("#nexus-course-cover").value,
+        description_ar: $("#nexus-course-desc-ar").value,
+        description_en: $("#nexus-course-desc-en").value,
+        is_published: $("#nexus-course-published").checked
       };
       try {
-        await apiPost("save-majara-course", payload);
+        await apiPost("save-nexus-course", payload);
         notify("Course saved successfully!");
-        $("#majara-course-dialog")?.close();
-        loadMajaraData();
+        $("#nexus-course-dialog")?.close();
+        loadNexusData();
       } catch (err) {
         notify("Failed to save course: " + err.message, true);
       }
     });
 
-    $("#majara-course-cancel")?.addEventListener("click", () => {
-      $("#majara-course-dialog")?.close();
+    $("#nexus-course-cancel")?.addEventListener("click", () => {
+      $("#nexus-course-dialog")?.close();
     });
-    $("#majara-course-close-btn")?.addEventListener("click", () => {
-      $("#majara-course-dialog")?.close();
+    $("#nexus-course-close-btn")?.addEventListener("click", () => {
+      $("#nexus-course-dialog")?.close();
     });
 
     // 8. Lesson Form Submission
-    $("#majara-lesson-form")?.addEventListener("submit", async (e) => {
+    $("#nexus-lesson-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       let resJson = [];
       try {
-        resJson = JSON.parse($("#majara-lesson-resources").value || "[]");
+        resJson = JSON.parse($("#nexus-lesson-resources").value || "[]");
       } catch {
         resJson = activeLessonResources || [];
       }
 
       let capJson = [];
       try {
-        capJson = JSON.parse($("#majara-lesson-captions")?.value || "[]");
+        capJson = JSON.parse($("#nexus-lesson-captions")?.value || "[]");
       } catch {
         capJson = activeLessonCaptions || [];
       }
 
       const payload = {
-        id: $("#majara-lesson-id").value || undefined,
-        course_id: $("#majara-lesson-course-id").value || state.currentCourseId,
-        module_order: Number($("#majara-lesson-mod-order").value || 1),
-        module_title: $("#majara-lesson-mod-title").value,
-        lesson_order: Number($("#majara-lesson-order").value || 1),
-        title_en: $("#majara-lesson-title-en").value,
-        title_ar: $("#majara-lesson-title-ar").value,
-        source_type: $("#majara-lesson-source-type").value,
-        source_id: $("#majara-lesson-source-id").value,
-        duration_label: $("#majara-lesson-duration").value,
-        summary: $("#majara-lesson-summary").value,
+        id: $("#nexus-lesson-id").value || undefined,
+        course_id: $("#nexus-lesson-course-id").value || state.currentCourseId,
+        module_order: Number($("#nexus-lesson-mod-order").value || 1),
+        module_title: $("#nexus-lesson-mod-title").value,
+        lesson_order: Number($("#nexus-lesson-order").value || 1),
+        title_en: $("#nexus-lesson-title-en").value,
+        title_ar: $("#nexus-lesson-title-ar").value,
+        source_type: $("#nexus-lesson-source-type").value,
+        source_id: $("#nexus-lesson-source-id").value,
+        duration_label: $("#nexus-lesson-duration").value,
+        summary: $("#nexus-lesson-summary").value,
         captions_json: capJson,
         resources_json: resJson,
-        is_free_preview: $("#majara-lesson-preview").checked
+        is_free_preview: $("#nexus-lesson-preview").checked
       };
 
       try {
-        await apiPost("save-majara-lesson", payload);
+        await apiPost("save-nexus-lesson", payload);
         notify("Lesson saved successfully!");
-        $("#majara-lesson-dialog")?.close();
+        $("#nexus-lesson-dialog")?.close();
         loadLessons(payload.course_id);
       } catch (err) {
         notify("Failed to save lesson: " + err.message, true);
       }
     });
 
-    $("#majara-lesson-cancel")?.addEventListener("click", () => {
-      $("#majara-lesson-dialog")?.close();
+    $("#nexus-lesson-cancel")?.addEventListener("click", () => {
+      $("#nexus-lesson-dialog")?.close();
     });
-    $("#majara-lesson-close-btn")?.addEventListener("click", () => {
-      $("#majara-lesson-dialog")?.close();
+    $("#nexus-lesson-close-btn")?.addEventListener("click", () => {
+      $("#nexus-lesson-dialog")?.close();
     });
 
     // 9. Student Form Submission
-    $("#majara-student-form")?.addEventListener("submit", async (e) => {
+    $("#nexus-student-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const toggles = $$(".majara-matrix-toggle");
+      const toggles = $$(".nexus-matrix-toggle");
       const permissions = toggles.map(input => ({
         courseId: input.dataset.courseId,
         granted: Boolean(input.checked)
       }));
 
       const payload = {
-        id: $("#majara-student-id").value || undefined,
-        full_name: $("#majara-student-name").value,
-        email: $("#majara-student-email").value,
-        phone: $("#majara-student-phone").value,
+        id: $("#nexus-student-id").value || undefined,
+        full_name: $("#nexus-student-name").value,
+        email: $("#nexus-student-email").value,
+        phone: $("#nexus-student-phone").value,
         permissions,
-        password: $("#majara-student-password").value || undefined,
-        sendActivation: $("#majara-student-activation").checked
+        password: $("#nexus-student-password").value || undefined,
+        sendActivation: $("#nexus-student-activation").checked
       };
 
       try {
-        await apiPost("save-majara-student", payload);
+        await apiPost("save-nexus-student", payload);
         notify("Student record & course permissions saved!");
-        $("#majara-student-dialog")?.close();
-        loadMajaraData();
+        $("#nexus-student-dialog")?.close();
+        loadNexusData();
       } catch (err) {
         notify("Failed to save student: " + err.message, true);
       }
     });
 
-    $("#majara-student-cancel")?.addEventListener("click", () => {
-      $("#majara-student-dialog")?.close();
+    $("#nexus-student-cancel")?.addEventListener("click", () => {
+      $("#nexus-student-dialog")?.close();
     });
-    $("#majara-student-close-btn")?.addEventListener("click", () => {
-      $("#majara-student-dialog")?.close();
+    $("#nexus-student-close-btn")?.addEventListener("click", () => {
+      $("#nexus-student-dialog")?.close();
     });
 
     // Load initial data
-    loadMajaraData();
+    loadNexusData();
   }
 
   if (document.readyState === "loading") {

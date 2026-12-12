@@ -1,40 +1,40 @@
 /**
- * 7Z MAGIC — MAJARA ACADEMY CINEMA PLAYER & CLASSROOM STYLES
+ * 7Z MAGIC — NEXUS ACADEMY CINEMA PLAYER & CLASSROOM STYLES
  * Dark-Luxury Glassmorphic Design, Strict CSP, Full RTL/LTR Support
  */
 
 :root {
-  --majara-bg: #030407;
-  --majara-surface: rgba(13, 17, 28, 0.75);
-  --majara-surface-card: rgba(18, 24, 38, 0.65);
-  --majara-border: rgba(255, 255, 255, 0.08);
-  --majara-border-focus: rgba(56, 189, 248, 0.35);
-  --majara-cyan: #38bdf8;
-  --majara-cyan-glow: rgba(56, 189, 248, 0.2);
-  --majara-emerald: #10b981;
-  --majara-emerald-glow: rgba(16, 185, 129, 0.2);
-  --majara-accent-blue: #38BDF8;
-  --majara-text: #f1f5f9;
-  --majara-text-muted: #94a3b8;
-  --majara-radius-lg: 18px;
-  --majara-radius-md: 12px;
-  --majara-radius-sm: 8px;
-  --majara-font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
-  --majara-font-ar: 'Cairo', 'Alexandria', sans-serif;
-  --majara-font-mono: 'JetBrains Mono', monospace;
+  --nexus-bg: #030407;
+  --nexus-surface: rgba(13, 17, 28, 0.75);
+  --nexus-surface-card: rgba(18, 24, 38, 0.65);
+  --nexus-border: rgba(255, 255, 255, 0.08);
+  --nexus-border-focus: rgba(56, 189, 248, 0.35);
+  --nexus-cyan: #38bdf8;
+  --nexus-cyan-glow: rgba(56, 189, 248, 0.2);
+  --nexus-emerald: #10b981;
+  --nexus-emerald-glow: rgba(16, 185, 129, 0.2);
+  --nexus-accent-blue: #38BDF8;
+  --nexus-text: #f1f5f9;
+  --nexus-text-muted: #94a3b8;
+  --nexus-radius-lg: 18px;
+  --nexus-radius-md: 12px;
+  --nexus-radius-sm: 8px;
+  --nexus-font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  --nexus-font-ar: 'Cairo', 'Alexandria', sans-serif;
+  --nexus-font-mono: 'JetBrains Mono', monospace;
 }
 
 [dir="rtl"] {
-  font-family: var(--majara-font-ar);
+  font-family: var(--nexus-font-ar);
 }
 
 [dir="ltr"] {
-  font-family: var(--majara-font-sans);
+  font-family: var(--nexus-font-sans);
 }
 
-body.majara-portal-body {
-  background-color: var(--majara-bg);
-  color: var(--majara-text);
+body.nexus-portal-body {
+  background-color: var(--nexus-bg);
+  color: var(--nexus-text);
   margin: 0;
   padding: 0;
   min-height: 100vh;
@@ -44,29 +44,29 @@ body.majara-portal-body {
 }
 
 /* Ambient glow background */
-.majara-ambient-canvas {
+.nexus-ambient-canvas {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: -1;
   background: radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.06), transparent 45%),
               radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.05), transparent 40%),
-              radial-gradient(circle at 50% 50%, rgba(14, 18, 29, 0.95), var(--majara-bg));
+              radial-gradient(circle at 50% 50%, rgba(14, 18, 29, 0.95), var(--nexus-bg));
 }
 
 /* Top Navigation Bar */
-.majara-nav {
+.nexus-nav {
   position: sticky;
   top: 0;
   z-index: 100;
   background: rgba(7, 9, 15, 0.85);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--majara-border);
+  border-bottom: 1px solid var(--nexus-border);
   padding: 14px 28px;
 }
 
-.majara-nav-inner {
+.nexus-nav-inner {
   max-width: 1440px;
   margin: 0 auto;
   display: flex;
@@ -75,35 +75,35 @@ body.majara-portal-body {
   gap: 16px;
 }
 
-.majara-brand-group {
+.nexus-brand-group {
   display: flex;
   align-items: center;
   gap: 14px;
 }
 
-.majara-brand-logo {
+.nexus-brand-logo {
   height: 32px;
   width: auto;
   display: block;
 }
 
-.majara-brand-sep {
+.nexus-brand-sep {
   width: 1px;
   height: 20px;
-  background: var(--majara-border);
+  background: var(--nexus-border);
 }
 
-.majara-brand-kicker {
+.nexus-brand-kicker {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1.2px;
-  color: var(--majara-text);
+  color: var(--nexus-text);
   text-transform: uppercase;
 }
 
-.majara-brand-sub {
+.nexus-brand-sub {
   font-size: 11px;
-  color: var(--majara-cyan);
+  color: var(--nexus-cyan);
   background: rgba(56, 189, 248, 0.12);
   padding: 3px 8px;
   border-radius: 12px;
@@ -111,19 +111,19 @@ body.majara-portal-body {
   font-weight: 600;
 }
 
-.majara-nav-actions {
+.nexus-nav-actions {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.majara-lang-toggle,
-.majara-nav-btn {
-  background: var(--majara-surface);
-  border: 1px solid var(--majara-border);
-  color: var(--majara-text);
+.nexus-lang-toggle,
+.nexus-nav-btn {
+  background: var(--nexus-surface);
+  border: 1px solid var(--nexus-border);
+  color: var(--nexus-text);
   padding: 8px 14px;
-  border-radius: var(--majara-radius-sm);
+  border-radius: var(--nexus-radius-sm);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -133,35 +133,35 @@ body.majara-portal-body {
   gap: 6px;
 }
 
-.majara-lang-toggle:hover,
-.majara-nav-btn:hover {
-  border-color: var(--majara-cyan);
+.nexus-lang-toggle:hover,
+.nexus-nav-btn:hover {
+  border-color: var(--nexus-cyan);
   background: rgba(56, 189, 248, 0.08);
 }
 
-.majara-user-pill {
+.nexus-user-pill {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 6px 14px;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--majara-border);
+  border: 1px solid var(--nexus-border);
   border-radius: 30px;
   font-size: 13px;
 }
 
-.majara-user-pill.text-error { color: var(--majara-accent-blue); }
+.nexus-user-pill.text-error { color: var(--nexus-accent-blue); }
 
-.majara-avatar-dot {
+.nexus-avatar-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--majara-emerald);
-  box-shadow: 0 0 10px var(--majara-emerald);
+  background: var(--nexus-emerald);
+  box-shadow: 0 0 10px var(--nexus-emerald);
 }
 
 /* Layout Shells */
-.majara-main-container {
+.nexus-main-container {
   max-width: 1440px;
   margin: 0 auto;
   padding: 32px 24px 60px;
@@ -171,72 +171,72 @@ body.majara-portal-body {
 }
 
 /* Auth Screens (Login / Activation / Reset) */
-.majara-auth-stage {
+.nexus-auth-stage {
   max-width: 460px;
   margin: 40px auto;
-  background: var(--majara-surface);
+  background: var(--nexus-surface);
   backdrop-filter: blur(24px);
-  border: 1px solid var(--majara-border);
-  border-radius: var(--majara-radius-lg);
+  border: 1px solid var(--nexus-border);
+  border-radius: var(--nexus-radius-lg);
   padding: 40px 36px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
 }
 
-.majara-auth-header {
+.nexus-auth-header {
   text-align: center;
   margin-bottom: 28px;
 }
 
-.majara-auth-title {
+.nexus-auth-title {
   font-size: 24px;
   font-weight: 800;
   margin: 8px 0 6px;
   color: #fff;
 }
 
-.majara-auth-desc {
+.nexus-auth-desc {
   font-size: 13px;
-  color: var(--majara-text-muted);
+  color: var(--nexus-text-muted);
   line-height: 1.6;
   margin: 0;
 }
 
-.majara-form-group {
+.nexus-form-group {
   margin-bottom: 18px;
 }
 
-.majara-form-label {
+.nexus-form-label {
   display: block;
   font-size: 12.5px;
   font-weight: 600;
   margin-bottom: 6px;
-  color: var(--majara-text);
+  color: var(--nexus-text);
 }
 
-.majara-form-input {
+.nexus-form-input {
   width: 100%;
   padding: 12px 14px;
   background: rgba(8, 11, 18, 0.7);
-  border: 1px solid var(--majara-border);
-  border-radius: var(--majara-radius-sm);
+  border: 1px solid var(--nexus-border);
+  border-radius: var(--nexus-radius-sm);
   color: #fff;
   font-size: 14px;
   box-sizing: border-box;
   transition: all 0.2s ease;
 }
 
-.majara-form-input:focus {
+.nexus-form-input:focus {
   outline: none;
-  border-color: var(--majara-cyan);
-  box-shadow: 0 0 0 3px var(--majara-cyan-glow);
+  border-color: var(--nexus-cyan);
+  box-shadow: 0 0 0 3px var(--nexus-cyan-glow);
 }
 
-.majara-btn-primary {
+.nexus-btn-primary {
   width: 100%;
   padding: 13px 20px;
   background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
   border: 1px solid rgba(56, 189, 248, 0.4);
-  border-radius: var(--majara-radius-sm);
+  border-radius: var(--nexus-radius-sm);
   color: #fff;
   font-size: 14px;
   font-weight: 700;
@@ -245,25 +245,25 @@ body.majara-portal-body {
   box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
 }
 
-.majara-btn-primary:hover {
+.nexus-btn-primary:hover {
   background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
   box-shadow: 0 10px 24px rgba(2, 132, 199, 0.35);
   transform: translateY(-1px);
 }
 
-.majara-auth-switch {
+.nexus-auth-switch {
   display: flex;
   justify-content: center;
   gap: 16px;
   margin-top: 22px;
   padding-top: 18px;
-  border-top: 1px solid var(--majara-border);
+  border-top: 1px solid var(--nexus-border);
 }
 
-.majara-switch-link {
+.nexus-switch-link {
   background: none;
   border: none;
-  color: var(--majara-cyan);
+  color: var(--nexus-cyan);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
@@ -272,10 +272,10 @@ body.majara-portal-body {
 }
 
 /* Dashboard View */
-.majara-hero-banner {
+.nexus-hero-banner {
   background: linear-gradient(135deg, rgba(14, 22, 38, 0.8) 0%, rgba(9, 13, 22, 0.9) 100%);
-  border: 1px solid var(--majara-border);
-  border-radius: var(--majara-radius-lg);
+  border: 1px solid var(--nexus-border);
+  border-radius: var(--nexus-radius-lg);
   padding: 36px 40px;
   margin-bottom: 36px;
   display: flex;
@@ -284,42 +284,42 @@ body.majara-portal-body {
   gap: 24px;
 }
 
-.majara-hero-title {
+.nexus-hero-title {
   font-size: 28px;
   font-weight: 800;
   color: #fff;
   margin: 0 0 8px;
 }
 
-.majara-hero-subtitle {
+.nexus-hero-subtitle {
   font-size: 14px;
-  color: var(--majara-text-muted);
+  color: var(--nexus-text-muted);
   margin: 0;
 }
 
-.majara-courses-grid {
+.nexus-courses-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 24px;
 }
 
-.majara-course-card {
-  background: var(--majara-surface);
-  border: 1px solid var(--majara-border);
-  border-radius: var(--majara-radius-md);
+.nexus-course-card {
+  background: var(--nexus-surface);
+  border: 1px solid var(--nexus-border);
+  border-radius: var(--nexus-radius-md);
   overflow: hidden;
   transition: all 0.25s ease;
   display: flex;
   flex-direction: column;
 }
 
-.majara-course-card:hover {
-  border-color: var(--majara-border-focus);
+.nexus-course-card:hover {
+  border-color: var(--nexus-border-focus);
   transform: translateY(-3px);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
 }
 
-.majara-card-media {
+.nexus-card-media {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -327,40 +327,40 @@ body.majara-portal-body {
   overflow: hidden;
 }
 
-.majara-card-img {
+.nexus-card-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.4s ease;
 }
 
-.majara-course-card:hover .majara-card-img {
+.nexus-course-card:hover .nexus-card-img {
   transform: scale(1.04);
 }
 
-.majara-card-content {
+.nexus-card-content {
   padding: 22px 20px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
-.majara-card-title {
+.nexus-card-title {
   font-size: 18px;
   font-weight: 700;
   color: #fff;
   margin: 0 0 8px;
 }
 
-.majara-card-desc {
+.nexus-card-desc {
   font-size: 13px;
-  color: var(--majara-text-muted);
+  color: var(--nexus-text-muted);
   line-height: 1.6;
   margin: 0 0 16px;
   flex: 1;
 }
 
-.majara-progress-bar-wrap {
+.nexus-progress-bar-wrap {
   width: 100%;
   height: 6px;
   background: rgba(255, 255, 255, 0.08);
@@ -369,27 +369,27 @@ body.majara-portal-body {
   margin-bottom: 8px;
 }
 
-.majara-progress-bar-fill {
+.nexus-progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--majara-cyan) 0%, var(--majara-emerald) 100%);
+  background: linear-gradient(90deg, var(--nexus-cyan) 0%, var(--nexus-emerald) 100%);
   border-radius: 4px;
   transition: width 0.4s ease;
 }
 
-.majara-progress-meta {
+.nexus-progress-meta {
   display: flex;
   justify-content: space-between;
   font-size: 11.5px;
-  color: var(--majara-text-muted);
+  color: var(--nexus-text-muted);
   font-weight: 600;
   margin-bottom: 16px;
 }
 
 /* =============================================================================
-   CINEMA CLASSROOM & CUSTOM MAJARA VIDEO PLAYER
+   CINEMA CLASSROOM & CUSTOM NEXUS VIDEO PLAYER
    ============================================================================= */
 
-.majara-classroom-grid {
+.nexus-classroom-grid {
   display: grid;
   grid-template-columns: 1fr 380px;
   gap: 28px;
@@ -397,22 +397,22 @@ body.majara-portal-body {
 }
 
 @media (max-width: 1080px) {
-  .majara-classroom-grid {
+  .nexus-classroom-grid {
     grid-template-columns: 1fr;
   }
 }
 
 /* Cinema Stage */
-.majara-cinema-container {
+.nexus-cinema-container {
   background: #000;
-  border: 1px solid var(--majara-border);
-  border-radius: var(--majara-radius-lg);
+  border: 1px solid var(--nexus-border);
+  border-radius: var(--nexus-radius-lg);
   overflow: hidden;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
   position: relative;
 }
 
-.majara-video-frame-box {
+.nexus-video-frame-box {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -420,7 +420,7 @@ body.majara-portal-body {
   overflow: hidden;
 }
 
-.majara-video-iframe {
+.nexus-video-iframe {
   width: 100%;
   height: 100%;
   border: none;
@@ -428,7 +428,7 @@ body.majara-portal-body {
 }
 
 /* Branding Concealment & Pop-out Shields */
-.majara-conceal-shield-top {
+.nexus-conceal-shield-top {
   position: absolute;
   top: 0;
   left: 0;
@@ -439,7 +439,7 @@ body.majara-portal-body {
   z-index: 15;
 }
 
-.majara-popout-blocker {
+.nexus-popout-blocker {
   position: absolute;
   top: 0;
   right: 0;
@@ -450,7 +450,7 @@ body.majara-portal-body {
   cursor: default;
 }
 
-.majara-yt-corner-blocker {
+.nexus-yt-corner-blocker {
   position: absolute;
   bottom: 0;
   right: 0;
@@ -462,12 +462,12 @@ body.majara-portal-body {
 }
 
 /* Dynamic Forensic Watermark Layer (Tamper-Evident Anti-Piracy) */
-.majara-forensic-watermark {
+.nexus-forensic-watermark {
   position: absolute;
   pointer-events: none;
   z-index: 45;
   color: rgba(255, 255, 255, 0.32);
-  font-family: var(--majara-font-mono);
+  font-family: var(--nexus-font-mono);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.6px;
@@ -481,9 +481,9 @@ body.majara-portal-body {
 }
 
 /* Player Custom Control Bar */
-.majara-player-controls {
+.nexus-player-controls {
   background: rgba(10, 13, 20, 0.92);
-  border-top: 1px solid var(--majara-border);
+  border-top: 1px solid var(--nexus-border);
   padding: 12px 18px;
   display: flex;
   align-items: center;
@@ -491,13 +491,13 @@ body.majara-portal-body {
   gap: 14px;
 }
 
-.majara-controls-group {
+.nexus-controls-group {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.majara-ctrl-btn {
+.nexus-ctrl-btn {
   background: transparent;
   border: none;
   color: #fff;
@@ -511,23 +511,23 @@ body.majara-portal-body {
   transition: all 0.15s ease;
 }
 
-.majara-ctrl-btn:hover {
+.nexus-ctrl-btn:hover {
   background: rgba(255, 255, 255, 0.1);
-  color: var(--majara-cyan);
+  color: var(--nexus-cyan);
 }
 
-.majara-ctrl-btn.active {
-  color: var(--majara-emerald);
+.nexus-ctrl-btn.active {
+  color: var(--nexus-emerald);
 }
 
-.majara-time-display {
-  font-family: var(--majara-font-mono);
+.nexus-time-display {
+  font-family: var(--nexus-font-mono);
   font-size: 12px;
-  color: var(--majara-text-muted);
+  color: var(--nexus-text-muted);
 }
 
 /* Cinematic Translucent Caption Overlay (CC) */
-.majara-caption-overlay {
+.nexus-caption-overlay {
   position: absolute;
   bottom: 24px;
   left: 50%;
@@ -552,12 +552,12 @@ body.majara-portal-body {
 }
 
 /* CC Dropdown Menu */
-.majara-cc-dropdown-wrap {
+.nexus-cc-dropdown-wrap {
   position: relative;
   display: inline-block;
 }
 
-.majara-cc-menu {
+.nexus-cc-menu {
   position: absolute;
   bottom: calc(100% + 8px);
   right: 0;
@@ -565,8 +565,8 @@ body.majara-portal-body {
   background: rgba(10, 13, 20, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--majara-border);
-  border-radius: var(--majara-radius-sm);
+  border: 1px solid var(--nexus-border);
+  border-radius: var(--nexus-radius-sm);
   padding: 6px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
   z-index: 60;
@@ -575,11 +575,11 @@ body.majara-portal-body {
   gap: 4px;
 }
 
-.majara-cc-opt {
+.nexus-cc-opt {
   background: transparent;
   border: none;
   border-radius: 6px;
-  color: var(--majara-text-muted);
+  color: var(--nexus-text-muted);
   font-size: 12.5px;
   font-weight: 600;
   padding: 8px 12px;
@@ -589,64 +589,64 @@ body.majara-portal-body {
   width: 100%;
 }
 
-.majara-cc-opt:hover {
+.nexus-cc-opt:hover {
   background: rgba(56, 189, 248, 0.1);
   color: #fff;
 }
 
-.majara-cc-opt.active {
+.nexus-cc-opt.active {
   background: rgba(56, 189, 248, 0.18);
-  color: var(--majara-cyan);
+  color: var(--nexus-cyan);
   font-weight: 700;
 }
 
 /* Classroom Interactive Sidebar */
-.majara-curriculum-panel {
-  background: var(--majara-surface);
-  border: 1px solid var(--majara-border);
-  border-radius: var(--majara-radius-lg);
+.nexus-curriculum-panel {
+  background: var(--nexus-surface);
+  border: 1px solid var(--nexus-border);
+  border-radius: var(--nexus-radius-lg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   max-height: 820px;
 }
 
-.majara-panel-header {
+.nexus-panel-header {
   padding: 18px 20px;
-  border-bottom: 1px solid var(--majara-border);
+  border-bottom: 1px solid var(--nexus-border);
   background: rgba(7, 9, 15, 0.6);
 }
 
-.majara-panel-header-title {
+.nexus-panel-header-title {
   font-size: 15px;
   font-weight: 700;
   margin: 0;
   color: #fff;
 }
 
-.majara-lessons-scroll {
+.nexus-lessons-scroll {
   overflow-y: auto;
   flex: 1;
   padding: 8px 0;
 }
 
-.majara-module-header {
+.nexus-module-header {
   padding: 10px 18px;
   background: rgba(255, 255, 255, 0.02);
   font-size: 11.5px;
   font-weight: 700;
-  color: var(--majara-cyan);
+  color: var(--nexus-cyan);
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  border-top: 1px solid var(--majara-border);
-  border-bottom: 1px solid var(--majara-border);
+  border-top: 1px solid var(--nexus-border);
+  border-bottom: 1px solid var(--nexus-border);
 }
 
-.majara-module-header:first-child {
+.nexus-module-header:first-child {
   border-top: none;
 }
 
-.majara-lesson-item {
+.nexus-lesson-item {
   padding: 12px 18px;
   display: flex;
   align-items: center;
@@ -657,23 +657,23 @@ body.majara-portal-body {
   border-bottom: 1px solid rgba(255, 255, 255, 0.03);
 }
 
-.majara-lesson-item:hover {
+.nexus-lesson-item:hover {
   background: rgba(56, 189, 248, 0.05);
 }
 
-.majara-lesson-item.is-active {
+.nexus-lesson-item.is-active {
   background: rgba(56, 189, 248, 0.12);
-  border-inline-start: 3px solid var(--majara-cyan);
+  border-inline-start: 3px solid var(--nexus-cyan);
 }
 
-.majara-lesson-item-left {
+.nexus-lesson-item-left {
   display: flex;
   align-items: center;
   gap: 12px;
   flex: 1;
 }
 
-.majara-check-indicator {
+.nexus-check-indicator {
   width: 20px;
   height: 20px;
   border-radius: 50%;
@@ -688,65 +688,65 @@ body.majara-portal-body {
   transition: all 0.2s ease;
 }
 
-.majara-check-indicator.is-completed {
-  background: var(--majara-emerald);
-  border-color: var(--majara-emerald);
+.nexus-check-indicator.is-completed {
+  background: var(--nexus-emerald);
+  border-color: var(--nexus-emerald);
   color: #fff;
-  box-shadow: 0 0 10px var(--majara-emerald-glow);
+  box-shadow: 0 0 10px var(--nexus-emerald-glow);
 }
 
-.majara-lesson-item-title {
+.nexus-lesson-item-title {
   font-size: 13.5px;
   font-weight: 600;
-  color: var(--majara-text);
+  color: var(--nexus-text);
   line-height: 1.4;
 }
 
-.majara-lesson-item.is-active .majara-lesson-item-title {
+.nexus-lesson-item.is-active .nexus-lesson-item-title {
   color: #fff;
 }
 
-.majara-lesson-item-dur {
-  font-family: var(--majara-font-mono);
+.nexus-lesson-item-dur {
+  font-family: var(--nexus-font-mono);
   font-size: 11px;
-  color: var(--majara-text-muted);
+  color: var(--nexus-text-muted);
 }
 
 /* Lesson Content Area (Notes, Resources) */
-.majara-lesson-details-card {
-  background: var(--majara-surface);
-  border: 1px solid var(--majara-border);
-  border-radius: var(--majara-radius-lg);
+.nexus-lesson-details-card {
+  background: var(--nexus-surface);
+  border: 1px solid var(--nexus-border);
+  border-radius: var(--nexus-radius-lg);
   padding: 28px;
   margin-top: 24px;
 }
 
-.majara-details-head {
+.nexus-details-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 20px;
   padding-bottom: 18px;
-  border-bottom: 1px solid var(--majara-border);
+  border-bottom: 1px solid var(--nexus-border);
   flex-wrap: wrap;
 }
 
-.majara-lesson-headline {
+.nexus-lesson-headline {
   font-size: 22px;
   font-weight: 800;
   margin: 0;
   color: #fff;
 }
 
-.majara-complete-btn {
+.nexus-complete-btn {
   background: rgba(16, 185, 129, 0.12);
   border: 1px solid rgba(16, 185, 129, 0.35);
-  color: var(--majara-emerald);
+  color: var(--nexus-emerald);
   font-size: 13px;
   font-weight: 700;
   padding: 8px 16px;
-  border-radius: var(--majara-radius-sm);
+  border-radius: var(--nexus-radius-sm);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -754,27 +754,27 @@ body.majara-portal-body {
   transition: all 0.2s ease;
 }
 
-.majara-complete-btn:hover {
+.nexus-complete-btn:hover {
   background: rgba(16, 185, 129, 0.2);
-  box-shadow: 0 0 12px var(--majara-emerald-glow);
+  box-shadow: 0 0 12px var(--nexus-emerald-glow);
 }
 
-.majara-complete-btn.is-done {
-  background: var(--majara-emerald);
+.nexus-complete-btn.is-done {
+  background: var(--nexus-emerald);
   color: #fff;
 }
 
-.majara-tabs-row {
+.nexus-tabs-row {
   display: flex;
   gap: 12px;
   margin-bottom: 16px;
-  border-bottom: 1px solid var(--majara-border);
+  border-bottom: 1px solid var(--nexus-border);
 }
 
-.majara-tab-link {
+.nexus-tab-link {
   background: none;
   border: none;
-  color: var(--majara-text-muted);
+  color: var(--nexus-text-muted);
   font-size: 14px;
   font-weight: 600;
   padding: 8px 14px 12px;
@@ -783,50 +783,50 @@ body.majara-portal-body {
   transition: all 0.2s ease;
 }
 
-.majara-tab-link.active {
-  color: var(--majara-cyan);
-  border-bottom-color: var(--majara-cyan);
+.nexus-tab-link.active {
+  color: var(--nexus-cyan);
+  border-bottom-color: var(--nexus-cyan);
 }
 
-.majara-tab-pane {
+.nexus-tab-pane {
   font-size: 14px;
   line-height: 1.7;
   color: #cbd5e1;
 }
 
-.majara-tab-pane.hidden {
+.nexus-tab-pane.hidden {
   display: none;
 }
 
 /* Resources List & Modern Cards */
-.majara-resources-list {
+.nexus-resources-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.majara-resource-card {
+.nexus-resource-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 14px 18px;
   background: rgba(18, 24, 38, 0.5);
-  border: 1px solid var(--majara-border);
-  border-radius: var(--majara-radius-md);
+  border: 1px solid var(--nexus-border);
+  border-radius: var(--nexus-radius-md);
   text-decoration: none;
-  color: var(--majara-text);
+  color: var(--nexus-text);
   gap: 16px;
   transition: all 0.2s ease;
 }
 
-.majara-resource-card:hover {
-  border-color: var(--majara-cyan);
+.nexus-resource-card:hover {
+  border-color: var(--nexus-cyan);
   background: rgba(56, 189, 248, 0.06);
   transform: translateY(-1px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
 
-.majara-resource-card-left {
+.nexus-resource-card-left {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -834,7 +834,7 @@ body.majara-portal-body {
   flex: 1;
 }
 
-.majara-resource-type-badge {
+.nexus-resource-type-badge {
   font-size: 11px;
   font-weight: 800;
   padding: 4px 8px;
@@ -851,11 +851,11 @@ body.majara-portal-body {
 .badge-zip  { background: rgba(253, 203, 110, 0.18); color: #fdcb6e; border: 1px solid rgba(253, 203, 110, 0.4); }
 .badge-link { background: rgba(108, 92, 231, 0.18); color: #a29bfe; border: 1px solid rgba(108, 92, 231, 0.4); }
 
-.majara-resource-meta {
+.nexus-resource-meta {
   min-width: 0;
 }
 
-.majara-resource-name {
+.nexus-resource-name {
   font-size: 14px;
   font-weight: 700;
   color: #fff;
@@ -865,9 +865,9 @@ body.majara-portal-body {
   display: block;
 }
 
-.majara-resource-url-sub {
+.nexus-resource-url-sub {
   font-size: 11.5px;
-  color: var(--majara-text-muted);
+  color: var(--nexus-text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -875,12 +875,12 @@ body.majara-portal-body {
   margin-top: 2px;
 }
 
-.majara-resource-download-btn {
+.nexus-resource-download-btn {
   background: rgba(56, 189, 248, 0.12);
   border: 1px solid rgba(56, 189, 248, 0.3);
-  color: var(--majara-cyan);
+  color: var(--nexus-cyan);
   padding: 6px 14px;
-  border-radius: var(--majara-radius-sm);
+  border-radius: var(--nexus-radius-sm);
   font-size: 12.5px;
   font-weight: 700;
   display: inline-flex;
@@ -890,29 +890,29 @@ body.majara-portal-body {
   transition: all 0.2s ease;
 }
 
-.majara-resource-card:hover .majara-resource-download-btn {
-  background: var(--majara-cyan);
+.nexus-resource-card:hover .nexus-resource-download-btn {
+  background: var(--nexus-cyan);
   color: #030407;
-  border-color: var(--majara-cyan);
+  border-color: var(--nexus-cyan);
 }
 
-.majara-resource-item {
+.nexus-resource-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 12px 16px;
   background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--majara-border);
-  border-radius: var(--majara-radius-sm);
+  border: 1px solid var(--nexus-border);
+  border-radius: var(--nexus-radius-sm);
   text-decoration: none;
-  color: var(--majara-text);
+  color: var(--nexus-text);
   font-size: 13.5px;
   font-weight: 600;
   transition: all 0.18s ease;
 }
 
-.majara-resource-item:hover {
-  border-color: var(--majara-cyan);
+.nexus-resource-item:hover {
+  border-color: var(--nexus-cyan);
   background: rgba(56, 189, 248, 0.05);
   color: #fff;
 }
@@ -923,13 +923,13 @@ body.majara-portal-body {
 }
 
 .text-cyan {
-  color: var(--majara-cyan) !important;
+  color: var(--nexus-cyan) !important;
 }
 
 .text-emerald {
-  color: var(--majara-emerald) !important;
+  color: var(--nexus-emerald) !important;
 }
 
 .text-muted {
-  color: var(--majara-text-muted) !important;
+  color: var(--nexus-text-muted) !important;
 }

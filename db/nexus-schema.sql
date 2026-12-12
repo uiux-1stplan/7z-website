@@ -1,5 +1,5 @@
 -- =============================================================================
--- MAJARA ACADEMY (majara.7z-magic.com) — POSTGRESQL PRODUCTION SCHEMA
+-- NEXUS ACADEMY (nexus.7z-magic.com) — POSTGRESQL PRODUCTION SCHEMA
 -- Fully Automated Schema Migration for Students, Courses, Lessons & Progress
 -- =============================================================================
 

@@ -1,5 +1,5 @@
 /**
- * 7Z MAGIC — MAJARA ACADEMY CLIENT APPLICATION & CINEMA PLAYER
+ * 7Z MAGIC — NEXUS ACADEMY CLIENT APPLICATION & CINEMA PLAYER
  * Strict CSP (Zero inline code, zero inline styles)
  * Single-Session Lock, Dynamic Forensic Watermark, Course Progress Tracking
  */
@@ -11,7 +11,8 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
   const API_URL = "/api/student-portal";
-  const STORAGE_KEY = "z7_majara_session";
+  const STORAGE_KEY = "z7_nexus_session";
+  const LEGACY_STORAGE_KEY = "z7_majara_session";
 
   // Application State
   const state = {
@@ -208,12 +209,12 @@
 
   // Toast feedback
   function toast(message, isError = false) {
-    const existing = $("#majara-toast-notification");
+    const existing = $("#nexus-toast-notification");
     if (existing) existing.remove();
 
     const el = document.createElement("div");
-    el.id = "majara-toast-notification";
-    el.className = `majara-user-pill ${isError ? "text-error" : "text-emerald"}`;
+    el.id = "nexus-toast-notification";
+    el.className = `nexus-user-pill ${isError ? "text-error" : "text-emerald"}`;
     el.textContent = message;
     document.body.appendChild(el);
 
@@ -274,7 +275,11 @@
 
   function loadStoredSession() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      let raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (raw) localStorage.setItem(STORAGE_KEY, raw);
+      }
       if (!raw) return false;
       const parsed = JSON.parse(raw);
       if (parsed.sessionToken && parsed.student?.id) {
@@ -293,6 +298,7 @@
     clearInterval(state.watermarkInterval);
     try {
       localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
     } catch {}
   }
 
@@ -338,7 +344,7 @@
     document.documentElement.lang = state.lang;
     document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
 
-    const langToggleBtn = $("#majara-lang-toggle");
+    const langToggleBtn = $("#nexus-lang-toggle");
     if (langToggleBtn) {
       langToggleBtn.textContent = state.lang === "ar" ? "EN" : "عربي";
     }
@@ -379,7 +385,7 @@
 
       const now = new Date();
       const timeStr = now.toLocaleTimeString(state.lang === "ar" ? "ar-JO" : "en-US", { hour12: false });
-      watermarkEl.textContent = `MAJARA // ${studentInfo.fullName} • ${studentInfo.email} • ${studentInfo.phone || studentInfo.ip} • ${timeStr}`;
+      watermarkEl.textContent = `7Z NEXUS // ${studentInfo.fullName} • ${studentInfo.email} • ${studentInfo.phone || studentInfo.ip} • ${timeStr}`;
     }
 
     updatePosition();
@@ -408,10 +414,10 @@
 
     if (state.enrollments.length === 0) {
       grid.innerHTML = `
-        <div class="majara-course-card p-6 text-center">
-          <h3 class="majara-card-title">${state.lang === "ar" ? "لم يتم تفعيل أي دورة بعد" : "No Active Masterclasses"}</h3>
-          <p class="majara-card-desc">${state.lang === "ar" ? "يرجى مراجعة الإدارة أو إتمام التسجيل في المتجر." : "Please contact studio administration or complete registration in marketplace."}</p>
-          <a href="/marketplace/" class="majara-btn-primary d-inline-block mt-3">${state.lang === "ar" ? "تصفح المتجر والماستر كلاس ↗" : "Browse Marketplace Catalog ↗"}</a>
+        <div class="nexus-course-card p-6 text-center">
+          <h3 class="nexus-card-title">${state.lang === "ar" ? "لم يتم تفعيل أي دورة بعد" : "No Active Masterclasses"}</h3>
+          <p class="nexus-card-desc">${state.lang === "ar" ? "يرجى مراجعة الإدارة أو إتمام التسجيل في المتجر." : "Please contact studio administration or complete registration in marketplace."}</p>
+          <a href="/marketplace/" class="nexus-btn-primary d-inline-block mt-3">${state.lang === "ar" ? "تصفح المتجر والماستر كلاس ↗" : "Browse Marketplace Catalog ↗"}</a>
         </div>
       `;
       return;
@@ -419,7 +425,7 @@
 
     state.enrollments.forEach(en => {
       const card = document.createElement("div");
-      card.className = "majara-course-card";
+      card.className = "nexus-course-card";
 
       const total = Number(en.total_lessons || 0);
       const completed = Number(en.completed_lessons || 0);
@@ -429,39 +435,39 @@
       const desc = state.lang === "ar" ? (en.description_ar || en.description_en) : (en.description_en || en.description_ar);
 
       const media = document.createElement("div");
-      media.className = "majara-card-media";
+      media.className = "nexus-card-media";
       const img = document.createElement("img");
-      img.className = "majara-card-img";
+      img.className = "nexus-card-img";
       img.src = en.cover_image || "/media/posters/film/1.webp";
       img.alt = title;
       img.loading = "lazy";
       media.appendChild(img);
 
       const content = document.createElement("div");
-      content.className = "majara-card-content";
+      content.className = "nexus-card-content";
 
       const h3 = document.createElement("h3");
-      h3.className = "majara-card-title";
+      h3.className = "nexus-card-title";
       h3.textContent = title;
 
       const p = document.createElement("p");
-      p.className = "majara-card-desc";
+      p.className = "nexus-card-desc";
       p.textContent = desc;
 
       const barWrap = document.createElement("div");
-      barWrap.className = "majara-progress-bar-wrap";
+      barWrap.className = "nexus-progress-bar-wrap";
       const barFill = document.createElement("div");
-      barFill.className = "majara-progress-bar-fill";
+      barFill.className = "nexus-progress-bar-fill";
       barFill.style.width = `${pct}%`;
       barWrap.appendChild(barFill);
 
       const meta = document.createElement("div");
-      meta.className = "majara-progress-meta";
+      meta.className = "nexus-progress-meta";
       meta.innerHTML = `<span>${pct}% ${t("completed_lessons")}</span><span>${completed} ${t("out_of")} ${total}</span>`;
 
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "majara-btn-primary";
+      btn.className = "nexus-btn-primary";
       btn.textContent = t("resume_learning");
       btn.addEventListener("click", () => {
         openCourseClassroom(en.id || en.slug);
@@ -577,7 +583,7 @@
       ccMenu.innerHTML = "";
       const offOpt = document.createElement("button");
       offOpt.type = "button";
-      offOpt.className = `majara-cc-opt ${state.activeCaptionLang === "off" ? "active" : ""}`;
+      offOpt.className = `nexus-cc-opt ${state.activeCaptionLang === "off" ? "active" : ""}`;
       offOpt.dataset.lang = "off";
       offOpt.textContent = "Subtitles: Off";
       offOpt.addEventListener("click", () => {
@@ -594,7 +600,7 @@
       state.captions.forEach(cap => {
         const opt = document.createElement("button");
         opt.type = "button";
-        opt.className = `majara-cc-opt ${state.activeCaptionLang === cap.lang ? "active" : ""}`;
+        opt.className = `nexus-cc-opt ${state.activeCaptionLang === cap.lang ? "active" : ""}`;
         opt.dataset.lang = cap.lang;
         opt.textContent = `${cap.label || cap.lang.toUpperCase()} [CC]`;
         opt.addEventListener("click", async () => {
@@ -612,7 +618,7 @@
 
     function updateCcMenuUI() {
       if (!ccMenu) return;
-      $$(".majara-cc-opt", ccMenu).forEach(btn => {
+      $$(".nexus-cc-opt", ccMenu).forEach(btn => {
         btn.classList.toggle("active", btn.dataset.lang === state.activeCaptionLang);
       });
       if (ccBtn) {
@@ -632,7 +638,7 @@
       } else {
         resources.forEach(r => {
           const card = document.createElement("a");
-          card.className = "majara-resource-card";
+          card.className = "nexus-resource-card";
           card.href = r.url || "#";
           card.target = "_blank";
           card.rel = "noopener noreferrer";
@@ -644,21 +650,21 @@
           card.setAttribute("download", safeDownloadName);
 
           const left = document.createElement("div");
-          left.className = "majara-resource-card-left";
+          left.className = "nexus-resource-card-left";
 
           const typeBadge = document.createElement("span");
-          typeBadge.className = `majara-resource-type-badge badge-${fType}`;
+          typeBadge.className = `nexus-resource-type-badge badge-${fType}`;
           typeBadge.textContent = fType.toUpperCase();
 
           const meta = document.createElement("div");
-          meta.className = "majara-resource-meta";
+          meta.className = "nexus-resource-meta";
 
           const nameSpan = document.createElement("span");
-          nameSpan.className = "majara-resource-name";
+          nameSpan.className = "nexus-resource-name";
           nameSpan.textContent = r.name || "Resource File";
 
           const urlSub = document.createElement("span");
-          urlSub.className = "majara-resource-url-sub";
+          urlSub.className = "nexus-resource-url-sub";
           urlSub.textContent = r.url && r.url.startsWith("http") ? r.url : "Direct Studio Download";
 
           meta.appendChild(nameSpan);
@@ -668,7 +674,7 @@
           left.appendChild(meta);
 
           const dlBtn = document.createElement("span");
-          dlBtn.className = "majara-resource-download-btn";
+          dlBtn.className = "nexus-resource-download-btn";
           dlBtn.textContent = t("download");
 
           card.appendChild(left);
@@ -698,7 +704,7 @@
     modulesMap.forEach((lessonsInMod, modKey) => {
       const [, modTitle] = modKey.split(":::");
       const modHeader = document.createElement("div");
-      modHeader.className = "majara-module-header";
+      modHeader.className = "nexus-module-header";
       modHeader.textContent = modTitle;
       listEl.appendChild(modHeader);
 
@@ -708,23 +714,23 @@
         const lTitle = state.lang === "ar" ? (l.title_ar || l.title_en) : (l.title_en || l.title_ar);
 
         const item = document.createElement("div");
-        item.className = `majara-lesson-item ${isCurrent ? "is-active" : ""}`;
+        item.className = `nexus-lesson-item ${isCurrent ? "is-active" : ""}`;
 
         const left = document.createElement("div");
-        left.className = "majara-lesson-item-left";
+        left.className = "nexus-lesson-item-left";
 
         const check = document.createElement("div");
-        check.className = `majara-check-indicator ${isDone ? "is-completed" : ""}`;
+        check.className = `nexus-check-indicator ${isDone ? "is-completed" : ""}`;
         check.textContent = isDone ? "✓" : "";
         left.appendChild(check);
 
         const titleSpan = document.createElement("span");
-        titleSpan.className = "majara-lesson-item-title";
+        titleSpan.className = "nexus-lesson-item-title";
         titleSpan.textContent = lTitle;
         left.appendChild(titleSpan);
 
         const dur = document.createElement("span");
-        dur.className = "majara-lesson-item-dur";
+        dur.className = "nexus-lesson-item-dur";
         dur.textContent = l.duration_label || "";
 
         item.appendChild(left);
@@ -771,7 +777,7 @@
   // Event Listeners Initialization
   function init() {
     // 1. Language Toggle
-    $("#majara-lang-toggle")?.addEventListener("click", () => {
+    $("#nexus-lang-toggle")?.addEventListener("click", () => {
       setLanguage(state.lang === "ar" ? "en" : "ar");
     });
 
