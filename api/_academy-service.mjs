@@ -176,8 +176,8 @@ export async function handleRegistration(body) {
 
   const fullName = String(body.fullName || "").trim().slice(0, 160);
   const email = String(body.email || "").trim().toLowerCase().slice(0, 180);
-  const phone = String(body.phone || "").trim().slice(0, 60);
-  const city = String(body.city || "").trim().slice(0, 120) || "Amman / Global";
+  const phone = String(body.phone || body.whatsapp || "").trim().slice(0, 60);
+  const city = String(body.city || body.countryCity || "").trim().slice(0, 120) || "Amman / Global";
   const experience = String(body.experience || "marketplace").trim().slice(0, 80);
   const notes = String(body.notes || "").trim().slice(0, 500);
   const language = body.language === "en" ? "en" : "ar";
