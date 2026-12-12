@@ -54,8 +54,10 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
+  const body = parseBody(req);
   const url = new URL(req.url, `https://${req.headers.host || "7z-magic.com"}`);
   const pathname = url.pathname.replace(/\/+$/, "");
+  const action = String(url.searchParams.get("action") || req.query?.action || "").trim().toLowerCase();
   const matchedPath = String(req.headers["x-matched-path"] || req.headers["x-vercel-matched-path"] || req.url || "").toLowerCase();
   const rawPath = String(pathname || "").toLowerCase();
   const searchPath = `${rawPath} ${matchedPath}`;
@@ -66,33 +68,28 @@ export default async function handler(req, res) {
     }
 
     if (searchPath.includes("receipt-upload") && req.method === "POST") {
-      const body = parseBody(req);
       const result = await handleReceiptUpload(body);
       return res.status(result.ok ? 200 : result.status || 400).json(result);
     }
 
     if (searchPath.includes("waitlist") && req.method === "POST") {
-      const body = parseBody(req);
       const result = await handleWaitlist(body);
       return res.status(result.ok ? 201 : result.status || 400).json(result);
     }
 
     if (searchPath.includes("lead-magnet") && req.method === "POST") {
-      const body = parseBody(req);
       const result = await handleLeadMagnet(body);
       return res.status(result.ok ? 201 : result.status || 400).json(result);
     }
 
-    if (searchPath.includes("validate-code") || url.searchParams.has("code") || Boolean(req.query?.code) || (Boolean(req.body?.code) && !searchPath.includes("admin"))) {
-      const body = parseBody(req);
+    if (searchPath.includes("validate-code") || url.searchParams.has("code") || Boolean(req.query?.code) || (Boolean(body.code) && !searchPath.includes("admin"))) {
       const code = body?.code || url.searchParams.get("code") || req.query?.code || "";
       const course = body?.courseId || body?.course || url.searchParams.get("course") || req.query?.course || "all";
       const result = await handleValidateCode(code, course);
       return res.status(200).json(result);
     }
 
-    if ((searchPath.includes("register") || Boolean(req.body?.fullName || req.body?.email)) && req.method === "POST" && !searchPath.includes("admin-action")) {
-      const body = parseBody(req);
+    if ((action === "register" || searchPath.includes("register") || Boolean(body.fullName || body.email)) && req.method === "POST" && !searchPath.includes("admin-action")) {
       const result = await handleRegistration(body);
       return res.status(result.ok ? 201 : result.status || 400).json(result);
     }
@@ -104,10 +101,9 @@ export default async function handler(req, res) {
       return res.status(200).json(result);
     }
 
-    if ((searchPath.includes("admin-action") || Boolean(req.body?.action)) && req.method === "POST") {
+    if ((searchPath.includes("admin-action") || Boolean(body.action)) && req.method === "POST") {
       const gate = await requireAdmin(toWebRequest(req));
       if (!gate.ok) return sendWebResponse(res, gate.response);
-      const body = parseBody(req);
       const result = await handleAdminAction(body.action, body);
       return res.status(200).json(result);
     }

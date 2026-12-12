@@ -1162,6 +1162,10 @@
       "destination": "/api/student-portal"
     },
     {
+      "source": "/api/academy/register",
+      "destination": "/api/academy-router?action=register"
+    },
+    {
       "source": "/api/academy/:path*",
       "destination": "/api/academy-router"
     },
