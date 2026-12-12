@@ -1165,6 +1165,10 @@
       "source": "/api/academy/register",
       "destination": "/api/academy-router?action=register"
     },
+      {
+        "source": "/api/academy/upload-receipt",
+        "destination": "/api/academy-router?action=upload-receipt"
+      },
     {
       "source": "/api/academy/:path*",
       "destination": "/api/academy-router"

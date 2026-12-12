@@ -31,6 +31,7 @@ export default function CheckoutPage() {
   const [whopError, setWhopError] = useState<string>("");
   const [receiptUrl, setReceiptUrl] = useState<string>("");
   const [receiptName, setReceiptName] = useState<string>("");
+  const [receiptType, setReceiptType] = useState<string>("");
   const [receiptStatus, setReceiptStatus] = useState<string>("");
   const [submittingLocal, setSubmittingLocal] = useState<boolean>(false);
   const [localError, setLocalError] = useState<string>("");
@@ -150,21 +151,37 @@ export default function CheckoutPage() {
   const handleReceiptChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    setReceiptUrl("");
+    setReceiptType("");
     setReceiptName(file.name);
     setReceiptStatus(isAr ? "جاري رفع الإيصال..." : "Uploading receipt...");
     setLocalError("");
     try {
-      const formData = new FormData();
-      formData.append("file", file);
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result === "string") resolve(reader.result);
+          else reject(new Error("Could not read receipt file"));
+        };
+        reader.onerror = () => reject(new Error("Could not read receipt file"));
+        reader.readAsDataURL(file);
+      });
       const res = await fetch("/api/academy/upload-receipt", {
         method: "POST",
-        body: formData,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fileName: file.name,
+          contentType: file.type,
+          fileBase64: dataUrl,
+        }),
       });
       const data = await res.json();
-      if (!res.ok || !data?.url) {
+      const uploadedReceiptUrl = data?.receiptUrl || data?.url || "";
+      if (!res.ok || !uploadedReceiptUrl) {
         throw new Error(data?.error || (isAr ? "تعذر رفع الإيصال" : "Upload failed"));
       }
-      setReceiptUrl(data.url);
+      setReceiptUrl(uploadedReceiptUrl);
+      setReceiptType(data?.contentType || file.type || "application/octet-stream");
       setReceiptStatus(isAr ? "✓ تم رفع الإيصال بنجاح" : "✓ Receipt uploaded");
     } catch (err: unknown) {
       setReceiptStatus("");
@@ -188,9 +205,12 @@ export default function CheckoutPage() {
           email: session.email,
           phone: session.phone || "",
           city: session.country || "",
-          couponCode: session.appliedPromoCode || "",
+          promoCode: session.appliedPromoCode || "",
           paymentProvider: "CliQ / Western Union",
+          language: lang,
           receiptUrl: receiptUrl || "",
+          receiptName: receiptName || "receipt.jpg",
+          receiptType: receiptType || "image/jpeg",
         }),
       });
       const data = await res.json();

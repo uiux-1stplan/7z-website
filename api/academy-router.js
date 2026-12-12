@@ -67,7 +67,7 @@ export default async function handler(req, res) {
       return res.status(200).json(getPublicCatalog());
     }
 
-    if (searchPath.includes("receipt-upload") && req.method === "POST") {
+    if ((action === "upload-receipt" || searchPath.includes("receipt-upload") || searchPath.includes("upload-receipt")) && req.method === "POST") {
       const result = await handleReceiptUpload(body);
       return res.status(result.ok ? 200 : result.status || 400).json(result);
     }

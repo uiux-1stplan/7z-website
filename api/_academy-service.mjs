@@ -111,8 +111,8 @@ export async function handleValidateCode(codeStr, courseId = "all") {
 
 // 1b. Upload Transfer Receipt to Vercel Blob (private) with local fallback
 export async function handleReceiptUpload(body) {
-  const rawBase64 = String(body?.fileBase64 || body?.receiptBase64 || "").trim();
-  const fileName = String(body?.fileName || body?.receiptName || "receipt.jpg").slice(0, 160);
+  const rawBase64 = String(body?.fileBase64 || body?.receiptBase64 || body?.receiptData || body?.proofBase64 || "").trim();
+  const fileName = String(body?.fileName || body?.receiptName || body?.proofFileName || "receipt.jpg").slice(0, 160);
   const dataMatch = rawBase64.match(/^data:([^;]+);base64,(.+)$/);
   const declaredMime = normalizeReceiptMime(body?.contentType || dataMatch?.[1] || "", fileName);
   const b64Payload = dataMatch ? dataMatch[2] : rawBase64;
@@ -199,7 +199,7 @@ export async function handleRegistration(body) {
   }
 
   const basePriceUsd = roundMoney(product.priceUsd || 0);
-  const promoCode = String(body.promoCode || "").trim().toUpperCase().slice(0, 32);
+  const promoCode = String(body.promoCode || body.couponCode || body.appliedPromoCode || "").trim().toUpperCase().slice(0, 32);
   let discountPercent = 0;
   let affiliateName = "";
   let commissionPercent = 0;
@@ -223,10 +223,10 @@ export async function handleRegistration(body) {
   const paymentProvider = isWhop ? "Whop" : isInquiry ? "Inquiry" : rawProvider.slice(0, 80);
 
   // Handle receipt (either already uploaded to Vercel Blob via receipt-upload, or inline base64 fallback)
-  let receiptUrl = String(body.receiptUrl || "").trim();
-  let receiptName = String(body.receiptName || "").trim() || "receipt.jpg";
-  let receiptType = String(body.receiptType || "image/jpeg").trim();
-  const receiptBase64 = String(body.receiptBase64 || "");
+  let receiptUrl = String(body.receiptUrl || body.proofUrl || body.paymentReceiptUrl || "").trim();
+  let receiptName = String(body.receiptName || body.proofFileName || body.fileName || "").trim() || "receipt.jpg";
+  let receiptType = String(body.receiptType || body.proofContentType || body.contentType || "image/jpeg").trim();
+  const receiptBase64 = String(body.receiptBase64 || body.proofBase64 || body.receiptData || "");
 
   if (!receiptUrl && receiptBase64) {
     const uploadRes = await handleReceiptUpload({
