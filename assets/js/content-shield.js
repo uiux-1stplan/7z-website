@@ -1,10 +1,13 @@
 (() => {
   'use strict';
-  const p = (window.location.pathname || '').toLowerCase();
-  if (p === '/admin' || p.startsWith('/admin/')) {
-    document.documentElement.classList.add('admin-shield-exempt');
-    return;
-  }
+  const isAdminPath = () => {
+    const path = (window.location.pathname || '').toLowerCase();
+    return path === '/admin' || path.startsWith('/admin/');
+  };
+  const syncAdminExemption = () => {
+    document.documentElement.classList.toggle('admin-shield-exempt', isAdminPath());
+  };
+  syncAdminExemption();
 
   const isEditable = (el) => {
     if (!el || el.nodeType !== 1) return false;
@@ -15,18 +18,19 @@
   };
 
   const blockEvent = (e) => {
-    if (e.type !== 'contextmenu' && isEditable(e.target)) return;
+    if (isAdminPath()) return;
+    if (isEditable(e.target)) return;
     e.preventDefault();
     e.stopPropagation();
     return false;
   };
 
   ['contextmenu', 'selectstart', 'copy', 'cut', 'dragstart'].forEach((evt) => {
-    window.addEventListener(evt, blockEvent, true);
     document.addEventListener(evt, blockEvent, true);
   });
 
   document.addEventListener('selectionchange', () => {
+    if (isAdminPath()) return;
     if (isEditable(document.activeElement)) return;
     const sel = window.getSelection && window.getSelection();
     if (sel && sel.rangeCount > 0 && String(sel).length > 0) {
@@ -35,14 +39,9 @@
   }, true);
 
   window.addEventListener('keydown', (e) => {
+    if (isAdminPath()) return;
     const key = (e.key || '').toLowerCase();
     const ctrl = e.ctrlKey || e.metaKey;
-    const shift = e.shiftKey;
-    if (e.key === 'F12' || (ctrl && shift && ['i','j','c','k'].includes(key)) || (ctrl && ['u','s','p'].includes(key))) {
-      e.preventDefault();
-      e.stopPropagation();
-      return false;
-    }
     if (ctrl && ['c','x','a'].includes(key) && !isEditable(e.target)) {
       e.preventDefault();
       e.stopPropagation();

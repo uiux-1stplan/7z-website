@@ -1,7 +1,7 @@
 /* 7Z Magic & Majara Academy Global Content Shield */
 html:not(.admin-shield-exempt),
 html:not(.admin-shield-exempt) body,
-html:not(.admin-shield-exempt) *:not(input):not(textarea):not(select):not([contenteditable="true"]) {
+html:not(.admin-shield-exempt) body * {
   -webkit-user-select: none !important;
   -moz-user-select: none !important;
   -ms-user-select: none !important;
@@ -20,10 +20,16 @@ html:not(.admin-shield-exempt) canvas {
 html:not(.admin-shield-exempt) input,
 html:not(.admin-shield-exempt) textarea,
 html:not(.admin-shield-exempt) select,
-html:not(.admin-shield-exempt) [contenteditable="true"] {
+html:not(.admin-shield-exempt) [contenteditable="true"],
+html:not(.admin-shield-exempt) [contenteditable="true"] * {
   -webkit-user-select: text !important;
   -moz-user-select: text !important;
   -ms-user-select: text !important;
   user-select: text !important;
+  -webkit-touch-callout: default !important;
+}
+
+html:not(.admin-shield-exempt) [contenteditable="true"],
+html:not(.admin-shield-exempt) [contenteditable="true"] * {
   cursor: text !important;
 }
